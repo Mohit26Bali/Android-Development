@@ -1,0 +1,49 @@
+package com.quickcart.quickcart_backend.config;
+
+import com.quickcart.quickcart_backend.model.Product;
+import com.quickcart.quickcart_backend.repository.ProductRepository;
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+import java.math.BigDecimal;
+import java.util.List;
+
+// Inserts the starter catalog the first time the app runs against an empty table
+@Configuration
+public class DataSeeder {
+
+    @Bean
+    CommandLineRunner seedProducts(ProductRepository repository) {
+        return args -> {
+            if (repository.count() > 0) return;
+
+            repository.saveAll(List.of(
+                new Product("Wireless Mouse", BigDecimal.valueOf(799), "Accessories",
+                    "A comfortable ergonomic mouse with a precise optical sensor and a long-lasting battery. Connects instantly through a 2.4 GHz USB receiver.",
+                    List.of("2.4 GHz wireless", "1600 DPI optical sensor", "12 month battery life")),
+                new Product("Mechanical Keyboard", BigDecimal.valueOf(2499), "Accessories",
+                    "Full-size mechanical keyboard with tactile blue switches, durable keycaps and a sturdy metal top plate.",
+                    List.of("Tactile blue switches", "N-key rollover", "Detachable USB-C cable")),
+                new Product("USB-C Hub", BigDecimal.valueOf(1250), "Accessories",
+                    "Turn one USB-C port into many. HDMI output, card reader and multiple USB ports in a compact aluminium body.",
+                    List.of("4K HDMI output", "3 x USB 3.0 ports", "SD / microSD reader")),
+                new Product("Bluetooth Headphones", BigDecimal.valueOf(1999), "Audio",
+                    "Over-ear wireless headphones with deep bass, soft ear cushions and up to 30 hours of playback on a single charge.",
+                    List.of("Bluetooth 5.3", "30 hour battery", "Built-in microphone")),
+                new Product("Laptop Stand", BigDecimal.valueOf(999), "Accessories",
+                    "Adjustable aluminium laptop stand that improves posture and airflow. Folds flat for easy carrying.",
+                    List.of("6 height levels", "Fits 10-17 inch laptops", "Foldable design")),
+                new Product("Webcam HD", BigDecimal.valueOf(1499), "Video",
+                    "1080p webcam with auto light correction and a built-in noise reducing microphone. Plug and play on any computer.",
+                    List.of("1080p at 30 fps", "Auto light correction", "Privacy shutter")),
+                new Product("Power Bank 20000mAh", BigDecimal.valueOf(1799), "Power",
+                    "High capacity power bank with fast charging support. Charges two devices at once.",
+                    List.of("20000 mAh", "22.5W fast charging", "Dual USB output")),
+                new Product("Smart Watch", BigDecimal.valueOf(3499), "Wearables",
+                    "Fitness focused smart watch with heart rate tracking, sleep monitoring and phone notifications.",
+                    List.of("AMOLED display", "Heart rate monitor", "7 day battery"))
+            ));
+        };
+    }
+}
