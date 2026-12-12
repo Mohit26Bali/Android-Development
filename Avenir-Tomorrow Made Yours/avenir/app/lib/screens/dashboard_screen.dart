@@ -1,0 +1,285 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+
+import '../models/account.dart';
+import '../providers/account_provider.dart';
+import '../providers/auth_provider.dart';
+import '../theme.dart';
+import '../utils/format.dart';
+import 'account_details_screen.dart';
+import 'history_screen.dart';
+import 'transfer_screen.dart';
+
+/// The customer's home: their name and accounts.
+class DashboardScreen extends StatefulWidget {
+  const DashboardScreen({super.key});
+
+  @override
+  State<DashboardScreen> createState() => _DashboardScreenState();
+}
+
+class _DashboardScreenState extends State<DashboardScreen> {
+  @override
+  void initState() {
+    super.initState();
+    // Load after the first frame has been drawn
+    WidgetsBinding.instance.addPostFrameCallback((_) => _load());
+  }
+
+  // Fetch the accounts; an expired token sends the user back to login
+  Future<void> _load() async {
+    if (!mounted) return;
+    final accounts = context.read<AccountProvider>();
+    final auth = context.read<AuthProvider>();
+
+    await accounts.loadAccounts();
+    if (accounts.sessionExpired) await auth.logout();
+  }
+
+  Future<void> _logout() async {
+    context.read<AccountProvider>().clear();
+    await context.read<AuthProvider>().logout();
+  }
+
+  // History belongs to one account, so ask which when there are several
+  Future<void> _openHistory(List<Account> accounts) async {
+    var chosen = accounts.length == 1 ? accounts.first.accountId : null;
+
+    chosen ??= await showModalBottomSheet<int>(
+      context: context,
+      backgroundColor: AppColors.card,
+      builder: (sheetContext) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Padding(
+              padding: EdgeInsets.all(16),
+              child: Text('Choose an account'),
+            ),
+            for (final account in accounts)
+              ListTile(
+                leading: const Icon(Icons.account_balance),
+                title: Text(maskAccountNumber(account.accountNumber)),
+                subtitle: Text(account.accountType),
+                onTap: () => Navigator.pop(sheetContext, account.accountId),
+              ),
+          ],
+        ),
+      ),
+    );
+    if (chosen == null || !mounted) return;
+
+    Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => HistoryScreen(accountId: chosen!)),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final user = context.watch<AuthProvider>().user;
+    final provider = context.watch<AccountProvider>();
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Avenir Bank'),
+        actions: [
+          IconButton(
+            tooltip: 'Logout',
+            onPressed: _logout,
+            icon: const Icon(Icons.logout),
+          ),
+        ],
+      ),
+      body: RefreshIndicator(
+        onRefresh: _load,
+        child: ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            Text(
+              'Welcome, ${user?.name ?? ''}',
+              style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 16),
+            if (provider.accounts.isNotEmpty) ...[
+              _TotalBalanceCard(accounts: provider.accounts),
+              const SizedBox(height: 12),
+              Row(
+                children: [
+                  _QuickAction(
+                    icon: Icons.swap_horiz,
+                    label: 'Transfer',
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute(builder: (_) => const TransferScreen()),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  _QuickAction(
+                    icon: Icons.receipt_long,
+                    label: 'History',
+                    onTap: () => _openHistory(provider.accounts),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 20),
+              const Text('Your accounts', style: TextStyle(fontSize: 16)),
+              const SizedBox(height: 8),
+            ],
+            if (provider.isLoading)
+              const Center(child: CircularProgressIndicator()),
+            if (provider.error != null) ...[
+              Text(provider.error!, textAlign: TextAlign.center),
+              TextButton(onPressed: _load, child: const Text('Retry')),
+            ],
+            for (final account in provider.accounts)
+              _AccountCard(
+                account: account,
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) =>
+                        AccountDetailsScreen(accountId: account.accountId),
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// One account: type, masked number, balance and status.
+class _AccountCard extends StatelessWidget {
+  final Account account;
+  final VoidCallback onTap;
+
+  const _AccountCard({required this.account, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      margin: const EdgeInsets.only(bottom: 12),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Text('${account.accountType} ACCOUNT'),
+                  const Spacer(),
+                  Text(
+                    account.status,
+                    style: TextStyle(
+                      color: account.status == 'ACTIVE'
+                          ? Colors.greenAccent
+                          : Colors.redAccent,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 4),
+              Text(
+                maskAccountNumber(account.accountNumber),
+                style: const TextStyle(color: AppColors.blue),
+              ),
+              const SizedBox(height: 12),
+              const Text('Available balance'),
+              Text(
+                formatMoney(account.balance),
+                style: const TextStyle(
+                  fontSize: 28,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.gold,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The sum of all accounts, shown first.
+class _TotalBalanceCard extends StatelessWidget {
+  final List<Account> accounts;
+
+  const _TotalBalanceCard({required this.accounts});
+
+  @override
+  Widget build(BuildContext context) {
+    final total = accounts.fold<double>(0, (sum, a) => sum + a.balance);
+
+    return Container(
+      padding: const EdgeInsets.all(24),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: AppColors.gold),
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xFF16306E), AppColors.card],
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text('Total balance'),
+          const SizedBox(height: 8),
+          Text(
+            formatMoney(total),
+            style: const TextStyle(
+              fontSize: 34,
+              fontWeight: FontWeight.bold,
+              color: AppColors.gold,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            accounts.length == 1 ? '1 account' : '${accounts.length} accounts',
+            style: const TextStyle(color: AppColors.blue),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// A square button under the total balance.
+class _QuickAction extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+
+  const _QuickAction({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Expanded(
+      child: Card(
+        margin: EdgeInsets.zero,
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 16),
+            child: Column(
+              children: [
+                Icon(icon, color: AppColors.gold, size: 30),
+                const SizedBox(height: 8),
+                Text(label),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
