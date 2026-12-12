@@ -1,0 +1,1130 @@
+2026.12.10 09:58:47 WARN  Using H2 2.5.250 which is newer than the version Flyway has been verified with. The latest verified version of H2 is 2.3.232.
+2026.12.10 09:58:47 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\exception\ProductNotFoundException.java. Using fallback presentation compiler.
+Dec 10, 2026 9:58:48 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 1
+2026.12.10 09:58:49 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\exception\ProductNotFoundException.java. Using fallback presentation compiler.
+2026.12.10 09:58:49 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\model\Product.java. Using fallback presentation compiler.
+2026.12.10 09:58:49 WARN  no build tool detected in workspace 'D:\Android Projects'. The most common cause for this problem is that the editor was opened in the wrong working directory, for example if you use sbt then the workspace directory should contain build.sbt. 
+2026.12.10 09:58:49 WARN  Build server is not auto-connectable.
+2026.12.10 09:58:49 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\dto\ProductRequest.java
+2026.12.10 09:58:49 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\dto\ProductResponse.java
+2026.12.10 09:58:49 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\exception\ProductNotFoundException.java
+2026.12.10 09:58:49 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\model\Product.java
+2026.12.10 09:58:51 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\model\Product.java. Using fallback presentation compiler.
+2026.12.10 09:58:51 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\model\Product.java. Using fallback presentation compiler.
+2026.12.10 09:58:52 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\model\Product.java. Using fallback presentation compiler.
+2026.12.10 09:58:52 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/model/Product.java. Output:
+
+Dec 10, 2026 9:58:52 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 6
+2026.12.10 09:58:52 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\model\Product.java. Using fallback presentation compiler.
+2026.12.10 09:58:52 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\model\Product.java. Using fallback presentation compiler.
+2026.12.10 09:58:52 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\model\Product.java. Using fallback presentation compiler.
+Dec 10, 2026 9:58:52 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 11
+2026.12.10 09:58:52 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\model\Product.java. Using fallback presentation compiler.
+Dec 10, 2026 9:58:53 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 13
+2026.12.10 09:58:52 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\model\Product.java. Using fallback presentation compiler.
+2026.12.10 09:58:52 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\model\Product.java. Using fallback presentation compiler.
+2026.12.10 09:58:52 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\model\Product.java. Using fallback presentation compiler.
+2026.12.10 09:58:52 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\model\Product.java. Using fallback presentation compiler.
+Dec 10, 2026 9:58:53 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 15
+Dec 10, 2026 9:58:53 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 19
+2026.12.10 09:58:52 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\model\Product.java. Using fallback presentation compiler.
+2026.12.10 09:58:53 INFO  time: code lens generation in 2.18s
+2026.12.10 09:58:52 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\model\Product.java. Using fallback presentation compiler.
+Dec 10, 2026 9:58:53 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 18
+Dec 10, 2026 9:58:53 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 5
+2026.12.10 09:58:53 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\model\Product.java. Using fallback presentation compiler.
+2026.12.10 09:58:53 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\model\Product.java. Using fallback presentation compiler.
+2026.12.10 09:58:53 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/dto/ProductResponse.java. Output:
+
+2026.12.10 09:58:53 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\model\Product.java. Using fallback presentation compiler.
+2026.12.10 09:58:54 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\model\Product.java
+2026.12.10 09:58:53 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\model\Product.java. Using fallback presentation compiler.
+2026.12.10 09:58:54 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/dto/ProductRequest.java. Output:
+
+Dec 10, 2026 9:58:54 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 22
+2026.12.10 09:58:53 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\model\Product.java. Using fallback presentation compiler.
+2026.12.10 09:58:53 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\model\Product.java. Using fallback presentation compiler.
+2026.12.10 09:58:54 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/exception/ProductNotFoundException.java. Output:
+
+2026.12.10 09:58:54 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/model/Product.java. Output:
+
+2026.12.10 09:58:56 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\model\Product.java
+2026.12.10 09:59:01 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\repository\ProductRepository.java
+2026.12.10 09:59:01 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\repository\ProductRepository.java. Using fallback presentation compiler.
+Dec 10, 2026 9:59:01 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 37
+2026.12.10 09:59:01 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\repository\ProductRepository.java. Using fallback presentation compiler.
+2026.12.10 09:59:01 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/repository/ProductRepository.java. Output:
+
+2026.12.10 09:59:01 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\repository\ProductRepository.java. Using fallback presentation compiler.
+2026.12.10 09:59:03 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\repository\ProductRepository.java. Using fallback presentation compiler.
+2026.12.10 09:59:03 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\repository\ProductRepository.java. Using fallback presentation compiler.
+2026.12.10 09:59:05 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\repository\ProductRepository.java. Using fallback presentation compiler.
+2026.12.10 09:59:05 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\repository\ProductRepository.java. Using fallback presentation compiler.
+2026.12.10 09:59:06 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/repository/ProductRepository.java. Output:
+
+2026.12.10 09:59:08 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\QuickcartBackendApplication.java
+2026.12.10 09:59:08 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\QuickcartBackendApplication.java. Using fallback presentation compiler.
+2026.12.10 09:59:08 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/QuickcartBackendApplication.java. Output:
+
+Dec 10, 2026 9:59:08 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 53
+2026.12.10 09:59:08 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\QuickcartBackendApplication.java. Using fallback presentation compiler.
+2026.12.10 09:59:08 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\repository\ProductRepository.java
+2026.12.10 09:59:08 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\QuickcartBackendApplication.java. Using fallback presentation compiler.
+2026.12.10 09:59:12 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\QuickcartBackendApplication.java. Using fallback presentation compiler.
+2026.12.10 09:59:15 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\QuickcartBackendApplication.java. Using fallback presentation compiler.
+2026.12.10 09:59:18 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\dto\ProductRequest.java. Using fallback presentation compiler.
+2026.12.10 09:59:25 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\QuickcartBackendApplication.java. Using fallback presentation compiler.
+2026.12.10 09:59:25 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\repository\ProductRepository.java. Using fallback presentation compiler.
+2026.12.10 09:59:25 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\repository\ProductRepository.java
+2026.12.10 09:59:27 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\repository\ProductRepository.java. Using fallback presentation compiler.
+2026.12.10 09:59:27 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\model\Product.java. Using fallback presentation compiler.
+2026.12.10 09:59:27 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\model\Product.java
+2026.12.10 09:59:29 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\model\Product.java. Using fallback presentation compiler.
+2026.12.10 09:59:29 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\dto\ProductResponse.java. Using fallback presentation compiler.
+2026.12.10 09:59:29 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\dto\ProductResponse.java
+Dec 10, 2026 9:59:29 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 71
+2026.12.10 09:59:32 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\dto\ProductResponse.java. Using fallback presentation compiler.
+2026.12.10 09:59:32 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\dto\ProductRequest.java. Using fallback presentation compiler.
+2026.12.10 09:59:32 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\dto\ProductRequest.java
+Dec 10, 2026 9:59:32 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 75
+2026.12.10 09:59:37 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\dto\ProductRequest.java. Using fallback presentation compiler.
+2026.12.10 10:00:02 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\dto\ProductRequest.java. Using fallback presentation compiler.
+2026.12.10 10:03:58 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java
+2026.12.10 10:03:58 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 10:03:58 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/controller/ProductController.java. Output:
+
+2026.12.10 10:03:59 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 10:04:03 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+Dec 10, 2026 10:04:04 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 84
+2026.12.10 10:04:15 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 10:04:17 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 10:13:35 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 10:13:35 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\model\Product.java. Using fallback presentation compiler.
+2026.12.10 10:13:36 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\model\Product.java
+Dec 10, 2026 10:13:36 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 94
+2026.12.10 10:13:36 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/model/Product.java. Output:
+
+2026.12.10 10:13:36 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\model\Product.java. Using fallback presentation compiler.
+Dec 10, 2026 10:13:37 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 97
+2026.12.10 10:36:12 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\model\Product.java. Using fallback presentation compiler.
+2026.12.10 10:36:12 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\repository\ProductRepository.java. Using fallback presentation compiler.
+2026.12.10 10:36:12 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\repository\ProductRepository.java
+Dec 10, 2026 10:36:12 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 117
+2026.12.10 10:36:13 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/repository/ProductRepository.java. Output:
+
+2026.12.10 10:39:17 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\repository\ProductRepository.java. Using fallback presentation compiler.
+2026.12.10 10:39:17 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\QuickcartBackendApplication.java
+2026.12.10 10:39:17 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\QuickcartBackendApplication.java. Using fallback presentation compiler.
+Dec 10, 2026 10:39:17 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 128
+2026.12.10 10:39:17 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\QuickcartBackendApplication.java. Using fallback presentation compiler.
+2026.12.10 10:39:17 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/QuickcartBackendApplication.java. Output:
+
+2026.12.10 10:39:17 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\QuickcartBackendApplication.java. Using fallback presentation compiler.
+2026.12.10 10:39:21 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\QuickcartBackendApplication.java. Using fallback presentation compiler.
+2026.12.10 10:39:21 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\ProductService.java
+2026.12.10 10:39:21 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\ProductService.java. Using fallback presentation compiler.
+2026.12.10 10:39:21 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\ProductService.java. Using fallback presentation compiler.
+2026.12.10 10:39:21 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/service/ProductService.java. Output:
+
+2026.12.10 10:39:22 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\ProductService.java. Using fallback presentation compiler.
+2026.12.10 10:39:24 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\ProductService.java. Using fallback presentation compiler.
+2026.12.10 10:39:25 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\ProductService.java. Using fallback presentation compiler.
+2026.12.10 10:39:25 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\ProductService.java. Using fallback presentation compiler.
+2026.12.10 10:39:27 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\ProductService.java. Using fallback presentation compiler.
+2026.12.10 10:39:27 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/service/ProductService.java. Output:
+
+2026.12.10 10:39:28 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\ProductService.java. Using fallback presentation compiler.
+2026.12.10 10:39:28 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/service/ProductService.java. Output:
+
+2026.12.10 10:39:28 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\ProductService.java
+2026.12.10 10:39:28 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\ProductService.java
+2026.12.10 10:39:29 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\ProductService.java. Using fallback presentation compiler.
+2026.12.10 10:39:32 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\repository\ProductRepository.java
+2026.12.10 10:39:32 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/repository/ProductRepository.java. Output:
+
+2026.12.10 10:39:46 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java
+2026.12.10 10:39:46 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 10:39:46 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/controller/ProductController.java. Output:
+
+2026.12.10 10:39:46 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 10:39:46 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 10:39:49 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 10:39:51 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 10:39:51 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\model\Product.java
+2026.12.10 10:39:51 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\model\Product.java. Using fallback presentation compiler.
+2026.12.10 10:39:51 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/model/Product.java. Output:
+
+2026.12.10 10:39:51 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\model\Product.java. Using fallback presentation compiler.
+2026.12.10 10:39:55 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\model\Product.java. Using fallback presentation compiler.
+2026.12.10 10:42:32 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\repository\ProductRepository.java. Using fallback presentation compiler.
+2026.12.10 10:43:16 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\model\Product.java. Using fallback presentation compiler.
+2026.12.10 10:43:19 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\model\Product.java. Using fallback presentation compiler.
+2026.12.10 10:43:24 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\model\Product.java. Using fallback presentation compiler.
+2026.12.10 10:43:29 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\model\Product.java. Using fallback presentation compiler.
+2026.12.10 10:43:29 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\repository\ProductRepository.java
+2026.12.10 10:43:29 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\repository\ProductRepository.java. Using fallback presentation compiler.
+2026.12.10 10:43:29 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/repository/ProductRepository.java. Output:
+
+2026.12.10 10:43:52 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\ProductService.java. Using fallback presentation compiler.
+2026.12.10 10:43:52 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\ProductService.java
+2026.12.10 10:43:54 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\repository\ProductRepository.java. Using fallback presentation compiler.
+2026.12.10 10:43:54 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\repository\ProductRepository.java
+2026.12.10 10:44:02 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\ProductService.java. Using fallback presentation compiler.
+2026.12.10 10:44:02 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\ProductService.java
+2026.12.10 10:44:02 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\ProductService.java. Using fallback presentation compiler.
+2026.12.10 10:44:05 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\repository\ProductRepository.java. Using fallback presentation compiler.
+2026.12.10 10:44:05 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\repository\ProductRepository.java
+2026.12.10 10:45:11 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\repository\ProductRepository.java. Using fallback presentation compiler.
+2026.12.10 10:45:12 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\model\Product.java
+2026.12.10 10:45:11 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\model\Product.java. Using fallback presentation compiler.
+2026.12.10 10:45:12 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/model/Product.java. Output:
+
+2026.12.10 10:45:13 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\ProductService.java. Using fallback presentation compiler.
+2026.12.10 10:45:13 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\ProductService.java
+2026.12.10 10:45:34 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\ProductService.java. Using fallback presentation compiler.
+2026.12.10 10:46:47 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\ProductService.java. Using fallback presentation compiler.
+2026.12.10 10:46:47 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\ProductService.java. Using fallback presentation compiler.
+2026.12.10 10:46:47 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\ProductService.java. Using fallback presentation compiler.
+2026.12.10 10:46:48 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\ProductService.java. Using fallback presentation compiler.
+2026.12.10 10:46:51 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\ProductService.java. Using fallback presentation compiler.
+2026.12.10 10:46:51 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\ProductService.java. Using fallback presentation compiler.
+2026.12.10 10:46:54 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\ProductService.java. Using fallback presentation compiler.
+2026.12.10 10:46:54 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\ProductService.java. Using fallback presentation compiler.
+2026.12.10 10:46:54 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\ProductService.java. Using fallback presentation compiler.
+2026.12.10 10:46:54 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\ProductService.java. Using fallback presentation compiler.
+2026.12.10 10:50:30 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\model\Product.java. Using fallback presentation compiler.
+2026.12.10 10:50:30 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\QuickcartBackendApplication.java. Using fallback presentation compiler.
+2026.12.10 10:50:30 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\QuickcartBackendApplication.java
+Dec 10, 2026 10:50:31 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 306
+2026.12.10 10:50:30 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\QuickcartBackendApplication.java. Using fallback presentation compiler.
+2026.12.10 10:50:31 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/QuickcartBackendApplication.java. Output:
+
+2026.12.10 10:50:31 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\QuickcartBackendApplication.java. Using fallback presentation compiler.
+2026.12.10 10:51:00 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\QuickcartBackendApplication.java. Using fallback presentation compiler.
+2026.12.10 10:52:12 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\QuickcartBackendApplication.java. Using fallback presentation compiler.
+2026.12.10 10:52:12 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\QuickcartBackendApplication.java. Using fallback presentation compiler.
+2026.12.10 10:52:12 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\QuickcartBackendApplication.java. Using fallback presentation compiler.
+2026.12.10 11:01:39 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\QuickcartBackendApplication.java. Using fallback presentation compiler.
+2026.12.10 11:01:50 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\QuickcartBackendApplication.java. Using fallback presentation compiler.
+2026.12.10 11:01:50 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:01:50 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java
+2026.12.10 11:01:50 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:01:50 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/controller/ProductController.java. Output:
+
+2026.12.10 11:01:50 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:01:51 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:24:22 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:24:24 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:28:34 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:29:21 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:36:21 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java
+2026.12.10 11:36:22 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:36:40 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:46:17 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:47:50 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:47:50 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:47:51 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:47:51 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:47:52 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/controller/ProductController.java. Output:
+
+2026.12.10 11:47:53 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:47:53 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:47:53 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/controller/ProductController.java. Output:
+
+2026.12.10 11:47:53 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:47:54 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java
+2026.12.10 11:47:57 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:47:57 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:47:57 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:47:57 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/controller/ProductController.java. Output:
+
+2026.12.10 11:47:57 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:47:58 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:47:58 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:47:58 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/controller/ProductController.java. Output:
+
+2026.12.10 11:47:58 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:47:59 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java
+2026.12.10 11:47:58 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:48:00 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:48:00 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:48:00 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/controller/ProductController.java. Output:
+
+2026.12.10 11:48:01 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:48:01 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:48:01 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/controller/ProductController.java. Output:
+
+2026.12.10 11:48:01 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:48:01 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:48:01 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/controller/ProductController.java. Output:
+
+2026.12.10 11:48:01 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:48:01 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:48:02 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/controller/ProductController.java. Output:
+
+2026.12.10 11:48:02 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:48:03 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java
+2026.12.10 11:48:02 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:48:03 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:48:03 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/controller/ProductController.java. Output:
+
+2026.12.10 11:48:03 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:48:04 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java
+2026.12.10 11:48:04 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:48:04 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:48:05 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/controller/ProductController.java. Output:
+
+2026.12.10 11:48:04 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:48:05 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java
+2026.12.10 11:48:09 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:48:09 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:48:09 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/controller/ProductController.java. Output:
+
+2026.12.10 11:48:09 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:48:10 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java
+2026.12.10 11:48:10 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:48:13 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+Dec 10, 2026 11:48:13 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 468
+2026.12.10 11:48:13 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:48:13 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:48:14 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:48:14 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:48:14 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/controller/ProductController.java. Output:
+
+2026.12.10 11:48:14 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:48:14 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:48:14 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:48:15 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/controller/ProductController.java. Output:
+
+2026.12.10 11:48:16 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:48:16 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java
+2026.12.10 11:48:17 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:48:17 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:48:17 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:48:18 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:48:19 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/controller/ProductController.java. Output:
+
+2026.12.10 11:48:18 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:48:18 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:48:19 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/controller/ProductController.java. Output:
+
+2026.12.10 11:48:20 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:48:20 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java
+2026.12.10 11:48:21 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:48:21 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:48:21 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:48:23 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:48:23 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 11:48:23 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/controller/ProductController.java. Output:
+
+2026.12.10 11:48:24 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java
+2026.12.10 12:01:14 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\DataSeeder.java
+2026.12.10 12:01:14 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\DataSeeder.java. Using fallback presentation compiler.
+2026.12.10 12:01:14 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\DataSeeder.java. Using fallback presentation compiler.
+2026.12.10 12:01:15 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/config/DataSeeder.java. Output:
+
+2026.12.10 12:01:14 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\DataSeeder.java. Using fallback presentation compiler.
+2026.12.10 12:01:16 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\DataSeeder.java. Using fallback presentation compiler.
+2026.12.10 12:01:16 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\DataSeeder.java. Using fallback presentation compiler.
+2026.12.10 12:01:18 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\DataSeeder.java. Using fallback presentation compiler.
+2026.12.10 12:01:31 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\DataSeeder.java. Using fallback presentation compiler.
+2026.12.10 12:01:31 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 12:01:31 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java
+2026.12.10 12:01:35 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 12:01:35 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 12:01:37 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 12:01:37 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 12:01:37 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 12:01:38 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 12:01:39 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/controller/ProductController.java. Output:
+
+2026.12.10 12:01:38 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 12:01:39 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/controller/ProductController.java. Output:
+
+2026.12.10 12:01:40 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 12:01:40 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java
+2026.12.10 12:01:43 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 12:01:44 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 12:01:45 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 12:01:53 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\ProductService.java. Using fallback presentation compiler.
+2026.12.10 12:01:53 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\ProductService.java
+2026.12.10 12:01:53 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\ProductService.java. Using fallback presentation compiler.
+2026.12.10 12:01:53 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\ProductService.java. Using fallback presentation compiler.
+2026.12.10 12:01:53 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\ProductService.java. Using fallback presentation compiler.
+2026.12.10 12:01:59 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\ProductService.java. Using fallback presentation compiler.
+2026.12.10 12:29:36 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 12:29:37 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java
+Dec 10, 2026 12:29:37 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 573
+2026.12.10 12:29:36 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 12:43:20 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\ProductController.java. Using fallback presentation compiler.
+2026.12.10 15:50:40 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\entity\Role.java
+2026.12.10 15:50:40 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/entity/Role.java. Output:
+
+2026.12.10 15:50:41 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\entity\Role.java. Using fallback presentation compiler.
+2026.12.10 15:50:41 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/entity/Role.java. Output:
+
+2026.12.10 15:50:42 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\entity\Role.java
+2026.12.10 15:50:42 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\entity\Role.java
+2026.12.10 15:50:43 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\entity\Role.java. Using fallback presentation compiler.
+2026.12.10 15:50:43 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\entity\Role.java. Using fallback presentation compiler.
+2026.12.10 15:50:49 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\entity\Role.java. Using fallback presentation compiler.
+2026.12.10 15:50:49 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/entity/Role.java. Output:
+
+2026.12.10 15:50:49 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\entity\Role.java
+2026.12.10 15:50:53 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\entity\Role.java
+2026.12.10 15:51:19 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\entity\User.java
+2026.12.10 15:51:19 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/entity/User.java. Output:
+
+2026.12.10 15:51:20 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\entity\User.java. Using fallback presentation compiler.
+2026.12.10 15:51:20 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\entity\User.java. Using fallback presentation compiler.
+2026.12.10 15:51:20 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\entity\User.java. Using fallback presentation compiler.
+2026.12.10 15:51:21 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/entity/User.java. Output:
+
+2026.12.10 15:51:20 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\entity\User.java. Using fallback presentation compiler.
+2026.12.10 15:51:21 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/entity/User.java. Output:
+
+2026.12.10 15:51:22 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\entity\User.java
+2026.12.10 15:51:24 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\entity\User.java. Using fallback presentation compiler.
+2026.12.10 15:51:26 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\entity\User.java. Using fallback presentation compiler.
+2026.12.10 15:51:26 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\entity\User.java. Using fallback presentation compiler.
+2026.12.10 15:51:28 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\entity\User.java. Using fallback presentation compiler.
+2026.12.10 15:51:28 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\entity\User.java. Using fallback presentation compiler.
+2026.12.10 15:51:28 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\entity\User.java. Using fallback presentation compiler.
+2026.12.10 15:51:36 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\entity\User.java. Using fallback presentation compiler.
+2026.12.10 15:51:36 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\entity\User.java. Using fallback presentation compiler.
+2026.12.10 15:51:36 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\entity\User.java. Using fallback presentation compiler.
+2026.12.10 15:51:36 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\entity\User.java. Using fallback presentation compiler.
+2026.12.10 15:51:37 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/entity/User.java. Output:
+
+2026.12.10 15:51:38 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\entity\User.java. Using fallback presentation compiler.
+2026.12.10 15:51:38 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/entity/User.java. Output:
+
+2026.12.10 15:51:38 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\entity\User.java
+2026.12.10 15:51:40 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\entity\User.java. Using fallback presentation compiler.
+2026.12.10 15:51:40 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\entity\User.java. Using fallback presentation compiler.
+2026.12.10 15:51:40 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\entity\User.java. Using fallback presentation compiler.
+2026.12.10 15:51:43 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\entity\User.java. Using fallback presentation compiler.
+2026.12.10 15:51:43 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/entity/User.java. Output:
+
+2026.12.10 15:51:44 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\entity\User.java
+2026.12.10 15:51:45 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\entity\User.java
+2026.12.10 15:52:36 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\repository\UserRepository.java
+2026.12.10 15:52:36 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/repository/UserRepository.java. Output:
+
+2026.12.10 15:52:36 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\repository\UserRepository.java. Using fallback presentation compiler.
+2026.12.10 15:52:36 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\repository\UserRepository.java. Using fallback presentation compiler.
+Dec 10, 2026 3:52:37 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 666
+2026.12.10 15:52:36 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\repository\UserRepository.java. Using fallback presentation compiler.
+2026.12.10 15:52:37 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/repository/UserRepository.java. Output:
+
+2026.12.10 15:52:37 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\repository\UserRepository.java
+2026.12.10 15:52:36 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\repository\UserRepository.java. Using fallback presentation compiler.
+2026.12.10 15:52:38 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\repository\UserRepository.java. Using fallback presentation compiler.
+Dec 10, 2026 3:52:38 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 674
+2026.12.10 15:52:38 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\repository\UserRepository.java. Using fallback presentation compiler.
+2026.12.10 15:52:38 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/repository/UserRepository.java. Output:
+
+2026.12.10 15:52:38 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\repository\UserRepository.java. Using fallback presentation compiler.
+2026.12.10 15:52:39 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/repository/UserRepository.java. Output:
+
+2026.12.10 15:52:39 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\repository\UserRepository.java. Using fallback presentation compiler.
+2026.12.10 15:52:39 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\repository\UserRepository.java
+2026.12.10 15:52:40 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\repository\UserRepository.java. Using fallback presentation compiler.
+2026.12.10 15:52:40 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\repository\UserRepository.java. Using fallback presentation compiler.
+2026.12.10 15:52:43 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\repository\UserRepository.java. Using fallback presentation compiler.
+2026.12.10 15:52:43 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/repository/UserRepository.java. Output:
+
+2026.12.10 15:52:44 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\repository\UserRepository.java
+2026.12.10 15:54:01 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\entity\Role.java. Using fallback presentation compiler.
+2026.12.10 15:54:03 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\repository\UserRepository.java. Using fallback presentation compiler.
+2026.12.10 15:54:30 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\entity\Role.java. Using fallback presentation compiler.
+2026.12.10 15:54:30 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\repository\UserRepository.java. Using fallback presentation compiler.
+2026.12.10 15:54:30 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\entity\User.java. Using fallback presentation compiler.
+2026.12.10 15:54:30 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/repository/UserRepository.java. Output:
+
+2026.12.10 15:54:30 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\repository\UserRepository.java. Using fallback presentation compiler.
+2026.12.10 15:54:30 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/repository/UserRepository.java. Output:
+
+2026.12.10 15:55:10 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\repository\UserRepository.java. Using fallback presentation compiler.
+2026.12.10 15:55:10 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\repository\UserRepository.java. Using fallback presentation compiler.
+2026.12.10 15:56:41 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\repository\UserRepository.java. Using fallback presentation compiler.
+2026.12.10 15:56:41 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\repository\UserRepository.java. Using fallback presentation compiler.
+2026.12.10 15:57:19 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\entity\User.java. Using fallback presentation compiler.
+2026.12.10 15:57:19 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\entity\User.java
+2026.12.10 15:57:20 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/entity/User.java. Output:
+
+2026.12.10 16:30:19 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\entity\User.java. Using fallback presentation compiler.
+2026.12.10 16:30:19 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\entity\User.java. Using fallback presentation compiler.
+2026.12.10 16:30:19 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\entity\User.java. Using fallback presentation compiler.
+2026.12.10 16:30:19 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\entity\User.java. Using fallback presentation compiler.
+2026.12.10 16:39:19 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\entity\User.java. Using fallback presentation compiler.
+2026.12.10 16:39:37 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java
+2026.12.10 16:39:37 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/config/SecurityConfig.java. Output:
+
+2026.12.10 16:39:38 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 16:39:38 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 16:39:39 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/config/SecurityConfig.java. Output:
+
+2026.12.10 16:39:38 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 16:39:39 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/config/SecurityConfig.java. Output:
+
+2026.12.10 16:39:39 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+Dec 10, 2026 4:39:40 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 735
+2026.12.10 16:39:40 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java
+2026.12.10 16:39:42 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 16:39:42 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 16:39:43 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 16:39:42 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 16:39:43 INFO  Created report: Optional[file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/config/SecurityConfig.java]
+2026.12.10 16:39:43 INFO  empty definition using pc, found symbol in pc:  (full report at: "D:\Android Projects\.metals\.reports\metals-full\2026-12-10\r_empty-definition_16-39-43-361.md")
+Dec 10, 2026 4:39:43 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 741
+2026.12.10 16:39:44 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 16:39:44 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/config/SecurityConfig.java. Output:
+
+2026.12.10 16:39:44 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java
+2026.12.10 16:39:52 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 16:39:52 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/config/SecurityConfig.java. Output:
+
+2026.12.10 16:39:53 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java
+2026.12.10 16:39:54 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 16:39:54 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 16:39:58 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 16:39:58 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/config/SecurityConfig.java. Output:
+
+2026.12.10 16:39:59 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java
+2026.12.10 16:39:58 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 16:40:00 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java
+2026.12.10 16:40:16 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 16:40:24 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 16:41:32 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 16:41:53 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\dto\AuthResponse.java
+2026.12.10 16:41:53 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\dto\AuthResponse.java. Using fallback presentation compiler.
+2026.12.10 16:41:53 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/dto/AuthResponse.java. Output:
+
+2026.12.10 16:41:53 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\dto\AuthResponse.java. Using fallback presentation compiler.
+2026.12.10 16:41:53 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\dto\AuthResponse.java. Using fallback presentation compiler.
+2026.12.10 16:41:57 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\dto\AuthResponse.java. Using fallback presentation compiler.
+2026.12.10 16:41:57 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\dto\LoginRequest.java
+2026.12.10 16:41:57 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\dto\LoginRequest.java. Using fallback presentation compiler.
+2026.12.10 16:41:57 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/dto/LoginRequest.java. Output:
+
+Dec 10, 2026 4:41:57 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 776
+2026.12.10 16:41:57 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\dto\LoginRequest.java. Using fallback presentation compiler.
+2026.12.10 16:41:57 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\dto\LoginRequest.java. Using fallback presentation compiler.
+2026.12.10 16:42:11 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 16:44:46 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\dto\LoginRequest.java. Using fallback presentation compiler.
+2026.12.10 16:48:47 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\entity\Role.java. Using fallback presentation compiler.
+2026.12.10 16:48:48 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\entity\User.java. Using fallback presentation compiler.
+2026.12.10 16:48:48 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 16:48:50 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\repository\UserRepository.java. Using fallback presentation compiler.
+2026.12.10 16:48:54 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\repository\UserRepository.java. Using fallback presentation compiler.
+2026.12.10 16:48:54 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\repository\UserRepository.java
+Dec 10, 2026 4:48:54 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 783
+2026.12.10 16:48:55 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/repository/UserRepository.java. Output:
+
+2026.12.10 16:48:57 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\repository\UserRepository.java. Using fallback presentation compiler.
+2026.12.10 16:48:57 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\repository\UserRepository.java. Using fallback presentation compiler.
+2026.12.10 16:48:59 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\repository\UserRepository.java. Using fallback presentation compiler.
+2026.12.10 16:52:28 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\JwtConfig.java
+2026.12.10 16:52:28 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/config/JwtConfig.java. Output:
+
+2026.12.10 16:52:29 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\JwtConfig.java. Using fallback presentation compiler.
+2026.12.10 16:52:29 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\JwtConfig.java. Using fallback presentation compiler.
+2026.12.10 16:52:29 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\JwtConfig.java. Using fallback presentation compiler.
+2026.12.10 16:52:29 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/config/JwtConfig.java. Output:
+
+2026.12.10 16:52:29 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\JwtConfig.java. Using fallback presentation compiler.
+2026.12.10 16:52:30 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\JwtConfig.java
+2026.12.10 16:52:29 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\JwtConfig.java. Using fallback presentation compiler.
+2026.12.10 16:52:30 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\JwtConfig.java. Using fallback presentation compiler.
+2026.12.10 16:52:30 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\JwtConfig.java. Using fallback presentation compiler.
+2026.12.10 16:52:31 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/config/JwtConfig.java. Output:
+
+2026.12.10 16:52:32 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\JwtConfig.java. Using fallback presentation compiler.
+2026.12.10 16:52:32 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/config/JwtConfig.java. Output:
+
+2026.12.10 16:52:32 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\JwtConfig.java. Using fallback presentation compiler.
+2026.12.10 16:52:33 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\JwtConfig.java
+2026.12.10 16:52:34 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\JwtConfig.java. Using fallback presentation compiler.
+2026.12.10 16:52:34 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\JwtConfig.java. Using fallback presentation compiler.
+Dec 10, 2026 4:52:34 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 816
+2026.12.10 16:52:34 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\JwtConfig.java. Using fallback presentation compiler.
+2026.12.10 16:52:34 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\JwtConfig.java. Using fallback presentation compiler.
+Dec 10, 2026 4:52:34 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 817
+2026.12.10 16:52:36 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java
+2026.12.10 16:52:36 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/config/SecurityConfig.java. Output:
+
+2026.12.10 16:52:37 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\JwtConfig.java. Using fallback presentation compiler.
+2026.12.10 16:52:38 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/config/JwtConfig.java. Output:
+
+2026.12.10 16:52:39 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\JwtConfig.java
+2026.12.10 16:52:40 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\JwtConfig.java
+2026.12.10 16:53:34 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\JwtConfig.java. Using fallback presentation compiler.
+2026.12.10 16:53:39 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\security\CustomUserDetailsService.java
+2026.12.10 16:53:39 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/security/CustomUserDetailsService.java. Output:
+
+2026.12.10 16:53:39 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\security\CustomUserDetailsService.java. Using fallback presentation compiler.
+2026.12.10 16:53:39 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\security\CustomUserDetailsService.java. Using fallback presentation compiler.
+2026.12.10 16:53:39 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\security\CustomUserDetailsService.java. Using fallback presentation compiler.
+2026.12.10 16:53:39 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/security/CustomUserDetailsService.java. Output:
+
+2026.12.10 16:53:39 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\security\CustomUserDetailsService.java. Using fallback presentation compiler.
+2026.12.10 16:53:40 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\security\CustomUserDetailsService.java
+2026.12.10 16:53:48 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\security\CustomUserDetailsService.java. Using fallback presentation compiler.
+2026.12.10 16:53:48 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\security\CustomUserDetailsService.java. Using fallback presentation compiler.
+2026.12.10 16:53:48 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/security/CustomUserDetailsService.java. Output:
+
+2026.12.10 16:53:49 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\security\CustomUserDetailsService.java. Using fallback presentation compiler.
+2026.12.10 16:53:49 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/security/CustomUserDetailsService.java. Output:
+
+2026.12.10 16:53:50 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\security\CustomUserDetailsService.java
+2026.12.10 16:53:52 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\security\CustomUserDetailsService.java. Using fallback presentation compiler.
+2026.12.10 16:53:52 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\security\CustomUserDetailsService.java. Using fallback presentation compiler.
+2026.12.10 16:53:55 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\security\CustomUserDetailsService.java. Using fallback presentation compiler.
+2026.12.10 16:53:56 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/security/CustomUserDetailsService.java. Output:
+
+2026.12.10 16:53:56 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\security\CustomUserDetailsService.java
+2026.12.10 16:53:57 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\security\CustomUserDetailsService.java
+2026.12.10 16:54:25 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\security\JwtService.java
+2026.12.10 16:54:25 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/security/JwtService.java. Output:
+
+2026.12.10 16:54:26 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\security\JwtService.java. Using fallback presentation compiler.
+2026.12.10 16:54:26 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\security\JwtService.java. Using fallback presentation compiler.
+2026.12.10 16:54:26 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/security/JwtService.java. Output:
+
+2026.12.10 16:54:26 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\security\JwtService.java
+2026.12.10 16:54:26 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\security\JwtService.java. Using fallback presentation compiler.
+2026.12.10 16:54:27 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\security\JwtService.java. Using fallback presentation compiler.
+Dec 10, 2026 4:54:27 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 870
+2026.12.10 16:54:27 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\security\JwtService.java. Using fallback presentation compiler.
+2026.12.10 16:54:26 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/security/JwtService.java. Output:
+
+2026.12.10 16:54:27 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\security\JwtService.java. Using fallback presentation compiler.
+2026.12.10 16:54:28 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/security/JwtService.java. Output:
+
+2026.12.10 16:54:28 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\security\JwtService.java. Using fallback presentation compiler.
+Dec 10, 2026 4:54:28 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 878
+2026.12.10 16:54:28 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\security\JwtService.java
+2026.12.10 16:54:30 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\security\JwtService.java. Using fallback presentation compiler.
+2026.12.10 16:54:30 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\security\JwtService.java. Using fallback presentation compiler.
+2026.12.10 16:54:33 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\security\JwtService.java. Using fallback presentation compiler.
+2026.12.10 16:54:34 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/security/JwtService.java. Output:
+
+2026.12.10 16:54:34 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\security\JwtService.java
+2026.12.10 16:54:47 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\security\JwtService.java. Using fallback presentation compiler.
+2026.12.10 16:55:01 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\AuthService.java
+2026.12.10 16:55:01 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/service/AuthService.java. Output:
+
+2026.12.10 16:55:02 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\AuthService.java. Using fallback presentation compiler.
+2026.12.10 16:55:02 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\AuthService.java. Using fallback presentation compiler.
+2026.12.10 16:55:02 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\AuthService.java. Using fallback presentation compiler.
+2026.12.10 16:55:02 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/service/AuthService.java. Output:
+
+2026.12.10 16:55:02 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\AuthService.java. Using fallback presentation compiler.
+2026.12.10 16:55:02 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/service/AuthService.java. Output:
+
+2026.12.10 16:55:03 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\AuthService.java. Using fallback presentation compiler.
+2026.12.10 16:55:03 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\AuthService.java
+2026.12.10 16:55:03 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\AuthService.java. Using fallback presentation compiler.
+2026.12.10 16:55:03 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\AuthService.java. Using fallback presentation compiler.
+2026.12.10 16:55:04 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/service/AuthService.java. Output:
+
+2026.12.10 16:55:04 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\AuthService.java. Using fallback presentation compiler.
+2026.12.10 16:55:04 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/service/AuthService.java. Output:
+
+2026.12.10 16:55:05 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\AuthService.java
+2026.12.10 16:55:07 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\AuthService.java. Using fallback presentation compiler.
+2026.12.10 16:55:07 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\AuthService.java. Using fallback presentation compiler.
+2026.12.10 16:55:10 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\AuthService.java. Using fallback presentation compiler.
+2026.12.10 16:55:10 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/service/AuthService.java. Output:
+
+2026.12.10 16:55:11 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\AuthService.java
+2026.12.10 16:55:24 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\AuthService.java. Using fallback presentation compiler.
+2026.12.10 16:55:36 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 16:55:38 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\AuthController.java
+2026.12.10 16:55:38 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/controller/AuthController.java. Output:
+
+2026.12.10 16:55:39 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.10 16:55:39 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.10 16:55:39 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.10 16:55:39 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/controller/AuthController.java. Output:
+
+2026.12.10 16:55:39 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.10 16:55:39 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.10 16:55:39 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\AuthController.java
+2026.12.10 16:55:40 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.10 16:55:40 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/controller/AuthController.java. Output:
+
+2026.12.10 16:55:40 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.10 16:55:40 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/controller/AuthController.java. Output:
+
+2026.12.10 16:55:41 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.10 16:55:41 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\AuthController.java
+2026.12.10 16:55:42 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.10 16:55:42 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.10 16:55:44 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.10 16:55:44 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.10 16:55:47 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.10 16:55:47 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/controller/AuthController.java. Output:
+
+2026.12.10 16:55:48 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\AuthController.java
+2026.12.10 16:55:50 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\AuthController.java
+2026.12.10 16:56:41 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.10 16:57:07 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.10 16:57:56 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\AuthService.java
+2026.12.10 16:57:57 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\security\JwtService.java
+2026.12.10 16:57:58 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\security\JwtService.java. Using fallback presentation compiler.
+2026.12.10 16:57:58 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\security\CustomUserDetailsService.java
+2026.12.10 16:57:59 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\security\CustomUserDetailsService.java. Using fallback presentation compiler.
+2026.12.10 16:57:59 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\JwtConfig.java
+2026.12.10 16:58:01 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\JwtConfig.java. Using fallback presentation compiler.
+2026.12.10 16:58:01 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\AuthService.java. Using fallback presentation compiler.
+2026.12.10 16:58:38 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\AuthController.java. Using fallback presentation compiler.
+Dec 10, 2026 5:06:03 PM org.eclipse.lsp4j.jsonrpc.services.GenericEndpoint notify
+INFO: Unsupported notification method: $/setTrace
+2026.12.10 17:09:25 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java
+2026.12.10 17:09:25 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:09:25 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/config/SecurityConfig.java. Output:
+
+2026.12.10 17:09:25 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:09:25 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:09:25 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:09:26 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:09:38 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:09:38 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:09:38 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:09:39 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:09:39 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/config/SecurityConfig.java. Output:
+
+2026.12.10 17:09:39 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:09:39 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:09:39 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/config/SecurityConfig.java. Output:
+
+2026.12.10 17:09:39 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java
+2026.12.10 17:09:39 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:09:40 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java
+2026.12.10 17:09:40 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:09:43 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\AuthController.java
+2026.12.10 17:09:43 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:09:43 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/controller/AuthController.java. Output:
+
+2026.12.10 17:10:44 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:10:44 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:10:47 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:10:47 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:10:49 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:10:49 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:10:50 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:10:51 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:10:51 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:10:56 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:10:56 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:10:56 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:10:56 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:10:56 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:10:56 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/config/SecurityConfig.java. Output:
+
+2026.12.10 17:10:56 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:10:57 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java
+2026.12.10 17:10:57 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:10:58 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:10:58 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:11:09 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:11:20 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:11:22 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:11:22 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:11:22 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:11:23 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:11:52 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:11:52 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:11:53 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/config/SecurityConfig.java. Output:
+
+2026.12.10 17:12:43 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.10 17:23:05 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\OpenApiConfig.java
+2026.12.10 17:23:05 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\OpenApiConfig.java. Using fallback presentation compiler.
+2026.12.10 17:23:05 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/config/OpenApiConfig.java. Output:
+
+2026.12.10 17:23:06 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\OpenApiConfig.java. Using fallback presentation compiler.
+2026.12.10 17:23:06 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\OpenApiConfig.java. Using fallback presentation compiler.
+2026.12.10 17:23:06 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\OpenApiConfig.java. Using fallback presentation compiler.
+Dec 10, 2026 5:23:06 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 1052
+2026.12.10 17:23:06 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\OpenApiConfig.java. Using fallback presentation compiler.
+2026.12.10 17:23:06 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/config/OpenApiConfig.java. Output:
+
+2026.12.10 17:23:06 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\OpenApiConfig.java. Using fallback presentation compiler.
+2026.12.10 17:23:07 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\OpenApiConfig.java
+2026.12.10 17:23:07 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\OpenApiConfig.java. Using fallback presentation compiler.
+2026.12.10 17:23:13 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\OpenApiConfig.java. Using fallback presentation compiler.
+2026.12.10 17:23:13 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\OpenApiConfig.java. Using fallback presentation compiler.
+2026.12.10 17:23:13 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\OpenApiConfig.java. Using fallback presentation compiler.
+2026.12.10 17:23:13 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\OpenApiConfig.java. Using fallback presentation compiler.
+2026.12.10 17:23:14 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\OpenApiConfig.java. Using fallback presentation compiler.
+2026.12.10 17:23:14 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/config/OpenApiConfig.java. Output:
+
+2026.12.10 17:23:15 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\OpenApiConfig.java. Using fallback presentation compiler.
+2026.12.10 17:23:15 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/config/OpenApiConfig.java. Output:
+
+2026.12.10 17:23:15 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\OpenApiConfig.java. Using fallback presentation compiler.
+2026.12.10 17:23:15 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\OpenApiConfig.java. Using fallback presentation compiler.
+2026.12.10 17:23:15 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\OpenApiConfig.java
+2026.12.10 17:23:15 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\OpenApiConfig.java. Using fallback presentation compiler.
+2026.12.10 17:23:17 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java
+2026.12.10 17:23:17 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:23:18 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:23:18 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:23:20 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:23:20 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+Dec 10, 2026 5:23:20 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 1085
+2026.12.10 17:23:23 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:23:23 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:23:29 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:23:29 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:23:29 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:23:34 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:23:34 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:23:38 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:23:38 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:23:38 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:23:38 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/config/SecurityConfig.java. Output:
+
+2026.12.10 17:23:38 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:23:39 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java
+2026.12.10 17:23:39 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:23:39 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:23:39 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:23:43 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+Dec 10, 2026 5:23:43 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 1105
+2026.12.10 17:23:43 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:23:44 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:23:44 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:23:44 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:23:44 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:23:44 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/config/SecurityConfig.java. Output:
+
+2026.12.10 17:23:44 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:23:45 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java
+2026.12.10 17:23:45 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:24:12 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:24:14 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\OpenApiConfig.java
+2026.12.10 17:24:14 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\OpenApiConfig.java. Using fallback presentation compiler.
+2026.12.10 17:24:14 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java
+2026.12.10 17:24:16 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:24:16 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:24:16 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:24:16 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:24:16 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:24:19 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:24:37 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\OpenApiConfig.java. Using fallback presentation compiler.
+2026.12.10 17:24:45 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:25:03 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+Dec 10, 2026 5:25:03 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 1132
+2026.12.10 17:29:39 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:29:40 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.10 17:29:40 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\OpenApiConfig.java
+2026.12.10 17:29:41 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\OpenApiConfig.java. Using fallback presentation compiler.
+2026.12.10 17:29:40 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/config/OpenApiConfig.java. Output:
+
+2026.12.10 17:29:42 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\OpenApiConfig.java. Using fallback presentation compiler.
+Dec 10, 2026 5:41:47 PM org.eclipse.lsp4j.jsonrpc.services.GenericEndpoint notify
+INFO: Unsupported notification method: $/setTrace
+Dec 10, 2026 5:41:51 PM org.eclipse.lsp4j.jsonrpc.services.GenericEndpoint notify
+INFO: Unsupported notification method: $/setTrace
+Dec 10, 2026 5:41:53 PM org.eclipse.lsp4j.jsonrpc.services.GenericEndpoint notify
+INFO: Unsupported notification method: $/setTrace
+Dec 10, 2026 5:41:57 PM org.eclipse.lsp4j.jsonrpc.services.GenericEndpoint notify
+INFO: Unsupported notification method: $/setTrace
+Dec 10, 2026 5:42:01 PM org.eclipse.lsp4j.jsonrpc.services.GenericEndpoint notify
+INFO: Unsupported notification method: $/setTrace
+Dec 10, 2026 5:42:25 PM org.eclipse.lsp4j.jsonrpc.services.GenericEndpoint notify
+INFO: Unsupported notification method: $/setTrace
+Dec 10, 2026 5:42:47 PM org.eclipse.lsp4j.jsonrpc.services.GenericEndpoint notify
+INFO: Unsupported notification method: $/setTrace
+2026.12.11 09:53:10 INFO  Started: Metals version 1.6.9 in folders 'D:\Android Projects' for client Visual Studio Code 1.150.0.
+2026.12.11 09:53:10 INFO  Memory monitor started
+2026.12.11 09:53:15 WARN  Using H2 2.5.250 which is newer than the version Flyway has been verified with. The latest verified version of H2 is 2.3.232.
+2026.12.11 09:53:15 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:53:16 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:53:16 WARN  no build tool detected in workspace 'D:\Android Projects'. The most common cause for this problem is that the editor was opened in the wrong working directory, for example if you use sbt then the workspace directory should contain build.sbt. 
+2026.12.11 09:53:16 WARN  Build server is not auto-connectable.
+2026.12.11 09:53:16 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java
+2026.12.11 09:53:17 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/config/AdminBootstrap.java. Output:
+
+2026.12.11 09:53:17 INFO  time: code lens generation in 1.02s
+2026.12.11 09:53:18 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:53:18 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:53:18 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+Dec 11, 2026 9:53:18 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 5
+2026.12.11 09:53:18 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+Dec 11, 2026 9:53:18 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 7
+2026.12.11 09:53:18 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+Dec 11, 2026 9:53:18 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 9
+2026.12.11 09:53:18 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+Dec 11, 2026 9:53:18 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 10
+2026.12.11 09:53:18 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+Dec 11, 2026 9:53:18 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 11
+2026.12.11 09:53:18 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+Dec 11, 2026 9:53:19 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 12
+2026.12.11 09:53:18 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+Dec 11, 2026 9:53:19 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 13
+2026.12.11 09:53:18 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:53:48 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:53:48 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:53:48 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:53:49 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:53:49 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:53:50 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java
+2026.12.11 09:53:50 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:53:50 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/config/AdminBootstrap.java. Output:
+
+2026.12.11 09:53:53 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:53:53 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:53:56 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:53:58 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\DataSeeder.java
+2026.12.11 09:53:58 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\DataSeeder.java. Using fallback presentation compiler.
+Dec 11, 2026 9:53:58 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 37
+2026.12.11 09:53:58 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\DataSeeder.java. Using fallback presentation compiler.
+2026.12.11 09:53:58 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\DataSeeder.java. Using fallback presentation compiler.
+2026.12.11 09:53:58 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/config/DataSeeder.java. Output:
+
+2026.12.11 09:53:58 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\DataSeeder.java. Using fallback presentation compiler.
+2026.12.11 09:53:59 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\DataSeeder.java. Using fallback presentation compiler.
+2026.12.11 09:53:59 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\DataSeeder.java. Using fallback presentation compiler.
+2026.12.11 09:54:00 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\DataSeeder.java. Using fallback presentation compiler.
+2026.12.11 09:54:02 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\DataSeeder.java. Using fallback presentation compiler.
+2026.12.11 09:54:04 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\DataSeeder.java. Using fallback presentation compiler.
+2026.12.11 09:54:04 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\JwtConfig.java
+2026.12.11 09:54:04 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\JwtConfig.java. Using fallback presentation compiler.
+2026.12.11 09:54:04 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/config/JwtConfig.java. Output:
+
+2026.12.11 09:54:05 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\JwtConfig.java. Using fallback presentation compiler.
+2026.12.11 09:54:06 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\JwtConfig.java. Using fallback presentation compiler.
+2026.12.11 09:54:09 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java
+2026.12.11 09:54:09 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:13 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:13 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:16 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:16 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+Dec 11, 2026 9:54:18 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 63
+2026.12.11 09:54:18 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java
+2026.12.11 09:54:18 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:18 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/config/AdminBootstrap.java. Output:
+
+2026.12.11 09:54:18 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+Dec 11, 2026 9:54:18 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 65
+2026.12.11 09:54:18 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:18 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:18 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:20 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:20 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:20 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:20 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:21 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:21 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:21 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:21 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:22 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:21 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:21 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:22 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:22 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:22 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:22 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:23 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:22 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:22 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:23 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:24 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:24 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:24 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java
+2026.12.11 09:54:24 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:24 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/config/AdminBootstrap.java. Output:
+
+2026.12.11 09:54:25 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:25 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:31 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\JwtConfig.java. Using fallback presentation compiler.
+2026.12.11 09:54:31 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\OpenApiConfig.java
+2026.12.11 09:54:31 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\OpenApiConfig.java. Using fallback presentation compiler.
+2026.12.11 09:54:31 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/config/OpenApiConfig.java. Output:
+
+2026.12.11 09:54:32 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\OpenApiConfig.java. Using fallback presentation compiler.
+2026.12.11 09:54:35 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java
+2026.12.11 09:54:35 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:35 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+Dec 11, 2026 9:54:36 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 104
+2026.12.11 09:54:35 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:36 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:35 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:37 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:37 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:37 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:38 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:38 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:38 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:38 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:38 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:38 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:38 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:38 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:39 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:39 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:39 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:39 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:39 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:39 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:40 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java
+2026.12.11 09:54:40 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:40 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/config/AdminBootstrap.java. Output:
+
+2026.12.11 09:54:41 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:41 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:41 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:41 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:41 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:43 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:54:43 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:55:15 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\OpenApiConfig.java
+2026.12.11 09:55:15 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\OpenApiConfig.java. Using fallback presentation compiler.
+2026.12.11 09:55:17 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\OpenApiConfig.java. Using fallback presentation compiler.
+2026.12.11 09:55:17 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\OpenApiConfig.java. Using fallback presentation compiler.
+2026.12.11 09:55:18 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\OpenApiConfig.java. Using fallback presentation compiler.
+2026.12.11 09:55:22 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\OpenApiConfig.java. Using fallback presentation compiler.
+2026.12.11 09:55:22 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java
+2026.12.11 09:55:23 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/config/SecurityConfig.java. Output:
+
+2026.12.11 09:55:23 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 09:55:22 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 09:55:22 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 09:55:23 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 09:55:24 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 09:55:25 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 09:55:25 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 09:55:25 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 09:55:27 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 09:55:27 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\DataSeeder.java
+2026.12.11 09:55:27 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\DataSeeder.java. Using fallback presentation compiler.
+2026.12.11 09:55:27 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\DataSeeder.java. Using fallback presentation compiler.
+2026.12.11 09:55:27 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\DataSeeder.java. Using fallback presentation compiler.
+2026.12.11 09:55:27 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/config/DataSeeder.java. Output:
+
+2026.12.11 09:55:28 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\DataSeeder.java. Using fallback presentation compiler.
+2026.12.11 09:55:28 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\DataSeeder.java. Using fallback presentation compiler.
+2026.12.11 09:55:29 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java
+2026.12.11 09:55:29 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:55:29 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:55:29 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:55:29 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:55:31 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:59:05 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:59:14 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:59:18 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:59:18 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 09:59:38 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 10:01:09 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 10:01:09 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 10:01:09 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/config/AdminBootstrap.java. Output:
+
+2026.12.11 10:01:09 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 10:02:10 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 10:09:52 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 10:09:52 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 10:11:33 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 10:11:35 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 10:11:35 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 10:11:35 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 10:11:35 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+Dec 11, 2026 10:11:35 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 205
+2026.12.11 10:11:36 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\AdminBootstrap.java. Using fallback presentation compiler.
+2026.12.11 10:11:36 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\DataSeeder.java. Using fallback presentation compiler.
+2026.12.11 10:11:37 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\DataSeeder.java
+Dec 11, 2026 10:11:37 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 206
+2026.12.11 10:11:36 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\DataSeeder.java. Using fallback presentation compiler.
+2026.12.11 10:11:36 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\DataSeeder.java. Using fallback presentation compiler.
+2026.12.11 10:11:37 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\DataSeeder.java. Using fallback presentation compiler.
+2026.12.11 10:11:37 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\DataSeeder.java. Using fallback presentation compiler.
+2026.12.11 10:11:38 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\DataSeeder.java. Using fallback presentation compiler.
+2026.12.11 10:11:38 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\config\DataSeeder.java. Using fallback presentation compiler.
+2026.12.11 16:30:49 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\exception\GlobalExceptionHandler.java. Using fallback presentation compiler.
+2026.12.11 16:30:50 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\exception\GlobalExceptionHandler.java
+2026.12.11 16:30:50 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\exception\GlobalExceptionHandler.java. Using fallback presentation compiler.
+2026.12.11 16:30:50 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\exception\GlobalExceptionHandler.java. Using fallback presentation compiler.
+Dec 11, 2026 4:30:50 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 214
+2026.12.11 16:30:50 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\exception\GlobalExceptionHandler.java. Using fallback presentation compiler.
+2026.12.11 16:30:51 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/exception/GlobalExceptionHandler.java. Output:
+
+2026.12.11 16:30:52 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\exception\GlobalExceptionHandler.java. Using fallback presentation compiler.
+2026.12.11 16:30:53 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\exception\GlobalExceptionHandler.java. Using fallback presentation compiler.
+2026.12.11 16:47:31 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\entity\Cart.java. Using fallback presentation compiler.
+2026.12.11 16:47:31 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\entity\Cart.java
+2026.12.11 16:47:32 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/entity/Cart.java. Output:
+
+2026.12.11 16:47:32 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\entity\Cart.java. Using fallback presentation compiler.
+2026.12.11 16:47:32 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\entity\Cart.java. Using fallback presentation compiler.
+Dec 11, 2026 4:47:32 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 227
+2026.12.11 16:47:32 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\entity\Cart.java. Using fallback presentation compiler.
+2026.12.11 16:47:33 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\entity\Cart.java. Using fallback presentation compiler.
+2026.12.11 16:47:36 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\entity\Cart.java. Using fallback presentation compiler.
+2026.12.11 16:47:37 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\CartService.java
+2026.12.11 16:47:36 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\CartService.java. Using fallback presentation compiler.
+2026.12.11 16:47:37 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\CartService.java. Using fallback presentation compiler.
+Dec 11, 2026 4:47:37 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 236
+2026.12.11 16:47:36 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\CartService.java. Using fallback presentation compiler.
+2026.12.11 16:47:38 WARN  Running javac-semanticdb failed for file:///D:/Android%20Projects/QuickCart/quickcart/quickcart-backend/src/main/java/com/quickcart/quickcart_backend/service/CartService.java. Output:
+
+2026.12.11 16:47:38 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\CartService.java. Using fallback presentation compiler.
+2026.12.11 16:47:39 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\CartService.java. Using fallback presentation compiler.
+2026.12.11 17:19:10 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\service\CartService.java. Using fallback presentation compiler.
+2026.12.11 17:19:10 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\exception\GlobalExceptionHandler.java. Using fallback presentation compiler.
+2026.12.11 17:19:10 WARN  no build target for: D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\exception\GlobalExceptionHandler.java
+2026.12.11 17:19:11 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\exception\GlobalExceptionHandler.java. Using fallback presentation compiler.
+2026.12.11 17:19:16 INFO  no build target found for D:\Android Projects\QuickCart\quickcart\quickcart-backend\src\main\java\com\quickcart\quickcart_backend\exception\GlobalExceptionHandler.java. Using fallback presentation compiler.
