@@ -25,7 +25,7 @@ String _token(String role) {
 Map<String, Object> _account(int id, String number) => {
   'accountId': id,
   'accountNumber': number,
-  'accountHolderName': 'Rahul Sharma',
+  'accountHolderName': 'Louis Martin',
   'accountType': 'SAVINGS',
   'balance': 1000,
   'status': 'ACTIVE',
@@ -53,7 +53,7 @@ http.Client _server() => MockClient((request) async {
       ];
     case '/api/admin/customers':
       body = [
-        {'customerId': 1, 'name': 'Priya Nair', 'email': 'priya@avenir.com'},
+        {'customerId': 1, 'name': 'Chloe Dubois', 'email': 'chloe@avenir.com'},
       ];
     case '/api/admin/transactions':
       body = [
@@ -90,7 +90,7 @@ void main() {
     await http.runWithClient(() async {
       await tester.pumpWidget(const AvenirApp());
       await tester.pumpAndSettle();
-      expect(find.text('Priya Nair'), findsOneWidget);
+      expect(find.text('Chloe Dubois'), findsOneWidget);
 
       await tester.tap(find.text('Accounts'));
       await tester.pumpAndSettle();

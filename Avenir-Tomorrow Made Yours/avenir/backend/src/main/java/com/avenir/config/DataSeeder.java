@@ -38,17 +38,17 @@ public class DataSeeder implements CommandLineRunner {
             return; // already loaded, so restarting does not duplicate data
         }
 
-        Customer rahul = createCustomer("Rahul Sharma", "rahul@avenir.com");
-        Customer priya = createCustomer("Priya Nair", "priya@avenir.com");
-        Customer amit = createCustomer("Amit Verma", "amit@avenir.com");
+        Customer louis = createCustomer("Louis Martin", "louis@avenir.com");
+        Customer chloe = createCustomer("Chloe Dubois", "chloe@avenir.com");
+        Customer hugo = createCustomer("Hugo Laurent", "hugo@avenir.com");
 
         customers.save(new Customer("Bank Admin", "admin@avenir.com",
                 passwordEncoder.encode("Admin@123"), Customer.Role.ADMIN));
 
-        openAccount("1000001001", Account.Type.SAVINGS, "50000.00", rahul);
-        openAccount("1000001002", Account.Type.SAVINGS, "25000.00", rahul);
-        openAccount("1000001003", Account.Type.SAVINGS, "75000.00", priya);
-        openAccount("1000001004", Account.Type.CURRENT, "100000.00", amit);
+        openAccount("1000001001", Account.Type.SAVINGS, "50000.00", louis);
+        openAccount("1000001002", Account.Type.SAVINGS, "25000.00", louis);
+        openAccount("1000001003", Account.Type.SAVINGS, "75000.00", chloe);
+        openAccount("1000001004", Account.Type.CURRENT, "100000.00", hugo);
     }
 
     // Saves a customer; every test customer has the password Password@123

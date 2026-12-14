@@ -12,8 +12,8 @@ String _token() {
       .encode(
         utf8.encode(
           jsonEncode({
-            'sub': 'rahul@avenir.com',
-            'name': 'Rahul Sharma',
+            'sub': 'louis@avenir.com',
+            'name': 'Louis Martin',
             'role': 'CUSTOMER',
             'exp': DateTime.now().millisecondsSinceEpoch ~/ 1000 + 3600,
           }),
@@ -90,7 +90,7 @@ void main() {
             {
               'accountId': 1,
               'accountNumber': '1000001001',
-              'accountHolderName': 'Rahul Sharma',
+              'accountHolderName': 'Louis Martin',
               'accountType': 'SAVINGS',
               'balance': balance,
               'status': 'ACTIVE',

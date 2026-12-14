@@ -12,8 +12,8 @@ String _token() {
       .encode(
         utf8.encode(
           jsonEncode({
-            'sub': 'rahul@avenir.com',
-            'name': 'Rahul Sharma',
+            'sub': 'louis@avenir.com',
+            'name': 'Louis Martin',
             'role': 'CUSTOMER',
             'exp': DateTime.now().millisecondsSinceEpoch ~/ 1000 + 3600,
           }),
@@ -36,14 +36,14 @@ void main() {
 
         await tester.enterText(
           find.byType(TextFormField).at(0),
-          'rahul@avenir.com',
+          'louis@avenir.com',
         );
         await tester.enterText(find.byType(TextFormField).at(1), 'secret');
         await tester.ensureVisible(find.text('LOGIN'));
         await tester.tap(find.text('LOGIN'));
         await tester.pumpAndSettle();
 
-        expect(find.text('Welcome, Rahul Sharma'), findsOneWidget);
+        expect(find.text('Welcome, Louis Martin'), findsOneWidget);
         // total balance card + the account card
         expect(find.text('₹50,000.00'), findsNWidgets(2));
         expect(find.text('Transfer'), findsOneWidget);
@@ -64,7 +64,7 @@ void main() {
             {
               'accountId': 1,
               'accountNumber': '1000001001',
-              'accountHolderName': 'Rahul Sharma',
+              'accountHolderName': 'Louis Martin',
               'accountType': 'SAVINGS',
               'balance': 50000.00,
               'status': 'ACTIVE',
