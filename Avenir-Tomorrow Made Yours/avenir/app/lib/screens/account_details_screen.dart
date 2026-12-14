@@ -48,10 +48,8 @@ class AccountDetailsScreen extends StatelessWidget {
                 Card(
                   child: Column(
                     children: [
-                      _Detail(
-                        'Account number',
-                        maskAccountNumber(matches.first.accountNumber),
-                      ),
+                      // Shown in full here, so the owner can share it to receive money
+                      _Detail('Account number', matches.first.accountNumber),
                       _Detail(
                         'Account holder',
                         matches.first.accountHolderName,

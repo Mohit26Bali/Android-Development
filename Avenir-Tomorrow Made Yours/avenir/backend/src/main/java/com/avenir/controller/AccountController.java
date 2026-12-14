@@ -2,12 +2,18 @@ package com.avenir.controller;
 
 import com.avenir.dto.AccountResponse;
 import com.avenir.dto.BalanceResponse;
+import com.avenir.dto.OpenAccountRequest;
 import com.avenir.dto.TransactionResponse;
 import com.avenir.service.AccountService;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
@@ -30,6 +36,15 @@ public class AccountController {
     @GetMapping
     public List<AccountResponse> myAccounts(Authentication authentication) {
         return accountService.getMyAccounts(authentication.getName());
+    }
+
+    // POST /api/accounts : open a new account. 201 = created
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public AccountResponse open(Authentication authentication,
+                                @Valid @RequestBody OpenAccountRequest request) {
+        return accountService.openAccount(
+                authentication.getName(), request.accountType());
     }
 
     // GET /api/accounts/{id}

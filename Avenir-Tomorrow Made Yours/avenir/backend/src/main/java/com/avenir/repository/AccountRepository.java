@@ -24,6 +24,9 @@ public interface AccountRepository extends JpaRepository<Account, Long> {
     @Query("select a.accountId from Account a where a.accountNumber = :number")
     Optional<Long> findIdByAccountNumber(@Param("number") String accountNumber);
 
+    // Used to make sure a new account number is not taken
+    boolean existsByAccountNumber(String accountNumber);
+
     // Reads an account and LOCKS its row until the transaction ends, so two
     // transfers at the same moment cannot both spend the same money
     @Lock(LockModeType.PESSIMISTIC_WRITE)

@@ -41,6 +41,49 @@ class _DashboardScreenState extends State<DashboardScreen> {
     await context.read<AuthViewModel>().logout();
   }
 
+  // Ask which type, create it on the server, then say how it went
+  Future<void> _openAccount() async {
+    final type = await showModalBottomSheet<String>(
+      context: context,
+      backgroundColor: AppColors.card,
+      builder: (sheetContext) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Padding(
+              padding: EdgeInsets.all(16),
+              child: Text('Which account would you like to open?'),
+            ),
+            ListTile(
+              leading: const Icon(Icons.savings_outlined),
+              title: const Text('Savings account'),
+              onTap: () => Navigator.pop(sheetContext, 'SAVINGS'),
+            ),
+            ListTile(
+              leading: const Icon(Icons.business_center_outlined),
+              title: const Text('Current account'),
+              onTap: () => Navigator.pop(sheetContext, 'CURRENT'),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (type == null || !mounted) return;
+
+    final accounts = context.read<AccountViewModel>();
+    final auth = context.read<AuthViewModel>();
+    final messenger = ScaffoldMessenger.of(context);
+
+    final failure = await accounts.openAccount(type);
+    if (accounts.sessionExpired) {
+      await auth.logout();
+      return;
+    }
+    messenger.showSnackBar(
+      SnackBar(content: Text(failure ?? 'Your new account is open')),
+    );
+  }
+
   // History belongs to one account, so ask which when there are several
   Future<void> _openHistory(List<Account> accounts) async {
     var chosen = accounts.length == 1 ? accounts.first.accountId : null;
@@ -143,6 +186,29 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   ),
                 ),
               ),
+
+            // A registered customer may not have any account yet
+            if (!viewModel.isLoading && viewModel.error == null) ...[
+              if (viewModel.accounts.isEmpty)
+                const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 32),
+                  child: Text(
+                    'You do not have an account yet.',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 16),
+                  ),
+                ),
+              OutlinedButton.icon(
+                onPressed: viewModel.isOpening ? null : _openAccount,
+                icon: const Icon(Icons.add),
+                label: Text(
+                  viewModel.isOpening ? 'Opening...' : 'Open New Account',
+                ),
+                style: OutlinedButton.styleFrom(
+                  padding: const EdgeInsets.all(16),
+                ),
+              ),
+            ],
           ],
         ),
       ),

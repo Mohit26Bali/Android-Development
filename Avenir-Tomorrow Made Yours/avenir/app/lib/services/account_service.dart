@@ -10,6 +10,9 @@ class AccountService {
 
   Future<List<Account>> getAccounts() => _repository.getAccounts();
 
+  Future<Account> openAccount(String accountType) =>
+      _repository.openAccount(accountType);
+
   Future<List<BankTransaction>> getHistory(int accountId) =>
       _repository.getHistory(accountId);
 

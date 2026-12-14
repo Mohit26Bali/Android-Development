@@ -19,6 +19,7 @@ class AccountViewModel extends ChangeNotifier {
   bool isHistoryLoading = false;
   String? historyError;
 
+  bool isOpening = false; // a new account is being created
   bool isTransferring = false;
   String? transferError;
 
@@ -50,6 +51,28 @@ class AccountViewModel extends ChangeNotifier {
 
     isLoading = false;
     notifyListeners();
+  }
+
+  /// Opens a new account, then reloads the list. Returns null on success,
+  /// otherwise the message to show.
+  Future<String?> openAccount(String accountType) async {
+    isOpening = true;
+    sessionExpired = false;
+    notifyListeners();
+
+    String? failure;
+    try {
+      await _service.openAccount(accountType);
+    } on ApiException catch (e) {
+      failure = e.message;
+      sessionExpired = e.statusCode == 401;
+    }
+
+    isOpening = false;
+    notifyListeners();
+
+    if (failure == null) await loadAccounts();
+    return failure;
   }
 
   /// Loads the transactions of one account.

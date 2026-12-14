@@ -13,6 +13,12 @@ class AccountRepository {
     return body.map((json) => Account.fromJson(json)).toList();
   }
 
+  /// POST /accounts: opens a new SAVINGS or CURRENT account
+  Future<Account> openAccount(String accountType) async {
+    final body = await _client.post('/accounts', {'accountType': accountType});
+    return Account.fromJson(body);
+  }
+
   /// GET /accounts/{id}/transactions
   Future<List<BankTransaction>> getHistory(int accountId) async {
     final body =

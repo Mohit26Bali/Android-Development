@@ -34,10 +34,25 @@ public class DataSeeder implements CommandLineRunner {
     @Override
     @Transactional
     public void run(String... args) {
-        if (customers.count() > 0) {
-            return; // already loaded, so restarting does not duplicate data
+        if (customers.count() == 0) {
+            loadSampleData(); // only on an empty database
         }
 
+        // Customers who can log in but have no bank account yet. Added one
+        // by one, so an existing database gets them without being reset
+        createIfMissing("Emma Moreau", "emma@avenir.com");
+        createIfMissing("Lucas Bernard", "lucas@avenir.com");
+        createIfMissing("Manon Petit", "manon@avenir.com");
+    }
+
+    private void createIfMissing(String name, String email) {
+        if (customers.findByEmail(email).isEmpty()) {
+            createCustomer(name, email);
+        }
+    }
+
+    // The customers and accounts listed in the assignment
+    private void loadSampleData() {
         Customer louis = createCustomer("Louis Martin", "louis@avenir.com");
         Customer chloe = createCustomer("Chloe Dubois", "chloe@avenir.com");
         Customer hugo = createCustomer("Hugo Laurent", "hugo@avenir.com");

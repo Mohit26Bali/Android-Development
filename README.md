@@ -18,14 +18,15 @@ A simplified mobile banking app, with the tagline *Tomorrow Made Yours*.
 
 ### Features
 
-**Customer**
+#### Customer
 
 - Log in and log out with JWT authentication
 - View accounts, balances, account details and the total balance
+- Open a new savings or current account
 - Transfer money between accounts, with confirmation
 - View transaction history with debit and credit
 
-**Admin** (read only)
+#### Admin (read only)
 
 - View customers, accounts and transactions
 
@@ -72,6 +73,7 @@ Avenir-Tomorrow Made Yours/avenir/
 | --- | --- | --- |
 | POST | `/api/auth/login` | Public |
 | GET | `/api/accounts` | Customer |
+| POST | `/api/accounts` | Customer |
 | GET | `/api/accounts/{id}` | Customer |
 | GET | `/api/accounts/{id}/balance` | Customer |
 | POST | `/api/transfers` | Customer |
@@ -137,6 +139,9 @@ These are made-up test accounts.
 | `louis@avenir.com` | `Password@123` | `1000001001`, `1000001002` |
 | `chloe@avenir.com` | `Password@123` | `1000001003` |
 | `hugo@avenir.com` | `Password@123` | `1000001004` |
+| `emma@avenir.com` | `Password@123` | none yet |
+| `lucas@avenir.com` | `Password@123` | none yet |
+| `manon@avenir.com` | `Password@123` | none yet |
 | `admin@avenir.com` | `Admin@123` | none (admin) |
 
 ### Tests
