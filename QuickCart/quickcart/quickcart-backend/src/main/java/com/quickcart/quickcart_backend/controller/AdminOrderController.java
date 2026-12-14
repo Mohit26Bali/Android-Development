@@ -27,7 +27,9 @@ public class AdminOrderController {
         return orderService.getAllOrders();
     }
 
-    @PutMapping("/{orderId}/status")
+    // PUT and PATCH do the same here: only the status changes
+    @RequestMapping(path = "/{orderId}/status",
+            method = {RequestMethod.PUT, RequestMethod.PATCH})
     public OrderResponse updateStatus(
             @PathVariable Long orderId,
             @Valid @RequestBody UpdateOrderStatusRequest request) {

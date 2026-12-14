@@ -40,7 +40,9 @@ public class CartController {
         );
     }
 
-    @PutMapping("/items/{itemId}")
+    // PUT and PATCH do the same here: only the quantity changes
+    @RequestMapping(path = "/items/{itemId}",
+            method = {RequestMethod.PUT, RequestMethod.PATCH})
     public CartResponse updateItem(
             Authentication authentication,
             @PathVariable Long itemId,
