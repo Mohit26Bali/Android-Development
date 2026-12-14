@@ -59,10 +59,20 @@ flutter pub get
 flutter run
 ```
 
-The app's API base URL in `lib/services/api_service.dart` is
-`http://10.0.2.2:8080/api`, which routes from the Android emulator to the host
-computer. For a physical device or another runtime, configure the API base URL
-to an address reachable from that device.
+To run in a browser instead (no emulator needed):
+
+```powershell
+flutter run -d chrome
+flutter run -d edge
+```
+
+The server address is set in `lib/config/api_config.dart`:
+`http://localhost:8080/api` on the web and `http://10.0.2.2:8080/api` on the
+Android emulator. The backend's CORS rule (`SecurityConfig`) only allows web
+pages served from this computer. For Safari, run
+`flutter run -d web-server --web-port 5000` and open `http://localhost:5000` on
+the same Mac that runs the backend. For a physical device or another computer,
+change the address and the CORS rule, and serve the web app over HTTPS.
 
 ## Validation
 

@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
+import '../config/api_config.dart';
 import '../models/auth_response.dart';
 import '../services/token_storage.dart';
 
@@ -16,7 +17,7 @@ class AuthException implements Exception {
 }
 
 class AuthRepository {
-  static const String _baseUrl = 'http://10.0.2.2:8080/api/auth';
+  static const String _baseUrl = '$apiBaseUrl/auth';
 
   final TokenStorage _tokenStorage = TokenStorage();
 

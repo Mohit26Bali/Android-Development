@@ -3,6 +3,7 @@ package com.quickcart.quickcart_backend.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.Customizer;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
@@ -12,6 +13,11 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
 import org.springframework.security.oauth2.server.resource.authentication.JwtGrantedAuthoritiesConverter;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+
+import java.util.List;
 
 @Configuration
 public class SecurityConfig {
@@ -21,6 +27,9 @@ public class SecurityConfig {
             throws Exception {
 
         http
+            // Uses corsConfigurationSource() below, for the web app
+            .cors(Customizer.withDefaults())
+
             .csrf(AbstractHttpConfigurer::disable)
 
             .sessionManagement(session ->
@@ -80,6 +89,23 @@ public class SecurityConfig {
             );
 
         return http.build();
+    }
+
+    // Browsers block calls to another origin (the web app runs on its own
+    // port) unless the server allows it. Only pages on this computer are allowed.
+    @Bean
+    public CorsConfigurationSource corsConfigurationSource() {
+        CorsConfiguration config = new CorsConfiguration();
+        config.setAllowedOriginPatterns(List.of(
+                "http://localhost:[*]", "http://127.0.0.1:[*]"));
+        config.setAllowedMethods(List.of(
+                "GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
+        config.setAllowedHeaders(List.of("Authorization", "Content-Type"));
+
+        UrlBasedCorsConfigurationSource source =
+                new UrlBasedCorsConfigurationSource();
+        source.registerCorsConfiguration("/api/**", config);
+        return source;
     }
 
     // Turns the token's "role" claim into ROLE_ADMIN / ROLE_CUSTOMER,
