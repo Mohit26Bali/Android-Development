@@ -69,7 +69,7 @@ void main() {
 
         await tester.tap(find.text('DONE'));
         await tester.pumpAndSettle();
-        expect(find.text('₹750.00'), findsNWidgets(2));
+        expect(find.text('€750.00'), findsNWidgets(2));
       },
       () => MockClient((request) async {
         if (request.url.path == '/api/transfers') {

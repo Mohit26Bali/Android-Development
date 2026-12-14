@@ -15,7 +15,7 @@ import java.math.BigDecimal;
 public record TransferRequest(
         @NotNull Long fromAccountId,
         @NotBlank String toAccountNumber,
-        // At least 1 paisa, at most 2 decimals
+        // At least 1 cent, at most 2 decimals
         @NotNull @DecimalMin("0.01") @Digits(integer = 13, fraction = 2) BigDecimal amount,
         @Size(max = 100) String description
 ) {

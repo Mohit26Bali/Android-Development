@@ -45,7 +45,7 @@ void main() {
 
         expect(find.text('Welcome, Louis Martin'), findsOneWidget);
         // total balance card + the account card
-        expect(find.text('₹50,000.00'), findsNWidgets(2));
+        expect(find.text('€50,000.00'), findsNWidgets(2));
         expect(find.text('Transfer'), findsOneWidget);
         expect(find.text('History'), findsOneWidget);
         expect(find.text('•••• 1001'), findsOneWidget);

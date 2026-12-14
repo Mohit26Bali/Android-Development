@@ -78,8 +78,8 @@ void main() {
       await tester.tap(find.text('Transaction History'));
       await tester.pumpAndSettle();
 
-      expect(find.text('+ ₹500.00'), findsOneWidget);
-      expect(find.text('- ₹500.00'), findsOneWidget);
+      expect(find.text('+ €500.00'), findsOneWidget);
+      expect(find.text('- €500.00'), findsOneWidget);
       expect(find.textContaining('ID 6 · SUCCESS'), findsOneWidget);
     }, _server);
   });

@@ -180,7 +180,7 @@ class _TransferScreenState extends State<TransferScreen> {
                 ),
                 decoration: const InputDecoration(
                   labelText: 'Amount',
-                  prefixText: '₹ ',
+                  prefixText: '€ ',
                   border: OutlineInputBorder(),
                 ),
                 validator: _checkAmount,
