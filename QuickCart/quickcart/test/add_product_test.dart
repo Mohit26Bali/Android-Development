@@ -19,6 +19,7 @@ void main() {
         price: 599,
         description: 'Clip-on light',
         category: 'Video',
+        stockQuantity: 12,
       ),
       () => MockClient((request) async {
         sent = request;
@@ -33,6 +34,7 @@ void main() {
       'price': 599,
       'description': 'Clip-on light',
       'category': 'Video',
+      'stockQuantity': 12,
     });
   });
 }

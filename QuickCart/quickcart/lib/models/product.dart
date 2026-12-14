@@ -5,6 +5,7 @@ class Product {
   final String category;
   final String description;
   final List<String> features;
+  final int stockQuantity; // units the server has available
 
   const Product({
     required this.id,
@@ -13,6 +14,7 @@ class Product {
     required this.category,
     required this.description,
     this.features = const [],
+    this.stockQuantity = 0,
   });
 
   // Convert a JSON Map from the REST API into a Product
@@ -26,6 +28,7 @@ class Product {
       features: (json['features'] as List<dynamic>? ?? const [])
           .map((f) => f as String)
           .toList(),
+      stockQuantity: (json['stockQuantity'] as num?)?.toInt() ?? 0,
     );
   }
 
@@ -37,6 +40,7 @@ class Product {
       'category': category,
       'description': description,
       'features': features,
+      'stockQuantity': stockQuantity,
     };
   }
 }

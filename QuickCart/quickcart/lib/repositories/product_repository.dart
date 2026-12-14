@@ -14,12 +14,14 @@ Future<void> addProduct({
     required double price,
     required String description,
     required String category,
+    required int stockQuantity,
   }) {
     return _apiService.addProduct(
       name: name,
       price: price,
       description: description,
       category: category,
+      stockQuantity: stockQuantity,
     );
   }
   Future<void> updateProduct({
@@ -29,6 +31,7 @@ Future<void> addProduct({
     required String description,
     required String category,
     required List<String> features,
+    required int stockQuantity,
   }) {
     return _apiService.updateProduct(
       id: id,
@@ -37,6 +40,7 @@ Future<void> addProduct({
       description: description,
       category: category,
       features: features,
+      stockQuantity: stockQuantity,
     );
   }
 

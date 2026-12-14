@@ -4,11 +4,11 @@ import 'package:provider/provider.dart';
 import '../viewmodels/auth_viewmodel.dart';
 import '../viewmodels/cart_viewmodel.dart';
 import '../viewmodels/product_viewmodel.dart';
+import '../widgets/stock_label.dart';
 
 import 'add_product_screen.dart';
 import 'admin_order_dashboard_screen.dart';
 import 'cart_screen.dart';
-import 'login_screen.dart';
 import 'order_history_screen.dart';
 import 'product_detail_screen.dart';
 
@@ -96,15 +96,11 @@ class _ProductListScreenState extends State<ProductListScreen> {
     if (confirm != true || !mounted) return;
 
     try {
+      // Forget the cart, so the next user never sees it. main.dart shows the
+      // login screen by itself; navigating here would remove the screen that
+      // switches back after the next login
+      context.read<CartViewModel>().reset();
       await context.read<AuthViewModel>().logout();
-
-      if (!mounted) return;
-
-      Navigator.pushAndRemoveUntil(
-        context,
-        MaterialPageRoute(builder: (_) => const LoginScreen()),
-        (route) => false,
-      );
     } catch (e) {
       if (!mounted) return;
 
@@ -245,6 +241,7 @@ class _ProductListScreenState extends State<ProductListScreen> {
           }
 
           final products = productViewModel.products;
+          final cart = context.watch<CartViewModel>();
 
           if (products.isEmpty) {
             return const Center(child: Text('No products available'));
@@ -254,6 +251,9 @@ class _ProductListScreenState extends State<ProductListScreen> {
             itemCount: products.length,
             itemBuilder: (context, index) {
               final product = products[index];
+              final stock = product.stockQuantity;
+              // Nothing left to add once the cart holds all the stock
+              final canAdd = stock > cart.quantityOf(product.id);
 
               return Card(
                 margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -263,19 +263,24 @@ class _ProductListScreenState extends State<ProductListScreen> {
                     child: Icon(getProductIcon(product.id), color: Colors.teal),
                   ),
                   title: Text(product.name),
-                  subtitle: Text('₹${product.price.toStringAsFixed(2)}'),
+                  subtitle: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('₹${product.price.toStringAsFixed(2)}'),
+                      StockLabel(stock),
+                    ],
+                  ),
                   trailing: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       if (!isAdmin)
                         IconButton(
-                          tooltip: 'Add to Cart',
-                          icon: const Icon(
-                            Icons.add_shopping_cart,
-                            color: Colors.teal,
-                          ),
-                          onPressed: () =>
-                              addProductToCart(product.id, product.name),
+                          tooltip: canAdd ? 'Add to Cart' : 'No more stock',
+                          icon: const Icon(Icons.add_shopping_cart),
+                          color: Colors.teal,
+                          onPressed: canAdd
+                              ? () => addProductToCart(product.id, product.name)
+                              : null,
                         ),
                       const Icon(Icons.arrow_forward_ios, size: 16),
                     ],

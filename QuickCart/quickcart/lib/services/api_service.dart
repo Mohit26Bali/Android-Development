@@ -7,6 +7,16 @@ import '../models/order_response.dart';
 import '../models/product.dart';
 import 'token_storage.dart';
 
+// An error carrying the server's own message, such as "Insufficient stock..."
+class ApiError implements Exception {
+  final String message;
+
+  ApiError(this.message);
+
+  @override
+  String toString() => message;
+}
+
 class ApiService {
   static const String baseUrl = 'http://10.0.2.2:8080/api';
 
@@ -52,6 +62,7 @@ class ApiService {
     required double price,
     required String description,
     required String category,
+    required int stockQuantity,
   }) async {
     final url = Uri.parse('$baseUrl/products');
 
@@ -64,6 +75,7 @@ class ApiService {
             'price': price,
             'description': description,
             'category': category,
+            'stockQuantity': stockQuantity,
           }),
         )
         .timeout(const Duration(seconds: 15));
@@ -85,6 +97,7 @@ class ApiService {
     required String description,
     required String category,
     required List<String> features,
+    required int stockQuantity,
   }) async {
     final url = Uri.parse('$baseUrl/products/$id');
 
@@ -98,6 +111,7 @@ class ApiService {
             'description': description,
             'category': category,
             'features': features,
+            'stockQuantity': stockQuantity,
           }),
         )
         .timeout(const Duration(seconds: 15));
@@ -197,9 +211,7 @@ class ApiService {
       );
     }
 
-    throw Exception(
-      'Unable to place order. HTTP ${response.statusCode}: ${response.body}',
-    );
+    throw _serverError(response, 'place order');
   }
 
   // Every cart endpoint answers with the whole cart
@@ -208,9 +220,16 @@ class ApiService {
       return Cart.fromJson(jsonDecode(response.body) as Map<String, dynamic>);
     }
 
-    throw Exception(
-      'Unable to $action. HTTP ${response.statusCode}: ${response.body}',
-    );
+    throw _serverError(response, action);
+  }
+
+  // Use the server's {"error": "..."} message when there is one
+  ApiError _serverError(http.Response response, String action) {
+    try {
+      final message = jsonDecode(response.body)['error'];
+      if (message is String) return ApiError(message);
+    } catch (_) {}
+    return ApiError('Unable to $action. HTTP ${response.statusCode}');
   }
 
   // GET customer's order history

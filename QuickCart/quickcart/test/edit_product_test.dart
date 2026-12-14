@@ -21,6 +21,7 @@ void main() {
         description: 'Clip-on light',
         category: 'Video',
         features: ['USB powered'],
+        stockQuantity: 7,
       ),
       () => MockClient((request) async {
         sent = request;
@@ -36,6 +37,7 @@ void main() {
       'description': 'Clip-on light',
       'category': 'Video',
       'features': ['USB powered'],
+      'stockQuantity': 7,
     });
   });
 

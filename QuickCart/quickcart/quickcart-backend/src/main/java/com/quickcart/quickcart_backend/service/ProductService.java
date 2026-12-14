@@ -34,6 +34,9 @@ public class ProductService {
         Product product = new Product(
                 request.name(), request.price(), request.category(),
                 request.description(), featuresOf(request));
+        if (request.stockQuantity() != null) {
+            product.setStockQuantity(request.stockQuantity());
+        }
         return ProductResponse.from(repository.save(product));
     }
 
@@ -44,6 +47,9 @@ public class ProductService {
         product.setCategory(request.category());
         product.setDescription(request.description());
         product.setFeatures(featuresOf(request));
+        if (request.stockQuantity() != null) {
+            product.setStockQuantity(request.stockQuantity());
+        }
         return ProductResponse.from(repository.save(product));
     }
 

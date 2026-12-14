@@ -12,6 +12,8 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 
+import org.hibernate.annotations.ColumnDefault;
+
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
@@ -38,6 +40,12 @@ public class Product {
     @Column(nullable = false, length = 2000)
     private String description;
 
+    // Units available to sell. The default lets the column be added to a
+    // table that already has products
+    @Column(nullable = false)
+    @ColumnDefault("0")
+    private int stockQuantity;
+
     @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(name = "product_features", joinColumns = @JoinColumn(name = "product_id"))
     @Column(name = "feature")
@@ -61,6 +69,14 @@ public class Product {
     public String getCategory() { return category; }
     public String getDescription() { return description; }
     public List<String> getFeatures() { return features; }
+    public int getStockQuantity() { return stockQuantity; }
+
+    public void setStockQuantity(int stockQuantity) {
+        if (stockQuantity < 0) {
+            throw new IllegalArgumentException("Stock cannot be negative");
+        }
+        this.stockQuantity = stockQuantity;
+    }
 
     public void setName(String name) { this.name = name; }
     public void setPrice(BigDecimal price) { this.price = price; }

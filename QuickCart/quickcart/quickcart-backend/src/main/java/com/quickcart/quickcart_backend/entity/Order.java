@@ -1,6 +1,7 @@
 package com.quickcart.quickcart_backend.entity;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.ColumnDefault;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -29,6 +30,12 @@ public class Order {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private OrderStatus status;
+
+    // True once this order has taken units out of stock. Orders placed before
+    // stock tracking are false, so cancelling them adds nothing back
+    @Column(nullable = false)
+    @ColumnDefault("false")
+    private boolean stockDeducted;
 
     // One order can contain multiple order items
     @OneToMany(
@@ -97,6 +104,14 @@ public class Order {
 
     public void setStatus(OrderStatus status) {
         this.status = status;
+    }
+
+    public boolean isStockDeducted() {
+        return stockDeducted;
+    }
+
+    public void setStockDeducted(boolean stockDeducted) {
+        this.stockDeducted = stockDeducted;
     }
 
     public List<OrderItem> getItems() {

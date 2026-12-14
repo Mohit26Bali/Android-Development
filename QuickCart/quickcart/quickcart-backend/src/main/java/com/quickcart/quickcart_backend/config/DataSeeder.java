@@ -18,7 +18,7 @@ public class DataSeeder {
         return args -> {
             if (repository.count() > 0) return;
 
-            repository.saveAll(List.of(
+            List<Product> products = List.of(
                 new Product("Wireless Mouse", BigDecimal.valueOf(799), "Accessories",
                     "A comfortable ergonomic mouse with a precise optical sensor and a long-lasting battery. Connects instantly through a 2.4 GHz USB receiver.",
                     List.of("2.4 GHz wireless", "1600 DPI optical sensor", "12 month battery life")),
@@ -43,7 +43,9 @@ public class DataSeeder {
                 new Product("Smart Watch", BigDecimal.valueOf(3499), "Wearables",
                     "Fitness focused smart watch with heart rate tracking, sleep monitoring and phone notifications.",
                     List.of("AMOLED display", "Heart rate monitor", "7 day battery"))
-            ));
+            );
+            products.forEach(p -> p.setStockQuantity(20));
+            repository.saveAll(products);
         };
     }
 }

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../viewmodels/cart_viewmodel.dart';
+import '../viewmodels/product_viewmodel.dart';
 
 class CheckoutScreen extends StatelessWidget {
   const CheckoutScreen({super.key});
@@ -143,6 +144,9 @@ class CheckoutScreen extends StatelessWidget {
                                   .read<CartViewModel>()
                                   .placeOrder();
                               if (!context.mounted || response == null) return;
+
+                              // Stock changed, so fetch the products again
+                              context.read<ProductViewModel>().loadProducts();
 
                               await showDialog<void>(
                                 context: context,

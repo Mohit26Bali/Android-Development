@@ -2,6 +2,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:quickcart/main.dart';
 import 'package:quickcart/viewmodels/auth_viewmodel.dart';
@@ -30,6 +31,8 @@ void main() {
         await tester.pumpAndSettle();
 
         await tester.tap(find.byTooltip('Logout'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.widgetWithText(ElevatedButton, 'Logout'));
         await tester.pumpAndSettle();
       },
       () => MockClient((request) async {

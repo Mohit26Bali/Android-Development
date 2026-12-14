@@ -10,31 +10,47 @@ import com.quickcart.quickcart_backend.entity.OrderItem;
 import com.quickcart.quickcart_backend.entity.OrderStatus;
 import com.quickcart.quickcart_backend.entity.Role;
 import com.quickcart.quickcart_backend.entity.User;
+import com.quickcart.quickcart_backend.model.Product;
 
 import com.quickcart.quickcart_backend.repository.CartRepository;
 import com.quickcart.quickcart_backend.repository.OrderRepository;
+import com.quickcart.quickcart_backend.repository.ProductRepository;
+
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.LockModeType;
 import com.quickcart.quickcart_backend.repository.UserRepository;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.Comparator;
 import java.util.List;
 
+// READ_COMMITTED: after waiting for a lock, a re-read must see what the other
+// order just committed. MySQL's default would show the older value and could
+// sell the same last unit twice
 @Service
-@Transactional
+@Transactional(isolation = Isolation.READ_COMMITTED)
 public class OrderService {
 
     private final OrderRepository orderRepository;
     private final CartRepository cartRepository;
     private final UserRepository userRepository;
+    private final ProductRepository productRepository;
+    private final EntityManager entityManager;
 
     public OrderService(
             OrderRepository orderRepository,
             CartRepository cartRepository,
-            UserRepository userRepository) {
+            UserRepository userRepository,
+            ProductRepository productRepository,
+            EntityManager entityManager) {
 
+        this.productRepository = productRepository;
+        this.entityManager = entityManager;
         this.orderRepository = orderRepository;
         this.cartRepository = cartRepository;
         this.userRepository = userRepository;
@@ -80,6 +96,35 @@ public class OrderService {
                 itemResponses);
     }
 
+    // Locks the product and reads its current stock
+    private Product lockProduct(Long productId) {
+        Product product = productRepository.findByIdForUpdate(productId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.CONFLICT,
+                        "A product is no longer available"));
+        // It may already be in memory with an older stock value
+        entityManager.refresh(product, LockModeType.PESSIMISTIC_WRITE);
+        return product;
+    }
+
+    // Puts the units of a cancelled order back on the shelf
+    private void restoreStock(Order order) {
+        if (!order.isStockDeducted()) {
+            return;
+        }
+        order.getItems().stream()
+                .sorted(Comparator.comparing(OrderItem::getProductId))
+                .forEach(item -> {
+                    // A product deleted since then has no stock to restore
+                    if (productRepository.existsById(item.getProductId())) {
+                        Product product = lockProduct(item.getProductId());
+                        product.setStockQuantity(
+                                product.getStockQuantity() + item.getQuantity());
+                    }
+                });
+        order.setStockDeducted(false);
+    }
+
     // PLACE ORDER
     public OrderResponse placeOrder(String email) {
 
@@ -103,18 +148,34 @@ public class OrderService {
         // Step 4: Create a new order
         Order order = new Order(user);
 
-        // Step 5: Convert cart items into order items, using the current
-        // product name and price from the database as the snapshot
-        for (CartItem cartItem : cart.getItems()) {
+        // Step 5: for each cart item, lock the product, check and deduct
+        // stock, and copy its current name and price. Products are locked in
+        // id order so two orders cannot deadlock. Any failure rolls back all
+        List<CartItem> cartItems = cart.getItems().stream()
+                .sorted(Comparator.comparing(item -> item.getProduct().getId()))
+                .toList();
 
-            OrderItem orderItem = new OrderItem(
-                    cartItem.getProduct().getId(),
-                    cartItem.getProduct().getName(),
-                    cartItem.getProduct().getPrice(),
-                    cartItem.getQuantity());
+        for (CartItem cartItem : cartItems) {
 
-            order.addItem(orderItem);
+            Product product = lockProduct(cartItem.getProduct().getId());
+            int quantity = cartItem.getQuantity();
+
+            if (quantity > product.getStockQuantity()) {
+                throw new ResponseStatusException(
+                        HttpStatus.CONFLICT,
+                        "Insufficient stock for " + product.getName()
+                                + ". Available: " + product.getStockQuantity()
+                                + ", Requested: " + quantity);
+            }
+            product.setStockQuantity(product.getStockQuantity() - quantity);
+
+            order.addItem(new OrderItem(
+                    product.getId(),
+                    product.getName(),
+                    product.getPrice(),
+                    quantity));
         }
+        order.setStockDeducted(true);
 
         // Step 6: Calculate order total
         order.calculateTotal();
@@ -172,8 +233,8 @@ public class OrderService {
 
         User user = getCustomer(email);
 
-        Order order = orderRepository
-                .findByIdAndUserId(orderId, user.getId())
+        Order order = orderRepository.findByIdForUpdate(orderId)
+                .filter(o -> o.getUser().getId().equals(user.getId()))
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND, "Order not found"));
 
@@ -184,6 +245,7 @@ public class OrderService {
         }
 
         order.setStatus(OrderStatus.CANCELLED);
+        restoreStock(order);
 
         return toOrderResponse(order);
     }
@@ -201,7 +263,7 @@ public class OrderService {
     // ADMIN: move an order along its lifecycle
     public OrderResponse updateStatus(Long orderId, OrderStatus next) {
 
-        Order order = orderRepository.findById(orderId)
+        Order order = orderRepository.findByIdForUpdate(orderId)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND, "Order not found"));
 
@@ -213,6 +275,9 @@ public class OrderService {
         }
 
         order.setStatus(next);
+        if (next == OrderStatus.CANCELLED) {
+            restoreStock(order);
+        }
 
         return toOrderResponse(order);
     }

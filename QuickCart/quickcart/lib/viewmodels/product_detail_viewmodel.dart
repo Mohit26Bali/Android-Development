@@ -18,6 +18,11 @@ class ProductDetailViewModel extends ChangeNotifier {
 
   bool get canDecrease => _quantity > 1;
 
+  // Units the customer can still add: stock minus what the cart already holds
+  int available(int inCart) => product.stockQuantity - inCart;
+
+  bool canIncrease(int inCart) => _quantity < available(inCart);
+
   void increase() {
     _quantity++;
     notifyListeners();

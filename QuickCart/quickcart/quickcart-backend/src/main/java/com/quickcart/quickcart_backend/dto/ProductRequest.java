@@ -1,6 +1,7 @@
 package com.quickcart.quickcart_backend.dto;
 
 import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
@@ -12,6 +13,7 @@ public record ProductRequest(
         @NotNull @DecimalMin(value = "0.0", inclusive = false) BigDecimal price,
         @NotBlank String category,
         @NotBlank String description,
-        List<String> features
+        List<String> features,
+        @Min(0) Integer stockQuantity // optional: null leaves stock unchanged
 ) {
 }

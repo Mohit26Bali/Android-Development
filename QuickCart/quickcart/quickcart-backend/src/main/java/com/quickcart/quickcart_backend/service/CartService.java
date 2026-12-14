@@ -93,6 +93,17 @@ public class CartService {
         return toCartResponse(getOrCreateCart(user));
     }
 
+    // A cart does not reserve stock; this only stops asking for more than exists
+    private void validateStock(Product product, int requested) {
+        if (requested > product.getStockQuantity()) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Insufficient stock for " + product.getName()
+                            + ". Available: " + product.getStockQuantity()
+                            + ", Requested: " + requested);
+        }
+    }
+
     public CartResponse addItem(String email, Long productId, int quantity) {
 
         if (quantity <= 0) {
@@ -112,6 +123,11 @@ public class CartService {
                 .filter(item -> item.getProduct().getId().equals(productId))
                 .findFirst()
                 .orElse(null);
+
+        // Check what the cart would hold in total, not just this request
+        validateStock(product, existingItem == null
+                ? quantity
+                : existingItem.getQuantity() + quantity);
 
         if (existingItem != null) {
             existingItem.setQuantity(existingItem.getQuantity() + quantity);
@@ -142,6 +158,8 @@ public class CartService {
                 .findByIdAndCartId(itemId, cart.getId())
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND, "Cart item not found"));
+
+        validateStock(item.getProduct(), quantity);
 
         item.setQuantity(quantity);
 

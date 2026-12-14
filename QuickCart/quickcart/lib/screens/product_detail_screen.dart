@@ -9,6 +9,7 @@ import '../viewmodels/product_detail_viewmodel.dart';
 import '../viewmodels/product_viewmodel.dart';
 import '../widgets/cart_button.dart';
 import '../widgets/quantity_stepper.dart';
+import '../widgets/stock_label.dart';
 import 'add_product_screen.dart';
 
 class ProductDetailScreen extends StatelessWidget {
@@ -159,6 +160,8 @@ class _ProductDetailView extends StatelessWidget {
               color: Colors.teal,
             ),
           ),
+          const SizedBox(height: 4),
+          StockLabel(product.stockQuantity),
           if (inCart > 0) ...[
             const SizedBox(height: 4),
             Text(
@@ -238,16 +241,24 @@ class _ProductDetailView extends StatelessWidget {
                   children: [
                     QuantityStepper(
                       quantity: detail.quantity,
-                      onIncrease: detail.increase,
+                      onIncrease: detail.canIncrease(inCart)
+                          ? detail.increase
+                          : null,
                       onDecrease: detail.canDecrease ? detail.decrease : null,
                     ),
                     const SizedBox(width: 16),
                     Expanded(
                       child: ElevatedButton.icon(
-                        onPressed: () => _addToCart(context),
+                        onPressed: detail.quantity <= detail.available(inCart)
+                            ? () => _addToCart(context)
+                            : null,
                         icon: const Icon(Icons.add_shopping_cart),
                         label: Text(
-                          'Add to Cart  ₹${detail.total.toStringAsFixed(2)}',
+                          product.stockQuantity == 0
+                              ? 'Out of Stock'
+                              : detail.available(inCart) <= 0
+                              ? 'All in your cart'
+                              : 'Add to Cart  ₹${detail.total.toStringAsFixed(2)}',
                         ),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Colors.teal,

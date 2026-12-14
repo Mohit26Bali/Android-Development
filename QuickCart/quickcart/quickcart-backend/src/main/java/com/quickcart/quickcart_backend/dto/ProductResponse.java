@@ -11,7 +11,8 @@ public record ProductResponse(
         BigDecimal price,
         String category,
         String description,
-        List<String> features
+        List<String> features,
+        int stockQuantity
 ) {
     public static ProductResponse from(Product product) {
         return new ProductResponse(
@@ -20,6 +21,7 @@ public record ProductResponse(
                 product.getPrice(),
                 product.getCategory(),
                 product.getDescription(),
-                List.copyOf(product.getFeatures()));
+                List.copyOf(product.getFeatures()),
+                product.getStockQuantity());
     }
 }

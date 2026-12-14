@@ -55,7 +55,16 @@ void main() {
 
       await tester.tap(find.byTooltip('Logout'));
       await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(ElevatedButton, 'Logout'));
+      await tester.pumpAndSettle();
       expect(find.text('LOGIN'), findsOneWidget);
+
+      // Logging in again must work
+      await tester.enterText(find.byType(TextFormField).at(0), 'a@example.com');
+      await tester.enterText(find.byType(TextFormField).at(1), 'secret');
+      await tester.tap(find.text('LOGIN'));
+      await tester.pumpAndSettle();
+      expect(find.byTooltip('Logout'), findsOneWidget);
     }, _server);
   });
 
@@ -77,6 +86,8 @@ void main() {
       expect(find.byTooltip('Logout'), findsOneWidget);
 
       await tester.tap(find.byTooltip('Logout'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(ElevatedButton, 'Logout'));
       await tester.pumpAndSettle();
       expect(find.text('LOGIN'), findsOneWidget);
     }, _server);
