@@ -16,9 +16,8 @@ class AccountDetailsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final matches = context.watch<AccountViewModel>().accounts.where(
-      (a) => a.accountId == accountId,
-    );
+    final found = context.watch<AccountViewModel>().accountById(accountId);
+    final matches = [?found];
 
     return Scaffold(
       appBar: AppBar(title: const Text('Account Details')),

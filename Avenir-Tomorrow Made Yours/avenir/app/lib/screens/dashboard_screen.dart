@@ -101,7 +101,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
             ),
             const SizedBox(height: 16),
             if (viewModel.accounts.isNotEmpty) ...[
-              _TotalBalanceCard(accounts: viewModel.accounts),
+              _TotalBalanceCard(
+                total: viewModel.totalBalance,
+                count: viewModel.accounts.length,
+              ),
               const SizedBox(height: 12),
               Row(
                 children: [
@@ -205,14 +208,13 @@ class _AccountCard extends StatelessWidget {
 
 /// The sum of all accounts, shown first.
 class _TotalBalanceCard extends StatelessWidget {
-  final List<Account> accounts;
+  final double total;
+  final int count;
 
-  const _TotalBalanceCard({required this.accounts});
+  const _TotalBalanceCard({required this.total, required this.count});
 
   @override
   Widget build(BuildContext context) {
-    final total = accounts.fold<double>(0, (sum, a) => sum + a.balance);
-
     return Container(
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
@@ -239,7 +241,7 @@ class _TotalBalanceCard extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           Text(
-            accounts.length == 1 ? '1 account' : '${accounts.length} accounts',
+            count == 1 ? '1 account' : '$count accounts',
             style: const TextStyle(color: AppColors.blue),
           ),
         ],

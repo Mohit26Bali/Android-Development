@@ -1,27 +1,23 @@
-import '../models/user_session.dart';
-import '../services/api_service.dart';
-import '../services/token_storage.dart';
+import '../data/api_client.dart';
+import '../data/token_storage.dart';
 
-/// Everything about the login: the server call and the saved token.
-/// The view model does not need to know where either one lives.
+/// Data access for login: the login endpoint and the saved token.
 class AuthRepository {
-  final ApiService _api = ApiService();
+  final ApiClient _client = ApiClient();
   final TokenStorage _tokenStorage = TokenStorage();
 
-  /// Logs in, keeps the token and returns who the user is.
-  Future<UserSession?> login(String email, String password) async {
-    final token = await _api.login(email, password);
-    await _tokenStorage.save(token);
-    return UserSession.fromToken(token);
+  /// POST /auth/login. Returns the token.
+  Future<String> login(String email, String password) async {
+    final body = await _client.post('/auth/login', {
+      'email': email,
+      'password': password,
+    }, withToken: false);
+    return body['token'] as String;
   }
 
-  /// The user from the saved token, or null if there is none or it expired.
-  Future<UserSession?> restoreSession() async {
-    final token = await _tokenStorage.read();
-    final user = token == null ? null : UserSession.fromToken(token);
-    if (user == null) await _tokenStorage.clear();
-    return user;
-  }
+  Future<void> saveToken(String token) => _tokenStorage.save(token);
 
-  Future<void> logout() => _tokenStorage.clear();
+  Future<String?> readToken() => _tokenStorage.read();
+
+  Future<void> clearToken() => _tokenStorage.clear();
 }

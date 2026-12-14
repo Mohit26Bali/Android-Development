@@ -1,12 +1,12 @@
 import 'package:flutter/foundation.dart';
 
 import '../models/user_session.dart';
-import '../repositories/auth_repository.dart';
-import '../services/api_service.dart';
+import '../data/api_client.dart';
+import '../services/auth_service.dart';
 
 /// Login state. Screens listen to it and rebuild when it changes.
 class AuthViewModel extends ChangeNotifier {
-  final AuthRepository _repository = AuthRepository();
+  final AuthService _service = AuthService();
 
   UserSession? user;
   bool isStarting = true; // true while the saved login is being checked
@@ -15,7 +15,7 @@ class AuthViewModel extends ChangeNotifier {
 
   /// On app start: stay logged in if the saved token is still valid.
   Future<void> restoreSession() async {
-    user = await _repository.restoreSession();
+    user = await _service.restoreSession();
 
     isStarting = false;
     notifyListeners();
@@ -28,7 +28,7 @@ class AuthViewModel extends ChangeNotifier {
     notifyListeners();
 
     try {
-      user = await _repository.login(email, password);
+      user = await _service.login(email, password);
     } on ApiException catch (e) {
       error = e.message;
     }
@@ -39,7 +39,7 @@ class AuthViewModel extends ChangeNotifier {
 
   /// Forget the token and go back to the login screen.
   Future<void> logout() async {
-    await _repository.logout();
+    await _service.logout();
     user = null;
     error = null;
     notifyListeners();

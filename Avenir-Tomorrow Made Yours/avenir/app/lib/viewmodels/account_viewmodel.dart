@@ -1,14 +1,14 @@
 import 'package:flutter/foundation.dart';
 
+import '../data/api_client.dart';
 import '../models/account.dart';
 import '../models/bank_transaction.dart';
 import '../models/transfer_result.dart';
-import '../repositories/account_repository.dart';
-import '../services/api_service.dart';
+import '../services/account_service.dart';
 
 /// Holds the accounts shown on the dashboard.
 class AccountViewModel extends ChangeNotifier {
-  final AccountRepository _repository = AccountRepository();
+  final AccountService _service = AccountService();
 
   List<Account> accounts = [];
   bool isLoading = false;
@@ -22,6 +22,19 @@ class AccountViewModel extends ChangeNotifier {
   bool isTransferring = false;
   String? transferError;
 
+  // Calculations and checks live in AccountService; screens ask for them here
+  double get totalBalance => _service.totalBalance(accounts);
+
+  List<Account> get activeAccounts => _service.activeAccounts(accounts);
+
+  Account? accountById(int? id) => _service.findById(accounts, id);
+
+  String? checkDestination(String? value, int? fromId) =>
+      _service.checkDestination(value, accountById(fromId));
+
+  String? checkAmount(String? value, int? fromId) =>
+      _service.checkAmount(value, accountById(fromId));
+
   Future<void> loadAccounts() async {
     isLoading = true;
     error = null;
@@ -29,7 +42,7 @@ class AccountViewModel extends ChangeNotifier {
     notifyListeners();
 
     try {
-      accounts = await _repository.getAccounts();
+      accounts = await _service.getAccounts();
     } on ApiException catch (e) {
       error = e.message;
       sessionExpired = e.statusCode == 401;
@@ -48,7 +61,7 @@ class AccountViewModel extends ChangeNotifier {
     notifyListeners();
 
     try {
-      history = await _repository.getHistory(accountId);
+      history = await _service.getHistory(accountId);
     } on ApiException catch (e) {
       historyError = e.message;
       sessionExpired = e.statusCode == 401;
@@ -72,7 +85,7 @@ class AccountViewModel extends ChangeNotifier {
 
     TransferResult? result;
     try {
-      result = await _repository.transfer(
+      result = await _service.transfer(
         fromAccountId: fromAccountId,
         toAccountNumber: toAccountNumber,
         amount: amount,
@@ -80,10 +93,7 @@ class AccountViewModel extends ChangeNotifier {
       );
     } on ApiException catch (e) {
       sessionExpired = e.statusCode == 401;
-      // With no answer we cannot know whether the money moved
-      transferError = e.statusCode == 0
-          ? '${e.message} Check your balance before trying again.'
-          : e.message;
+      transferError = e.message;
     }
 
     isTransferring = false;

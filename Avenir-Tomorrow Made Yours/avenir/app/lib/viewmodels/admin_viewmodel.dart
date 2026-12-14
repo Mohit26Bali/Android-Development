@@ -1,14 +1,14 @@
 import 'package:flutter/foundation.dart';
 
+import '../data/api_client.dart';
 import '../models/account.dart';
 import '../models/bank_transaction.dart';
 import '../models/customer.dart';
-import '../repositories/admin_repository.dart';
-import '../services/api_service.dart';
+import '../services/admin_service.dart';
 
 /// Holds the three lists on the admin screen.
 class AdminViewModel extends ChangeNotifier {
-  final AdminRepository _repository = AdminRepository();
+  final AdminService _service = AdminService();
 
   List<Customer> customers = [];
   List<Account> accounts = [];
@@ -26,9 +26,9 @@ class AdminViewModel extends ChangeNotifier {
 
     try {
       final results = await Future.wait([
-        _repository.getCustomers(),
-        _repository.getAccounts(),
-        _repository.getTransactions(),
+        _service.getCustomers(),
+        _service.getAccounts(),
+        _service.getTransactions(),
       ]);
       customers = results[0] as List<Customer>;
       accounts = results[1] as List<Account>;
@@ -43,12 +43,8 @@ class AdminViewModel extends ChangeNotifier {
   }
 
   /// The number of an account, for showing transactions readably.
-  String accountNumberOf(int? accountId) {
-    for (final a in accounts) {
-      if (a.accountId == accountId) return a.accountNumber;
-    }
-    return '$accountId';
-  }
+  String accountNumberOf(int? accountId) =>
+      _service.accountNumberOf(accounts, accountId);
 
   void clear() {
     customers = [];

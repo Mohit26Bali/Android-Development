@@ -1,27 +1,39 @@
+import '../data/api_client.dart';
 import '../models/account.dart';
 import '../models/bank_transaction.dart';
 import '../models/transfer_result.dart';
-import '../services/api_service.dart';
 
-/// Where a customer's banking data comes from. Today it is the REST API;
-/// a cache or a test double could be added here without touching the screens.
+/// Data access for a customer: calls the endpoints and turns JSON into models.
 class AccountRepository {
-  final ApiService _api = ApiService();
+  final ApiClient _client = ApiClient();
 
-  Future<List<Account>> getAccounts() => _api.fetchAccounts();
+  /// GET /accounts
+  Future<List<Account>> getAccounts() async {
+    final body = await _client.get('/accounts') as List<dynamic>;
+    return body.map((json) => Account.fromJson(json)).toList();
+  }
 
-  Future<List<BankTransaction>> getHistory(int accountId) =>
-      _api.fetchHistory(accountId);
+  /// GET /accounts/{id}/transactions
+  Future<List<BankTransaction>> getHistory(int accountId) async {
+    final body =
+        await _client.get('/accounts/$accountId/transactions') as List<dynamic>;
+    return body.map((json) => BankTransaction.fromJson(json)).toList();
+  }
 
+  /// POST /transfers
   Future<TransferResult> transfer({
     required int fromAccountId,
     required String toAccountNumber,
     required String amount,
     required String description,
-  }) => _api.transfer(
-    fromAccountId: fromAccountId,
-    toAccountNumber: toAccountNumber,
-    amount: amount,
-    description: description,
-  );
+  }) async {
+    final body = await _client.post('/transfers', {
+      'fromAccountId': fromAccountId,
+      'toAccountNumber': toAccountNumber,
+      // sent as typed, so no rounding happens on the phone
+      'amount': amount,
+      'description': description,
+    });
+    return TransferResult.fromJson(body);
+  }
 }

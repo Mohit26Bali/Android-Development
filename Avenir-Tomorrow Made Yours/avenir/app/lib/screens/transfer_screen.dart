@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
-import '../models/account.dart';
 import '../viewmodels/account_viewmodel.dart';
 import '../viewmodels/auth_viewmodel.dart';
 import '../utils/format.dart';
@@ -31,7 +30,7 @@ class _TransferScreenState extends State<TransferScreen> {
     final viewModel = context.read<AccountViewModel>();
     viewModel.clearTransferError();
 
-    final active = viewModel.accounts.where((a) => a.status == 'ACTIVE');
+    final active = viewModel.activeAccounts;
     _fromId =
         widget.fromAccountId ??
         (active.isEmpty ? null : active.first.accountId);
@@ -43,35 +42,6 @@ class _TransferScreenState extends State<TransferScreen> {
     _amount.dispose();
     _description.dispose();
     super.dispose();
-  }
-
-  Account? get _source {
-    for (final a in context.read<AccountViewModel>().accounts) {
-      if (a.accountId == _fromId) return a;
-    }
-    return null;
-  }
-
-  // Different from the source account
-  String? _checkDestination(String? value) {
-    final number = value?.trim() ?? '';
-    if (number.isEmpty) return 'Enter the beneficiary account number';
-    if (number == _source?.accountNumber) {
-      return 'Source and destination must be different';
-    }
-    return null;
-  }
-
-  // Positive, at most 2 decimals, not more than the balance on screen
-  String? _checkAmount(String? value) {
-    final text = value?.trim() ?? '';
-    final amount = double.tryParse(text);
-    if (amount == null || amount <= 0) return 'Enter an amount above zero';
-    if (!RegExp(r'^\d+(\.\d{1,2})?$').hasMatch(text)) {
-      return 'Use at most 2 decimal places';
-    }
-    if (amount > (_source?.balance ?? 0)) return 'Insufficient balance';
-    return null;
   }
 
   // Validate, ask the user to confirm, send, then show the result
@@ -149,15 +119,14 @@ class _TransferScreenState extends State<TransferScreen> {
                   border: OutlineInputBorder(),
                 ),
                 items: [
-                  for (final a in viewModel.accounts)
-                    if (a.status == 'ACTIVE')
-                      DropdownMenuItem(
-                        value: a.accountId,
-                        child: Text(
-                          '${maskAccountNumber(a.accountNumber)}  '
-                          '${formatMoney(a.balance)}',
-                        ),
+                  for (final a in viewModel.activeAccounts)
+                    DropdownMenuItem(
+                      value: a.accountId,
+                      child: Text(
+                        '${maskAccountNumber(a.accountNumber)}  '
+                        '${formatMoney(a.balance)}',
                       ),
+                    ),
                 ],
                 onChanged: (id) => setState(() => _fromId = id),
                 validator: (id) => id == null ? 'Choose an account' : null,
@@ -170,7 +139,8 @@ class _TransferScreenState extends State<TransferScreen> {
                   labelText: 'Beneficiary account number',
                   border: OutlineInputBorder(),
                 ),
-                validator: _checkDestination,
+                validator: (value) =>
+                    viewModel.checkDestination(value, _fromId),
               ),
               const SizedBox(height: 16),
               TextFormField(
@@ -183,7 +153,7 @@ class _TransferScreenState extends State<TransferScreen> {
                   prefixText: '€ ',
                   border: OutlineInputBorder(),
                 ),
-                validator: _checkAmount,
+                validator: (value) => viewModel.checkAmount(value, _fromId),
               ),
               const SizedBox(height: 16),
               TextFormField(

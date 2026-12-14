@@ -1,16 +1,27 @@
+import '../data/api_client.dart';
 import '../models/account.dart';
 import '../models/bank_transaction.dart';
 import '../models/customer.dart';
-import '../services/api_service.dart';
 
-/// The data behind the three admin lists.
+/// Data access for the admin lists.
 class AdminRepository {
-  final ApiService _api = ApiService();
+  final ApiClient _client = ApiClient();
 
-  Future<List<Customer>> getCustomers() => _api.fetchCustomers();
+  /// GET /admin/customers
+  Future<List<Customer>> getCustomers() async {
+    final body = await _client.get('/admin/customers') as List<dynamic>;
+    return body.map((json) => Customer.fromJson(json)).toList();
+  }
 
-  Future<List<Account>> getAccounts() => _api.fetchAllAccounts();
+  /// GET /admin/accounts
+  Future<List<Account>> getAccounts() async {
+    final body = await _client.get('/admin/accounts') as List<dynamic>;
+    return body.map((json) => Account.fromJson(json)).toList();
+  }
 
-  Future<List<BankTransaction>> getTransactions() =>
-      _api.fetchAllTransactions();
+  /// GET /admin/transactions
+  Future<List<BankTransaction>> getTransactions() async {
+    final body = await _client.get('/admin/transactions') as List<dynamic>;
+    return body.map((json) => BankTransaction.fromJson(json)).toList();
+  }
 }
