@@ -2,8 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../models/bank_transaction.dart';
-import '../providers/account_provider.dart';
-import '../providers/auth_provider.dart';
+import '../viewmodels/account_viewmodel.dart';
+import '../viewmodels/auth_viewmodel.dart';
 import '../utils/format.dart';
 
 /// The transactions of one account: red for money out, green for money in.
@@ -25,8 +25,8 @@ class _HistoryScreenState extends State<HistoryScreen> {
 
   Future<void> _load() async {
     if (!mounted) return;
-    final accounts = context.read<AccountProvider>();
-    final auth = context.read<AuthProvider>();
+    final accounts = context.read<AccountViewModel>();
+    final auth = context.read<AuthViewModel>();
     final navigator = Navigator.of(context);
 
     await accounts.loadHistory(widget.accountId);
@@ -39,7 +39,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final provider = context.watch<AccountProvider>();
+    final viewModel = context.watch<AccountViewModel>();
 
     return Scaffold(
       appBar: AppBar(title: const Text('Transaction History')),
@@ -48,17 +48,17 @@ class _HistoryScreenState extends State<HistoryScreen> {
         child: ListView(
           padding: const EdgeInsets.all(12),
           children: [
-            if (provider.isHistoryLoading)
+            if (viewModel.isHistoryLoading)
               const Center(child: CircularProgressIndicator())
-            else if (provider.historyError != null) ...[
-              Text(provider.historyError!, textAlign: TextAlign.center),
+            else if (viewModel.historyError != null) ...[
+              Text(viewModel.historyError!, textAlign: TextAlign.center),
               TextButton(onPressed: _load, child: const Text('Retry')),
-            ] else if (provider.history.isEmpty)
+            ] else if (viewModel.history.isEmpty)
               const Padding(
                 padding: EdgeInsets.all(32),
                 child: Text('No transactions yet', textAlign: TextAlign.center),
               ),
-            for (final transaction in provider.history)
+            for (final transaction in viewModel.history)
               _TransactionTile(transaction),
           ],
         ),

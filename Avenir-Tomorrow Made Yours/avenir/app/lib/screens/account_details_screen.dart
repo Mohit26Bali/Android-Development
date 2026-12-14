@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
-import '../providers/account_provider.dart';
+import '../viewmodels/account_viewmodel.dart';
 import '../theme.dart';
 import '../utils/format.dart';
 import 'history_screen.dart';
 import 'transfer_screen.dart';
 
-/// Everything about one account. It reads from AccountProvider, so the
+/// Everything about one account. It reads from AccountViewModel, so the
 /// balance updates by itself after a transfer.
 class AccountDetailsScreen extends StatelessWidget {
   final int accountId;
@@ -16,7 +16,7 @@ class AccountDetailsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final matches = context.watch<AccountProvider>().accounts.where(
+    final matches = context.watch<AccountViewModel>().accounts.where(
       (a) => a.accountId == accountId,
     );
 

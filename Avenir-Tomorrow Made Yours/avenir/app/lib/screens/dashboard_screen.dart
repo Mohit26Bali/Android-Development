@@ -2,8 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../models/account.dart';
-import '../providers/account_provider.dart';
-import '../providers/auth_provider.dart';
+import '../viewmodels/account_viewmodel.dart';
+import '../viewmodels/auth_viewmodel.dart';
 import '../theme.dart';
 import '../utils/format.dart';
 import 'account_details_screen.dart';
@@ -29,16 +29,16 @@ class _DashboardScreenState extends State<DashboardScreen> {
   // Fetch the accounts; an expired token sends the user back to login
   Future<void> _load() async {
     if (!mounted) return;
-    final accounts = context.read<AccountProvider>();
-    final auth = context.read<AuthProvider>();
+    final accounts = context.read<AccountViewModel>();
+    final auth = context.read<AuthViewModel>();
 
     await accounts.loadAccounts();
     if (accounts.sessionExpired) await auth.logout();
   }
 
   Future<void> _logout() async {
-    context.read<AccountProvider>().clear();
-    await context.read<AuthProvider>().logout();
+    context.read<AccountViewModel>().clear();
+    await context.read<AuthViewModel>().logout();
   }
 
   // History belongs to one account, so ask which when there are several
@@ -76,8 +76,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final user = context.watch<AuthProvider>().user;
-    final provider = context.watch<AccountProvider>();
+    final user = context.watch<AuthViewModel>().user;
+    final viewModel = context.watch<AccountViewModel>();
 
     return Scaffold(
       appBar: AppBar(
@@ -100,8 +100,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
               style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 16),
-            if (provider.accounts.isNotEmpty) ...[
-              _TotalBalanceCard(accounts: provider.accounts),
+            if (viewModel.accounts.isNotEmpty) ...[
+              _TotalBalanceCard(accounts: viewModel.accounts),
               const SizedBox(height: 12),
               Row(
                 children: [
@@ -116,7 +116,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   _QuickAction(
                     icon: Icons.receipt_long,
                     label: 'History',
-                    onTap: () => _openHistory(provider.accounts),
+                    onTap: () => _openHistory(viewModel.accounts),
                   ),
                 ],
               ),
@@ -124,13 +124,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
               const Text('Your accounts', style: TextStyle(fontSize: 16)),
               const SizedBox(height: 8),
             ],
-            if (provider.isLoading)
+            if (viewModel.isLoading)
               const Center(child: CircularProgressIndicator()),
-            if (provider.error != null) ...[
-              Text(provider.error!, textAlign: TextAlign.center),
+            if (viewModel.error != null) ...[
+              Text(viewModel.error!, textAlign: TextAlign.center),
               TextButton(onPressed: _load, child: const Text('Retry')),
             ],
-            for (final account in provider.accounts)
+            for (final account in viewModel.accounts)
               _AccountCard(
                 account: account,
                 onTap: () => Navigator.of(context).push(

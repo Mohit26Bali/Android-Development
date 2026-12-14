@@ -3,11 +3,12 @@ import 'package:flutter/foundation.dart';
 import '../models/account.dart';
 import '../models/bank_transaction.dart';
 import '../models/customer.dart';
+import '../repositories/admin_repository.dart';
 import '../services/api_service.dart';
 
 /// Holds the three lists on the admin screen.
-class AdminProvider extends ChangeNotifier {
-  final ApiService _api = ApiService();
+class AdminViewModel extends ChangeNotifier {
+  final AdminRepository _repository = AdminRepository();
 
   List<Customer> customers = [];
   List<Account> accounts = [];
@@ -25,9 +26,9 @@ class AdminProvider extends ChangeNotifier {
 
     try {
       final results = await Future.wait([
-        _api.fetchCustomers(),
-        _api.fetchAllAccounts(),
-        _api.fetchAllTransactions(),
+        _repository.getCustomers(),
+        _repository.getAccounts(),
+        _repository.getTransactions(),
       ]);
       customers = results[0] as List<Customer>;
       accounts = results[1] as List<Account>;

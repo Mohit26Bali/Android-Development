@@ -2,8 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../models/account.dart';
-import '../providers/account_provider.dart';
-import '../providers/auth_provider.dart';
+import '../viewmodels/account_viewmodel.dart';
+import '../viewmodels/auth_viewmodel.dart';
 import '../utils/format.dart';
 import 'transfer_success_screen.dart';
 
@@ -28,10 +28,10 @@ class _TransferScreenState extends State<TransferScreen> {
   @override
   void initState() {
     super.initState();
-    final provider = context.read<AccountProvider>();
-    provider.clearTransferError();
+    final viewModel = context.read<AccountViewModel>();
+    viewModel.clearTransferError();
 
-    final active = provider.accounts.where((a) => a.status == 'ACTIVE');
+    final active = viewModel.accounts.where((a) => a.status == 'ACTIVE');
     _fromId =
         widget.fromAccountId ??
         (active.isEmpty ? null : active.first.accountId);
@@ -46,7 +46,7 @@ class _TransferScreenState extends State<TransferScreen> {
   }
 
   Account? get _source {
-    for (final a in context.read<AccountProvider>().accounts) {
+    for (final a in context.read<AccountViewModel>().accounts) {
       if (a.accountId == _fromId) return a;
     }
     return null;
@@ -103,8 +103,8 @@ class _TransferScreenState extends State<TransferScreen> {
     );
     if (confirmed != true || !mounted) return;
 
-    final accounts = context.read<AccountProvider>();
-    final auth = context.read<AuthProvider>();
+    final accounts = context.read<AccountViewModel>();
+    final auth = context.read<AuthViewModel>();
     final navigator = Navigator.of(context);
 
     final result = await accounts.transfer(
@@ -130,7 +130,7 @@ class _TransferScreenState extends State<TransferScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final provider = context.watch<AccountProvider>();
+    final viewModel = context.watch<AccountViewModel>();
 
     return Scaffold(
       appBar: AppBar(title: const Text('Transfer Money')),
@@ -149,7 +149,7 @@ class _TransferScreenState extends State<TransferScreen> {
                   border: OutlineInputBorder(),
                 ),
                 items: [
-                  for (final a in provider.accounts)
+                  for (final a in viewModel.accounts)
                     if (a.status == 'ACTIVE')
                       DropdownMenuItem(
                         value: a.accountId,
@@ -194,22 +194,22 @@ class _TransferScreenState extends State<TransferScreen> {
                   border: OutlineInputBorder(),
                 ),
               ),
-              if (provider.transferError != null)
+              if (viewModel.transferError != null)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 16),
                   child: Text(
-                    provider.transferError!,
+                    viewModel.transferError!,
                     textAlign: TextAlign.center,
                     style: const TextStyle(color: Colors.redAccent),
                   ),
                 ),
               FilledButton(
                 // Disabled while sending, so it cannot be sent twice
-                onPressed: provider.isTransferring ? null : _submit,
+                onPressed: viewModel.isTransferring ? null : _submit,
                 style: FilledButton.styleFrom(
                   padding: const EdgeInsets.all(16),
                 ),
-                child: provider.isTransferring
+                child: viewModel.isTransferring
                     ? const SizedBox(
                         height: 20,
                         width: 20,

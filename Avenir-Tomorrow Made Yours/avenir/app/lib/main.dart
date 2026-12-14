@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
-import 'providers/account_provider.dart';
-import 'providers/admin_provider.dart';
-import 'providers/auth_provider.dart';
+import 'viewmodels/account_viewmodel.dart';
+import 'viewmodels/admin_viewmodel.dart';
+import 'viewmodels/auth_viewmodel.dart';
 import 'screens/admin_screen.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/login_screen.dart';
@@ -21,9 +21,11 @@ class AvenirApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (_) => AuthProvider()..restoreSession()),
-        ChangeNotifierProvider(create: (_) => AccountProvider()),
-        ChangeNotifierProvider(create: (_) => AdminProvider()),
+        ChangeNotifierProvider(
+          create: (_) => AuthViewModel()..restoreSession(),
+        ),
+        ChangeNotifierProvider(create: (_) => AccountViewModel()),
+        ChangeNotifierProvider(create: (_) => AdminViewModel()),
       ],
       child: MaterialApp(
         title: 'Avenir Bank',
@@ -41,7 +43,7 @@ class StartupScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final auth = context.watch<AuthProvider>();
+    final auth = context.watch<AuthViewModel>();
 
     if (auth.isStarting) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));

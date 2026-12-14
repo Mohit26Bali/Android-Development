@@ -3,11 +3,12 @@ import 'package:flutter/foundation.dart';
 import '../models/account.dart';
 import '../models/bank_transaction.dart';
 import '../models/transfer_result.dart';
+import '../repositories/account_repository.dart';
 import '../services/api_service.dart';
 
 /// Holds the accounts shown on the dashboard.
-class AccountProvider extends ChangeNotifier {
-  final ApiService _api = ApiService();
+class AccountViewModel extends ChangeNotifier {
+  final AccountRepository _repository = AccountRepository();
 
   List<Account> accounts = [];
   bool isLoading = false;
@@ -28,7 +29,7 @@ class AccountProvider extends ChangeNotifier {
     notifyListeners();
 
     try {
-      accounts = await _api.fetchAccounts();
+      accounts = await _repository.getAccounts();
     } on ApiException catch (e) {
       error = e.message;
       sessionExpired = e.statusCode == 401;
@@ -47,7 +48,7 @@ class AccountProvider extends ChangeNotifier {
     notifyListeners();
 
     try {
-      history = await _api.fetchHistory(accountId);
+      history = await _repository.getHistory(accountId);
     } on ApiException catch (e) {
       historyError = e.message;
       sessionExpired = e.statusCode == 401;
@@ -71,7 +72,7 @@ class AccountProvider extends ChangeNotifier {
 
     TransferResult? result;
     try {
-      result = await _api.transfer(
+      result = await _repository.transfer(
         fromAccountId: fromAccountId,
         toAccountNumber: toAccountNumber,
         amount: amount,

@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
-import '../providers/admin_provider.dart';
-import '../providers/auth_provider.dart';
+import '../viewmodels/admin_viewmodel.dart';
+import '../viewmodels/auth_viewmodel.dart';
 import '../theme.dart';
 import '../utils/format.dart';
 
@@ -23,21 +23,21 @@ class _AdminScreenState extends State<AdminScreen> {
 
   Future<void> _load() async {
     if (!mounted) return;
-    final admin = context.read<AdminProvider>();
-    final auth = context.read<AuthProvider>();
+    final admin = context.read<AdminViewModel>();
+    final auth = context.read<AuthViewModel>();
 
     await admin.loadAll();
     if (admin.sessionExpired) await auth.logout();
   }
 
   Future<void> _logout() async {
-    context.read<AdminProvider>().clear();
-    await context.read<AuthProvider>().logout();
+    context.read<AdminViewModel>().clear();
+    await context.read<AuthViewModel>().logout();
   }
 
   @override
   Widget build(BuildContext context) {
-    final admin = context.watch<AdminProvider>();
+    final admin = context.watch<AdminViewModel>();
 
     return DefaultTabController(
       length: 3,

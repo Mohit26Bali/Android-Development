@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
-import '../providers/auth_provider.dart';
+import '../viewmodels/auth_viewmodel.dart';
 
 /// Email and password. It does not navigate: main.dart switches screens
 /// by itself when the login state changes.
@@ -25,15 +25,15 @@ class _LoginScreenState extends State<LoginScreen> {
     super.dispose();
   }
 
-  // Check the fields first, then ask AuthProvider to log in
+  // Check the fields first, then ask AuthViewModel to log in
   void _submit() {
     if (!_formKey.currentState!.validate()) return;
-    context.read<AuthProvider>().login(_email.text.trim(), _password.text);
+    context.read<AuthViewModel>().login(_email.text.trim(), _password.text);
   }
 
   @override
   Widget build(BuildContext context) {
-    final auth = context.watch<AuthProvider>();
+    final auth = context.watch<AuthViewModel>();
 
     return Scaffold(
       body: SafeArea(
