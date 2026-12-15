@@ -46,8 +46,10 @@ class ProductViewModel extends ChangeNotifier {
     await _repository.addProduct(
       name: name,
       price: price,
+      category: category,
       description: description,
       stockQuantity: stockQuantity,
+      features: features,
     );
   }
 

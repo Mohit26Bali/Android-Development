@@ -58,27 +58,27 @@ class ApiService {
     }
   }
 
-  
   // CREATE product - ADMIN only
   Future<void> addProduct({
     required String name,
     required double price,
+    required String category,
     required String description,
     required int stockQuantity,
+    List<String> features = const [],
   }) async {
     final url = Uri.parse('$baseUrl/products');
+    final requestBody = <String, dynamic>{
+      'name': name,
+      'price': price,
+      'category': category,
+      'description': description,
+      'stockQuantity': stockQuantity,
+      if (features.isNotEmpty) 'features': features,
+    };
 
     final response = await http
-        .post(
-          url,
-          headers: await _headers(),
-          body: jsonEncode({
-            'name': name,
-            'price': price,
-            'description': description,
-            'stockQuantity': stockQuantity,
-          }),
-        )
+        .post(url, headers: await _headers(), body: jsonEncode(requestBody))
         .timeout(const Duration(seconds: 15));
 
     if (response.statusCode != 201) {
@@ -89,16 +89,17 @@ class ApiService {
     }
   }
 
-
   // PUT replaces the whole product, so every field must be sent
- 
+
   // UPDATE product - ADMIN only
   Future<void> updateProduct({
     required int id,
     required String name,
     required double price,
+    required String category,
     required String description,
     required int stockQuantity,
+    List<String> features = const [],
   }) async {
     final url = Uri.parse('$baseUrl/products/$id');
 
@@ -109,7 +110,9 @@ class ApiService {
           body: jsonEncode({
             'name': name,
             'price': price,
+            'category': category,
             'description': description,
+            'features': features,
             'stockQuantity': stockQuantity,
           }),
         )

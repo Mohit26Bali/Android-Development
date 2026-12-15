@@ -11,14 +11,18 @@ class ProductRepository {
   Future<void> addProduct({
     required String name,
     required double price,
+    required String category,
     required String description,
     required int stockQuantity,
+    required List<String> features,
   }) {
     return _apiService.addProduct(
       name: name,
       price: price,
+      category: category,
       description: description,
       stockQuantity: stockQuantity,
+      features: features,
     );
   }
 
@@ -35,8 +39,10 @@ class ProductRepository {
       id: id,
       name: name,
       price: price,
+      category: category,
       description: description,
       stockQuantity: stockQuantity,
+      features: features,
     );
   }
 
