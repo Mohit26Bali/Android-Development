@@ -4,13 +4,12 @@ import 'package:provider/provider.dart';
 import '../viewmodels/auth_viewmodel.dart';
 import '../viewmodels/cart_viewmodel.dart';
 import '../viewmodels/product_viewmodel.dart';
-import '../widgets/stock_label.dart';
 
 import 'add_product_screen.dart';
 import 'admin_order_dashboard_screen.dart';
 import 'cart_screen.dart';
+import 'login_screen.dart';
 import 'order_history_screen.dart';
-import 'product_detail_screen.dart';
 
 class ProductListScreen extends StatefulWidget {
   const ProductListScreen({super.key});
@@ -20,6 +19,8 @@ class ProductListScreen extends StatefulWidget {
 }
 
 class _ProductListScreenState extends State<ProductListScreen> {
+  String _searchQuery = '';
+  final TextEditingController _searchController = TextEditingController();
   @override
   void initState() {
     super.initState();
@@ -41,6 +42,20 @@ class _ProductListScreenState extends State<ProductListScreen> {
       default:
         return Icons.shopping_bag;
     }
+  }
+
+  // Determine stock availability label.
+  String getStockLabel(int quantity) {
+    if (quantity == 0) return 'Out of Stock';
+    if (quantity <= 10) return 'Low Stock ($quantity available)';
+    return 'In Stock ($quantity available)';
+  }
+
+  // Determine stock availability color.
+  Color getStockColor(int quantity) {
+    if (quantity == 0) return Colors.red;
+    if (quantity <= 10) return Colors.orange;
+    return Colors.green;
   }
 
   Future<void> addProductToCart(int productId, String productName) async {
@@ -96,11 +111,15 @@ class _ProductListScreenState extends State<ProductListScreen> {
     if (confirm != true || !mounted) return;
 
     try {
-      // Forget the cart, so the next user never sees it. main.dart shows the
-      // login screen by itself; navigating here would remove the screen that
-      // switches back after the next login
-      context.read<CartViewModel>().reset();
       await context.read<AuthViewModel>().logout();
+
+      if (!mounted) return;
+
+      Navigator.pushAndRemoveUntil(
+        context,
+        MaterialPageRoute(builder: (_) => const LoginScreen()),
+        (route) => false,
+      );
     } catch (e) {
       if (!mounted) return;
 
@@ -128,6 +147,12 @@ class _ProductListScreenState extends State<ProductListScreen> {
   }
 
   @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final productViewModel = context.watch<ProductViewModel>();
     final authViewModel = context.watch<AuthViewModel>();
@@ -140,7 +165,6 @@ class _ProductListScreenState extends State<ProductListScreen> {
         backgroundColor: Colors.teal,
         foregroundColor: Colors.white,
         actions: [
-          // Role-based order management menu.
           PopupMenuButton<String>(
             tooltip: 'More options',
             icon: const Icon(Icons.more_vert),
@@ -182,7 +206,6 @@ class _ProductListScreenState extends State<ProductListScreen> {
             },
           ),
 
-          // Shopping cart icon with live item count.
           Consumer<CartViewModel>(
             builder: (context, cartViewModel, child) {
               return IconButton(
@@ -219,7 +242,6 @@ class _ProductListScreenState extends State<ProductListScreen> {
             },
           ),
 
-          // Logout icon.
           IconButton(
             tooltip: 'Logout',
             icon: const Icon(Icons.logout),
@@ -240,73 +262,164 @@ class _ProductListScreenState extends State<ProductListScreen> {
             return Center(child: Text(productViewModel.errorMessage!));
           }
 
-          final products = productViewModel.products;
-          final cart = context.watch<CartViewModel>();
+          final allProducts = productViewModel.products;
 
-          if (products.isEmpty) {
+          if (allProducts.isEmpty) {
             return const Center(child: Text('No products available'));
           }
 
-          return ListView.builder(
-            itemCount: products.length,
-            itemBuilder: (context, index) {
-              final product = products[index];
-              final stock = product.stockQuantity;
-              // Nothing left to add once the cart holds all the stock
-              final canAdd = stock > cart.quantityOf(product.id);
+          // Filter products based on the search text.
+          final filteredProducts = allProducts.where((product) {
+            return product.name.toLowerCase().contains(
+              _searchQuery.toLowerCase().trim(),
+            );
+          }).toList();
 
-              return Card(
-                margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                child: ListTile(
-                  leading: CircleAvatar(
-                    backgroundColor: Colors.teal.shade50,
-                    child: Icon(getProductIcon(product.id), color: Colors.teal),
-                  ),
-                  title: Text(product.name),
-                  subtitle: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text('₹${product.price.toStringAsFixed(2)}'),
-                      StockLabel(stock),
-                    ],
-                  ),
-                  trailing: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      if (!isAdmin)
-                        IconButton(
-                          tooltip: canAdd ? 'Add to Cart' : 'No more stock',
-                          icon: const Icon(Icons.add_shopping_cart),
-                          color: Colors.teal,
-                          onPressed: canAdd
-                              ? () => addProductToCart(product.id, product.name)
-                              : null,
-                        ),
-                      const Icon(Icons.arrow_forward_ios, size: 16),
-                    ],
-                  ),
-                  onTap: () async {
-                    final result = await Navigator.push<bool>(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => ProductDetailScreen(product: product),
-                      ),
-                    );
+          return Column(
+            children: [
+              // Product search field
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+                child: TextField(
+                  controller: _searchController,
+                  decoration: InputDecoration(
+                    hintText: 'Search products by name...',
+                    prefixIcon: const Icon(Icons.search),
+                    suffixIcon: _searchQuery.isNotEmpty
+                        ? IconButton(
+                            icon: const Icon(Icons.clear),
+                            onPressed: () {
+                              _searchController.clear();
 
-                    if (!context.mounted) return;
-
-                    if (result == true) {
-                      context.read<ProductViewModel>().loadProducts();
-                    }
+                              setState(() {
+                                _searchQuery = '';
+                              });
+                            },
+                          )
+                        : null,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  onChanged: (value) {
+                    setState(() {
+                      _searchQuery = value;
+                    });
                   },
                 ),
-              );
-            },
+              ),
+
+              // Product list or no-results message
+              Expanded(
+                child: filteredProducts.isEmpty
+                    ? const Center(child: Text('No matching products found'))
+                    : ListView.builder(
+                        itemCount: filteredProducts.length,
+                        itemBuilder: (context, index) {
+                          final product = filteredProducts[index];
+
+                          final stockColor = getStockColor(
+                            product.stockQuantity,
+                          );
+                          final isOutOfStock = product.stockQuantity == 0;
+
+                          return Card(
+                            margin: const EdgeInsets.symmetric(
+                              horizontal: 16,
+                              vertical: 8,
+                            ),
+                            child: ListTile(
+                              leading: CircleAvatar(
+                                backgroundColor: Colors.teal.shade50,
+                                child: Icon(
+                                  getProductIcon(product.id),
+                                  color: Colors.teal,
+                                ),
+                              ),
+
+                              title: Text(product.name),
+
+                              subtitle: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text('₹${product.price.toStringAsFixed(2)}'),
+                                  const SizedBox(height: 5),
+                                  Text(
+                                    getStockLabel(product.stockQuantity),
+                                    style: TextStyle(
+                                      color: stockColor,
+                                      fontWeight: FontWeight.w600,
+                                      fontSize: 12,
+                                    ),
+                                  ),
+                                ],
+                              ),
+
+                              trailing: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  if (!isAdmin)
+                                    IconButton(
+                                      tooltip: isOutOfStock
+                                          ? 'Out of Stock'
+                                          : 'Add to Cart',
+                                      icon: Icon(
+                                        Icons.add_shopping_cart,
+                                        color: isOutOfStock
+                                            ? Colors.grey
+                                            : Colors.teal,
+                                      ),
+                                      onPressed: isOutOfStock
+                                          ? null
+                                          : () => addProductToCart(
+                                              product.id,
+                                              product.name,
+                                            ),
+                                    ),
+                                  const Icon(Icons.arrow_forward_ios, size: 16),
+                                ],
+                              ),
+
+                              onTap: () {
+                                showDialog<void>(
+                                  context: context,
+                                  builder: (dialogContext) => AlertDialog(
+                                    title: Text(product.name),
+                                    content: Column(
+                                      mainAxisSize: MainAxisSize.min,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          '₹${product.price.toStringAsFixed(2)}',
+                                        ),
+                                        const SizedBox(height: 12),
+                                        Text(product.description),
+                                        const SizedBox(height: 12),
+                                        Text(getStockLabel(
+                                            product.stockQuantity)),
+                                      ],
+                                    ),
+                                    actions: [
+                                      TextButton(
+                                        onPressed: () =>
+                                            Navigator.pop(dialogContext),
+                                        child: const Text('Close'),
+                                      ),
+                                    ],
+                                  ),
+                                );
+                              },
+                            ),
+                          );
+                        },
+                      ),
+              ),
+            ],
           );
         },
       ),
 
-      // ADMIN ONLY: Add Product button.
       floatingActionButton: isAdmin
           ? FloatingActionButton.extended(
               onPressed: () async {
@@ -315,7 +428,7 @@ class _ProductListScreenState extends State<ProductListScreen> {
                   MaterialPageRoute(builder: (_) => const AddProductScreen()),
                 );
 
-                if (!context.mounted) return;
+                if (!mounted) return;
 
                 if (result == true) {
                   context.read<ProductViewModel>().loadProducts();
