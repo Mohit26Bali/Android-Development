@@ -1,7 +1,8 @@
-import { useState } from "react"; // useState hook is imported to manage the state of the quantity variable in the App component.
+import { useState } from "react"; // useState hook keeps the cart items in state.
 import { ScrollView, Text, StyleSheet, Button, View } from "react-native"; // UI building blocks from react-native; ScrollView lets the screen scroll when the cards are taller than the screen.
 import ProductCard from "@/components/ProductCard";
 import type { Product } from "@/types/product";
+import type { CartItem } from "@/types/cart";
 
 // Product data (later this will come from the QuickCart backend)
 const products: Product[] = [
@@ -29,21 +30,68 @@ const products: Product[] = [
   },
 ];
 
-export default function App() {
-  // state variable to hold the quantity of products
-  const [quantity, setQuantity] = useState(0);
+export default function HomeScreen() {
+  const [cartItems, setCartItems] = useState<CartItem[]>([]);
 
-  // call back function to increase quantity
-  const increaseQuantity = () => {
-    setQuantity(quantity + 1);
-  };
+  // total number of units in the cart
+  const cartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
-  // call back function to decrease quantity, ensuring it doesn't go below 0
-  const decreaseQuantity = () => {
-    if (quantity > 0) {
-      setQuantity(quantity - 1);
-    }
-  };
+  // total price of everything in the cart
+  const grandTotal = cartItems.reduce(
+    (total, item) => total + item.product.price * item.quantity,
+    0,
+  );
+
+  function handleAddToCart(product: Product) {
+    setCartItems((previousItems) => {
+      const existingItem = previousItems.find(
+        (item) => item.product.id === product.id,
+      );
+
+      if (existingItem) {
+        if (existingItem.quantity >= product.stockQuantity) {
+          return previousItems;
+        }
+
+        return previousItems.map((item) =>
+          item.product.id === product.id
+            ? { ...item, quantity: item.quantity + 1 }
+            : item,
+        );
+      }
+
+      return [...previousItems, { product, quantity: 1 }];
+    });
+  }
+
+  function decreaseQuantity(productId: number) {
+    setCartItems((previousItems) =>
+      previousItems
+        .map((item) =>
+          item.product.id === productId
+            ? { ...item, quantity: item.quantity - 1 }
+            : item,
+        )
+        .filter((item) => item.quantity > 0),
+    );
+  }
+
+  function increaseQuantity(productId: number) {
+    setCartItems((previousItems) =>
+      previousItems.map((item) =>
+        item.product.id === productId &&
+        item.quantity < item.product.stockQuantity
+          ? { ...item, quantity: item.quantity + 1 }
+          : item,
+      ),
+    );
+  }
+
+  function removeFromCart(productId: number) {
+    setCartItems((previousItems) =>
+      previousItems.filter((item) => item.product.id !== productId),
+    );
+  }
 
   return (
     // main container for the app
@@ -52,15 +100,36 @@ export default function App() {
       contentContainerStyle={styles.container}
     >
       <Text style={styles.title}>QuickCart Product Catalogue</Text>
+      <Text style={styles.summary}>Cart: {cartCount}</Text>
 
-      <Text style={styles.title}>QuickCart Quantity Selector</Text>
-      <Text style={styles.quantity}>Quantity: {quantity}</Text>
-      <Button title="Increase Quantity" onPress={increaseQuantity} />
-      <View style={styles.space} />
-      <Button title="Decrease Quantity" onPress={decreaseQuantity} />
+      {cartItems.map((item) => (
+        <View key={item.product.id} style={styles.cartRow}>
+          <Text style={styles.cartName}>{item.product.name}</Text>
+          <Button title="-" onPress={() => decreaseQuantity(item.product.id)} />
+          <Text style={styles.cartQuantity}>{item.quantity}</Text>
+          <Button title="+" onPress={() => increaseQuantity(item.product.id)} />
+          <View style={styles.removeButton}>
+            <Button
+              title="Remove"
+              color="#c62828"
+              onPress={() => removeFromCart(item.product.id)}
+            />
+          </View>
+        </View>
+      ))}
+
+      {cartItems.length > 0 && (
+        <Text style={styles.summary}>Total: ₹{grandTotal.toFixed(2)}</Text>
+      )}
+
+      <Text style={styles.title}>QuickCart Product Cards</Text>
 
       {products.map((product) => (
-        <ProductCard key={product.id} product={product} />
+        <ProductCard
+          key={product.id}
+          product={product}
+          onAddToCart={() => handleAddToCart(product)}
+        />
       ))}
     </ScrollView>
   );
@@ -84,12 +153,30 @@ const styles = StyleSheet.create({
     marginBottom: 30,
   },
 
-  quantity: {
+  summary: {
     fontSize: 24,
     marginBottom: 25,
   },
 
-  space: {
-    height: 15,
+  cartRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    width: "100%",
+    marginBottom: 10,
+  },
+
+  cartName: {
+    flex: 1,
+    fontSize: 16,
+  },
+
+  removeButton: {
+    marginLeft: 12,
+  },
+
+  cartQuantity: {
+    fontSize: 18,
+    marginHorizontal: 12,
   },
 });

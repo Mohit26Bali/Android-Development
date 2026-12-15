@@ -1,19 +1,22 @@
-import { View, Text, StyleSheet, Image } from "react-native";
+import { View, Text, StyleSheet, Image, Pressable } from "react-native";
 import type { Product } from "../types/product";
 
 type ProductCardProps = {
   product: Product;
+  onAddToCart: (product: Product) => void;
 };
 
-export default function ProductCard({ product }: ProductCardProps) {
+export default function ProductCard({
+  product,
+  onAddToCart,
+}: ProductCardProps) {
+  const outOfStock = product.stockQuantity <= 0;
+
   return (
     <View style={styles.card}>
       <Text style={styles.productName}>{product.name}</Text>
       {product.imageUrl ? (
-        <Image
-          style={styles.image}
-          source={{ uri: product.imageUrl }}
-        />
+        <Image style={styles.image} source={{ uri: product.imageUrl }} />
       ) : null}
       <Text style={styles.price}>₹{product.price.toFixed(2)}</Text>
       <Text style={styles.stock}>Stock Available: {product.stockQuantity}</Text>
@@ -22,11 +25,20 @@ export default function ProductCard({ product }: ProductCardProps) {
       <Text style={styles.features}>
         Features: {product.features.join(", ")}
       </Text>
+
+      <Pressable
+        style={[styles.button, outOfStock && styles.disabledButton]}
+        disabled={outOfStock}
+        onPress={() => onAddToCart(product)}
+      >
+        <Text style={styles.buttonText}>
+          {outOfStock ? "Out of Stock" : "Add to Cart"}
+        </Text>
+      </Pressable>
     </View>
   );
 }
 
-// Component styling
 const styles = StyleSheet.create({
   card: {
     width: "100%",
@@ -68,5 +80,19 @@ const styles = StyleSheet.create({
   features: {
     fontSize: 14,
     marginTop: 8,
+  },
+    button: {
+    backgroundColor: '#00796b',
+    padding: 12,
+    marginTop: 12,
+    borderRadius: 8,
+    alignItems: 'center',
+  },
+  disabledButton: {
+    backgroundColor: '#999999',
+  },
+  buttonText: {
+    color: '#ffffff',
+    fontWeight: 'bold',
   },
 });
