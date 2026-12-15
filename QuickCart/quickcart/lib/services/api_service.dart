@@ -58,11 +58,12 @@ class ApiService {
     }
   }
 
+  
+  // CREATE product - ADMIN only
   Future<void> addProduct({
     required String name,
     required double price,
     required String description,
-    required String category,
     required int stockQuantity,
   }) async {
     final url = Uri.parse('$baseUrl/products');
@@ -75,7 +76,6 @@ class ApiService {
             'name': name,
             'price': price,
             'description': description,
-            'category': category,
             'stockQuantity': stockQuantity,
           }),
         )
@@ -83,21 +83,21 @@ class ApiService {
 
     if (response.statusCode != 201) {
       throw Exception(
-        'Unable to add product. '
-        'HTTP Status: ${response.statusCode}, '
+        'Unable to add product. HTTP Status: ${response.statusCode}, '
         'Response: ${response.body}',
       );
     }
   }
 
+
   // PUT replaces the whole product, so every field must be sent
+ 
+  // UPDATE product - ADMIN only
   Future<void> updateProduct({
     required int id,
     required String name,
     required double price,
     required String description,
-    required String category,
-    required List<String> features,
     required int stockQuantity,
   }) async {
     final url = Uri.parse('$baseUrl/products/$id');
@@ -110,8 +110,6 @@ class ApiService {
             'name': name,
             'price': price,
             'description': description,
-            'category': category,
-            'features': features,
             'stockQuantity': stockQuantity,
           }),
         )
@@ -119,8 +117,7 @@ class ApiService {
 
     if (response.statusCode != 200) {
       throw Exception(
-        'Unable to update product. '
-        'HTTP Status: ${response.statusCode}, '
+        'Unable to update product. HTTP Status: ${response.statusCode}, '
         'Response: ${response.body}',
       );
     }

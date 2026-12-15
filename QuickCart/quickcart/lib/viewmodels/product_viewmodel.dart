@@ -39,14 +39,14 @@ class ProductViewModel extends ChangeNotifier {
     required String name,
     required double price,
     required String description,
-    required String category,
     required int stockQuantity,
+    required String category,
+    required List<String> features,
   }) async {
     await _repository.addProduct(
       name: name,
       price: price,
       description: description,
-      category: category,
       stockQuantity: stockQuantity,
     );
   }
@@ -57,18 +57,18 @@ class ProductViewModel extends ChangeNotifier {
     required String name,
     required double price,
     required String description,
+    required int stockQuantity,
     required String category,
     required List<String> features,
-    required int stockQuantity,
   }) async {
     await _repository.updateProduct(
       id: id,
       name: name,
       price: price,
       description: description,
+      stockQuantity: stockQuantity,
       category: category,
       features: features,
-      stockQuantity: stockQuantity,
     );
   }
 

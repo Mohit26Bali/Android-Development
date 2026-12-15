@@ -1,3 +1,4 @@
+
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -5,7 +6,6 @@ import '../models/product.dart';
 import '../viewmodels/product_viewmodel.dart';
 
 class AddProductScreen extends StatefulWidget {
-  // null means "add a new product", otherwise the form edits this one
   final Product? product;
 
   const AddProductScreen({super.key, this.product});
@@ -20,8 +20,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
   final _nameController = TextEditingController();
   final _priceController = TextEditingController();
   final _descriptionController = TextEditingController();
-  final _categoryController = TextEditingController();
-  final _stockController = TextEditingController(text: '0');
+  final _stockController = TextEditingController();
 
   bool _isSaving = false;
 
@@ -31,13 +30,13 @@ class _AddProductScreenState extends State<AddProductScreen> {
   void initState() {
     super.initState();
 
-    final product = widget.product;
-    if (product != null) {
-      _nameController.text = product.name;
-      _priceController.text = product.price.toString();
-      _categoryController.text = product.category;
-      _stockController.text = product.stockQuantity.toString();
-      _descriptionController.text = product.description;
+    if (isEditing) {
+      _nameController.text = widget.product!.name;
+      _priceController.text = widget.product!.price.toString();
+      _descriptionController.text = widget.product!.description;
+      _stockController.text = widget.product!.stockQuantity.toString();
+    } else {
+      _stockController.text = '0';
     }
   }
 
@@ -46,7 +45,6 @@ class _AddProductScreenState extends State<AddProductScreen> {
     _nameController.dispose();
     _priceController.dispose();
     _descriptionController.dispose();
-    _categoryController.dispose();
     _stockController.dispose();
     super.dispose();
   }
@@ -62,10 +60,10 @@ class _AddProductScreenState extends State<AddProductScreen> {
 
     try {
       final viewModel = context.read<ProductViewModel>();
+
       final name = _nameController.text.trim();
       final price = double.parse(_priceController.text.trim());
       final description = _descriptionController.text.trim();
-      final category = _categoryController.text.trim();
       final stockQuantity = int.parse(_stockController.text.trim());
 
       if (isEditing) {
@@ -74,17 +72,18 @@ class _AddProductScreenState extends State<AddProductScreen> {
           name: name,
           price: price,
           description: description,
-          category: category,
-          features: widget.product!.features,
           stockQuantity: stockQuantity,
+          category: widget.product!.category,
+          features: widget.product!.features,
         );
       } else {
         await viewModel.addProduct(
           name: name,
           price: price,
           description: description,
-          category: category,
           stockQuantity: stockQuantity,
+          category: 'General',
+          features: const <String>[],
         );
       }
 
@@ -120,13 +119,10 @@ class _AddProductScreenState extends State<AddProductScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text(isEditing ? 'Edit Product' : 'Add Product')),
-
       body: Padding(
         padding: const EdgeInsets.all(20),
-
         child: Form(
           key: _formKey,
-
           child: ListView(
             children: [
               Text(
@@ -184,32 +180,21 @@ class _AddProductScreenState extends State<AddProductScreen> {
                 keyboardType: TextInputType.number,
                 decoration: const InputDecoration(
                   labelText: 'Stock Quantity',
+                  helperText: 'Enter 0 if the product is out of stock',
                   border: OutlineInputBorder(),
-                  prefixIcon: Icon(Icons.inventory_2),
+                  prefixIcon: Icon(Icons.inventory),
                 ),
                 validator: (value) {
-                  final stock = int.tryParse(value?.trim() ?? '');
+                  final quantity = int.tryParse(value?.trim() ?? '');
 
-                  if (stock == null || stock < 0) {
-                    return 'Enter a whole number, 0 or more';
+                  if (quantity == null) {
+                    return 'Enter a valid whole number';
                   }
-                  return null;
-                },
-              ),
 
-              const SizedBox(height: 16),
-
-              TextFormField(
-                controller: _categoryController,
-                decoration: const InputDecoration(
-                  labelText: 'Category',
-                  border: OutlineInputBorder(),
-                  prefixIcon: Icon(Icons.category),
-                ),
-                validator: (value) {
-                  if (value == null || value.trim().isEmpty) {
-                    return 'Please enter category';
+                  if (quantity < 0) {
+                    return 'Stock quantity cannot be negative';
                   }
+
                   return null;
                 },
               ),
@@ -241,8 +226,8 @@ class _AddProductScreenState extends State<AddProductScreen> {
                   _isSaving
                       ? 'Saving...'
                       : isEditing
-                      ? 'Update Product'
-                      : 'Save Product',
+                          ? 'Update Product'
+                          : 'Save Product',
                 ),
                 style: ElevatedButton.styleFrom(
                   padding: const EdgeInsets.all(16),

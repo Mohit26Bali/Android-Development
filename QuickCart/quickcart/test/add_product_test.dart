@@ -20,6 +20,7 @@ void main() {
         description: 'Clip-on light',
         category: 'Video',
         stockQuantity: 12,
+        features: [],
       ),
       () => MockClient((request) async {
         sent = request;
