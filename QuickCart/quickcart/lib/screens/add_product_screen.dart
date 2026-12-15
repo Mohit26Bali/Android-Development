@@ -1,4 +1,3 @@
-
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -18,6 +17,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
   final _formKey = GlobalKey<FormState>();
 
   final _nameController = TextEditingController();
+  final _categoryController = TextEditingController();
   final _priceController = TextEditingController();
   final _descriptionController = TextEditingController();
   final _stockController = TextEditingController();
@@ -32,10 +32,12 @@ class _AddProductScreenState extends State<AddProductScreen> {
 
     if (isEditing) {
       _nameController.text = widget.product!.name;
+      _categoryController.text = widget.product!.category;
       _priceController.text = widget.product!.price.toString();
       _descriptionController.text = widget.product!.description;
       _stockController.text = widget.product!.stockQuantity.toString();
     } else {
+      _categoryController.text = 'General';
       _stockController.text = '0';
     }
   }
@@ -43,6 +45,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
   @override
   void dispose() {
     _nameController.dispose();
+    _categoryController.dispose();
     _priceController.dispose();
     _descriptionController.dispose();
     _stockController.dispose();
@@ -62,6 +65,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
       final viewModel = context.read<ProductViewModel>();
 
       final name = _nameController.text.trim();
+      final category = _categoryController.text.trim();
       final price = double.parse(_priceController.text.trim());
       final description = _descriptionController.text.trim();
       final stockQuantity = int.parse(_stockController.text.trim());
@@ -73,7 +77,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
           price: price,
           description: description,
           stockQuantity: stockQuantity,
-          category: widget.product!.category,
+          category: category,
           features: widget.product!.features,
         );
       } else {
@@ -82,7 +86,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
           price: price,
           description: description,
           stockQuantity: stockQuantity,
-          category: 'General',
+          category: category,
           features: const <String>[],
         );
       }
@@ -145,6 +149,25 @@ class _AddProductScreenState extends State<AddProductScreen> {
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) {
                     return 'Please enter product name';
+                  }
+                  return null;
+                },
+              ),
+
+              const SizedBox(height: 16),
+
+              TextFormField(
+                controller: _categoryController,
+                textCapitalization: TextCapitalization.words,
+                decoration: const InputDecoration(
+                  labelText: 'Category',
+                  hintText: 'e.g. Accessories',
+                  border: OutlineInputBorder(),
+                  prefixIcon: Icon(Icons.category),
+                ),
+                validator: (value) {
+                  if (value == null || value.trim().isEmpty) {
+                    return 'Please enter a category';
                   }
                   return null;
                 },
@@ -226,8 +249,8 @@ class _AddProductScreenState extends State<AddProductScreen> {
                   _isSaving
                       ? 'Saving...'
                       : isEditing
-                          ? 'Update Product'
-                          : 'Save Product',
+                      ? 'Update Product'
+                      : 'Save Product',
                 ),
                 style: ElevatedButton.styleFrom(
                   padding: const EdgeInsets.all(16),

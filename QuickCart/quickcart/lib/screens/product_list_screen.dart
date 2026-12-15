@@ -6,12 +6,14 @@ import 'package:provider/provider.dart';
 import '../viewmodels/auth_viewmodel.dart';
 import '../viewmodels/cart_viewmodel.dart';
 import '../viewmodels/product_viewmodel.dart';
+import '../utils/product_filters.dart';
 
 import 'add_product_screen.dart';
 import 'admin_order_dashboard_screen.dart';
 import 'cart_screen.dart';
 import 'login_screen.dart';
 import 'order_history_screen.dart';
+import 'product_detail_screen.dart';
 
 class ProductListScreen extends StatefulWidget {
   const ProductListScreen({super.key});
@@ -22,6 +24,8 @@ class ProductListScreen extends StatefulWidget {
 
 class _ProductListScreenState extends State<ProductListScreen> {
   String _searchQuery = '';
+  ProductStockFilter _stockFilter = ProductStockFilter.all;
+  ProductSortOrder _sortOrder = ProductSortOrder.priceLowToHigh;
   final TextEditingController _searchController = TextEditingController();
   @override
   void initState() {
@@ -270,12 +274,12 @@ class _ProductListScreenState extends State<ProductListScreen> {
             return const Center(child: Text('No products available'));
           }
 
-          // Filter products based on the search text.
-          final filteredProducts = allProducts.where((product) {
-            return product.name.toLowerCase().contains(
-              _searchQuery.toLowerCase().trim(),
-            );
-          }).toList();
+          final filteredProducts = filterAndSortProducts(
+            products: allProducts,
+            searchQuery: _searchQuery,
+            stockFilter: _stockFilter,
+            sortOrder: _sortOrder,
+          );
 
           return Column(
             children: [
@@ -307,6 +311,63 @@ class _ProductListScreenState extends State<ProductListScreen> {
                     setState(() {
                       _searchQuery = value;
                     });
+                  },
+                ),
+              ),
+
+              SizedBox(
+                height: 48,
+                child: ListView(
+                  scrollDirection: Axis.horizontal,
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  children: [
+                    for (final filter in ProductStockFilter.values)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 4),
+                        child: FilterChip(
+                          label: Text(switch (filter) {
+                            ProductStockFilter.all => 'All',
+                            ProductStockFilter.inStock => 'In Stock',
+                            ProductStockFilter.lowStock => 'Low Stock',
+                            ProductStockFilter.outOfStock => 'Out of Stock',
+                          }),
+                          selected: _stockFilter == filter,
+                          onSelected: (_) {
+                            setState(() => _stockFilter = filter);
+                          },
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+                child: DropdownButtonFormField<ProductSortOrder>(
+                  initialValue: _sortOrder,
+                  decoration: const InputDecoration(
+                    labelText: 'Sort by',
+                    border: OutlineInputBorder(),
+                    isDense: true,
+                  ),
+                  items: const [
+                    DropdownMenuItem(
+                      value: ProductSortOrder.priceLowToHigh,
+                      child: Text('Price: Low to High'),
+                    ),
+                    DropdownMenuItem(
+                      value: ProductSortOrder.priceHighToLow,
+                      child: Text('Price: High to Low'),
+                    ),
+                    DropdownMenuItem(
+                      value: ProductSortOrder.alphabetical,
+                      child: Text('Name: A to Z'),
+                    ),
+                  ],
+                  onChanged: (value) {
+                    if (value != null) {
+                      setState(() => _sortOrder = value);
+                    }
                   },
                 ),
               ),
@@ -383,32 +444,11 @@ class _ProductListScreenState extends State<ProductListScreen> {
                               ),
 
                               onTap: () {
-                                showDialog<void>(
-                                  context: context,
-                                  builder: (dialogContext) => AlertDialog(
-                                    title: Text(product.name),
-                                    content: Column(
-                                      mainAxisSize: MainAxisSize.min,
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          '₹${product.price.toStringAsFixed(2)}',
-                                        ),
-                                        const SizedBox(height: 12),
-                                        Text(product.description),
-                                        const SizedBox(height: 12),
-                                        Text(getStockLabel(
-                                            product.stockQuantity)),
-                                      ],
-                                    ),
-                                    actions: [
-                                      TextButton(
-                                        onPressed: () =>
-                                            Navigator.pop(dialogContext),
-                                        child: const Text('Close'),
-                                      ),
-                                    ],
+                                Navigator.push<void>(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (_) =>
+                                        ProductDetailScreen(product: product),
                                   ),
                                 );
                               },
