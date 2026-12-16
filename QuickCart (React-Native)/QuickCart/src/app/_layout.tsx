@@ -4,9 +4,24 @@ export default function RootLayout() {
   return (
     <Stack>
       <Stack.Screen
-        name="index"
+        name="login"
+        options={{
+          title: "Login",
+          headerShown: false,
+        }}
+      />
+
+      <Stack.Screen
+        name="products"
         options={{
           title: "QuickCart",
+          headerShown: false,
+        }}
+      />
+
+      <Stack.Screen
+        name="index"
+        options={{
           headerShown: false,
         }}
       />
