@@ -42,5 +42,5 @@ example
 /ios
 /android
 
-# Claude Code local settings
+# Local tool settings
 .claude/
