@@ -5,8 +5,12 @@ import '../models/balance.dart';
 import '../utils/format.dart';
 import '../viewmodels/dashboard_viewmodel.dart';
 import '../widgets/balance_chip.dart';
+import '../widgets/debts_list.dart';
 import '../widgets/error_retry.dart';
+import '../widgets/home_navigation.dart';
 import '../widgets/member_avatar.dart';
+import '../widgets/profile_button.dart';
+import '../viewmodels/auth_viewmodel.dart';
 
 class BalancesScreen extends StatelessWidget {
   const BalancesScreen({super.key});
@@ -14,10 +18,13 @@ class BalancesScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final data = context.watch<DashboardViewModel>();
+    final me = context.watch<AuthViewModel>().user?.memberId;
 
     return Scaffold(
       appBar: AppBar(
+        leading: const HomeBackButton(),
         title: const Text('Balances'),
+        actions: const [ProfileButton()],
       ),
       body: data.loading
           ? const Center(child: CircularProgressIndicator())
@@ -26,18 +33,29 @@ class BalancesScreen extends StatelessWidget {
               : ListView(
                   padding: const EdgeInsets.all(16),
                   children: [
-                    for (final balance in data.balances) _card(balance),
+                    const Text('Who pays whom',
+                        style: TextStyle(
+                            fontSize: 18, fontWeight: FontWeight.bold)),
+                    DebtsList(debts: data.debts, myId: me),
+                    const SizedBox(height: 16),
+                    const Text('Everyone\'s balance',
+                        style: TextStyle(
+                            fontSize: 18, fontWeight: FontWeight.bold)),
+                    for (final balance in data.balances) _card(balance, me),
                   ],
                 ),
     );
   }
 
-  Widget _card(Balance balance) {
+  Widget _card(Balance balance, int? me) {
     return Card(
       child: ListTile(
         leading: MemberAvatar(
             memberId: balance.memberId, name: balance.memberName),
-        title: Text(balance.memberName),
+        // your own row says so
+        title: Text(balance.memberId == me
+            ? '${balance.memberName} (You)'
+            : balance.memberName),
         // where the number comes from
         subtitle: Text([
           'Paid ${money(balance.totalPaid)} · '

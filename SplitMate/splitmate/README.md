@@ -35,8 +35,10 @@ flutter run -d <device id> --dart-define=API_URL=http://localhost:8085/api
 
 ## Screens
 
-Login, Dashboard, Add expense, Expense details (with delete), Expense list,
-Balances, Members.
+Login, Create account (with a live password checklist), Your groups (create,
+join with a code, switch), Dashboard, Add expense (split equally, or by an exact amount each), Expense details (edit and
+delete), Expense list, Balances (with who pays whom), Members (with the group code, and Add member by email), Spending (pie
+charts: **Mine** by expense, and **Group** by person), and Profile (who is logged in). **Pay** lets you pay part or all of what you owe.
 
 ## Structure
 
@@ -48,13 +50,14 @@ Screen -> ViewModel -> Service -> Repository -> ApiClient -> backend
 | --- | --- |
 | `screens/`, `widgets/` | What the user sees |
 | `viewmodels/` | Screen state (`ChangeNotifier`, `provider`) |
-| `services/` | App logic: login session, the member's group |
+| `services/` | App logic: login session, the open group |
 | `repositories/` | One class per part of the API, JSON to models |
 | `data/` | `ApiClient`: URL, token, error messages |
-| `models/` | Member, Expense, Balance, LoginResponse |
-| `utils/` | Colours and category icons |
+| `models/` | Member, Group, Expense, Balance, Analytics, LoginResponse |
+| `utils/` | Colours, theme, formatting, password rules, category icons |
 
-Category icons are guessed from the description; expenses have no category.
+Every expense has a category, chosen on the form. The form suggests one from the
+description (`guessCategory`); the icon comes from the saved category.
 
 ## Test
 

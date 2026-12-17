@@ -10,9 +10,13 @@ import '../viewmodels/auth_viewmodel.dart';
 import '../viewmodels/dashboard_viewmodel.dart';
 import '../widgets/balance_chip.dart';
 import '../widgets/counting_money.dart';
+import '../widgets/debts_list.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/error_retry.dart';
+import '../widgets/home_navigation.dart';
 import '../widgets/member_avatar.dart';
+import '../widgets/pay_dialog.dart';
+import '../widgets/profile_button.dart';
 import '../widgets/saved_expense_dialog.dart';
 import 'add_expense_screen.dart';
 import 'expense_details_screen.dart';
@@ -32,6 +36,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
   @override
   void initState() {
     super.initState();
+    // Forget the last group's data before the first draw
+    context.read<DashboardViewModel>().prepare();
     // Load after the first frame, when the screen is ready
     WidgetsBinding.instance.addPostFrameCallback((_) {
       context.read<DashboardViewModel>().load();
@@ -55,34 +61,28 @@ class _DashboardScreenState extends State<DashboardScreen> {
     );
   }
 
-  // Confirms, then records that you paid your share
-  Future<void> _pay(double amount) async {
+  // Asks how much to pay (part or all of the debt), then records it
+  Future<void> _pay(double owed) async {
     final data = context.read<DashboardViewModel>();
     final messenger = ScaffoldMessenger.of(context);
 
-    final confirmed = await showDialog<bool>(
+    final amount = await showDialog<double>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text('Pay ${money(amount)}?'),
-        content: const Text(
-            'This records that you have paid. No real money is transferred.'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext, false),
-            child: const Text('Cancel'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(dialogContext, true),
-            child: const Text('Confirm'),
-          ),
+      // the payments you are asked to make, to show who the money goes to
+      builder: (_) => PayDialog(
+        owed: owed,
+        payments: [
+          for (final debt in data.debts)
+            if (debt.fromMemberId == context.read<AuthViewModel>().user?.memberId)
+              debt,
         ],
       ),
     );
-    if (confirmed != true) return;
+    if (amount == null) return; // cancelled
 
-    final problem = await data.pay();
+    final problem = await data.pay(amount: amount);
     messenger.showSnackBar(
-      SnackBar(content: Text(problem ?? 'Payment recorded')),
+      SnackBar(content: Text(problem ?? 'Payment of ${money(amount)} recorded')),
     );
   }
 
@@ -93,20 +93,18 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
     return Scaffold(
       appBar: AppBar(
+        leading: const HomeBackButton(),
         title: Text(data.groupName.isEmpty ? 'SplitMate' : data.groupName),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.logout),
-            tooltip: 'Log out',
-            onPressed: auth.logout,
-          ),
-        ],
+        // your avatar opens the profile, which has Switch group and Log out
+        actions: const [ProfileButton()],
       ),
       body: _body(data, auth.user?.memberId),
       // Shown only once the members have loaded, because the form needs them
       floatingActionButton: data.members.isEmpty
           ? null
           : FloatingActionButton.extended(
+              // every floating button on a screen with tabs needs its own tag
+              heroTag: 'add-expense',
               icon: const Icon(Icons.add),
               label: const Text('Add expense'),
               onPressed: _addExpense,
@@ -135,6 +133,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
             if (balance.memberId == myId) _myBalance(balance),
           _summary(data),
           const SizedBox(height: 16),
+          _heading('Who pays whom'),
+          DebtsList(debts: data.debts, myId: myId),
+          const SizedBox(height: 16),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -147,7 +148,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
           ),
           Card(
             child: Column(
-              children: [for (final b in data.balances) _balanceRow(b)],
+              children: [
+                for (final b in data.balances) _balanceRow(b, myId),
+              ],
             ),
           ),
           const SizedBox(height: 16),
@@ -310,11 +313,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
     );
   }
 
-  Widget _balanceRow(Balance balance) {
+  Widget _balanceRow(Balance balance, int? myId) {
     return ListTile(
       leading: MemberAvatar(
           memberId: balance.memberId, name: balance.memberName),
-      title: Text(balance.memberName),
+      title: Text(balance.memberId == myId
+          ? '${balance.memberName} (You)'
+          : balance.memberName),
       trailing: BalanceChip(balance: balance),
     );
   }
@@ -329,7 +334,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         child: Icon(
             expense.settlement
                 ? Icons.payments
-                : categoryIcon(expense.description),
+                : iconOf(expense.category),
             color: Theme.of(context).colorScheme.primary),
       ),
       title: Text(expense.description),

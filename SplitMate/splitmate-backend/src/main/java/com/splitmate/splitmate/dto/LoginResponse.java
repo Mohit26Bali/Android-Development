@@ -1,30 +1,15 @@
 package com.splitmate.splitmate.dto;
 
-// What the API sends back after a successful login
+// What the API sends back after login or sign-up
 public record LoginResponse(
         // Bearer token used to authenticate later API requests.
         String token,
         // Identifies the signed-in member.
         Long memberId,
         String name,
-        // Household the member is currently associated with.
-        Long groupId
+        String email
 ) {
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 /*
  * Returns this JSON:
@@ -32,6 +17,6 @@ public record LoginResponse(
  *   "token": "eyJhbGciOiJIUzI1NiJ9...",
  *   "memberId": 1,
  *   "name": "Mohit Bali",
- *   "groupId": 1
+ *   "email": "mohit.bali@example.com"
  * }
  */

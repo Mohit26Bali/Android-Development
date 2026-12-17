@@ -6,8 +6,14 @@ import '../utils/app_colors.dart';
 class MemberAvatar extends StatelessWidget {
   final int memberId;
   final String name;
+  final double? radius; // null: the usual size
 
-  const MemberAvatar({super.key, required this.memberId, required this.name});
+  const MemberAvatar({
+    super.key,
+    required this.memberId,
+    required this.name,
+    this.radius,
+  });
 
   static const _colors = [
     AppColors.softPurple,
@@ -20,6 +26,7 @@ class MemberAvatar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return CircleAvatar(
+      radius: radius,
       backgroundColor: _colors[memberId % _colors.length],
       child: Text(
         name.isEmpty ? '?' : name.substring(0, 1),

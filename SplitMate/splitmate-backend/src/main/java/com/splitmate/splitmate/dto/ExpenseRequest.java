@@ -1,5 +1,8 @@
 package com.splitmate.splitmate.dto;
 
+import com.splitmate.splitmate.entity.Category;
+import com.splitmate.splitmate.entity.SplitType;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.NotBlank;
@@ -34,11 +37,33 @@ public record ExpenseRequest(
         @PastOrPresent(message = "Date cannot be in the future")
         LocalDate expenseDate,
 
-        // Members who share the expense; at least two are required.
-        @NotNull(message = "Participants are required")
-        @Size(min = 2, message = "Choose at least two participants")
-        List<Long> participantIds
+        // What it was for. Left out means OTHER.
+        Category category,
+
+        // How it is divided. Left out means EQUAL.
+        SplitType splitType,
+
+        // EQUAL: the members who share it (at least two).
+        List<Long> participantIds,
+
+        // EXACT, PERCENT or SHARES: each member and their value (at least two).
+        @Valid
+        List<Split> splits
 ) {
+
+    // One person's part: an amount, a percentage or a number of shares,
+    // depending on the split type
+    public record Split(
+            @NotNull(message = "Choose who shares the expense")
+            Long memberId,
+
+            @NotNull(message = "Enter a number for every person")
+            @DecimalMin(value = "0.01", message = "Each person needs a number above zero")
+            @Digits(integer = 8, fraction = 2,
+                    message = "Numbers can have at most 2 decimal places")
+            BigDecimal value
+    ) {
+    }
 }
 
 /*
@@ -49,5 +74,13 @@ public record ExpenseRequest(
  *   "paidByMemberId": 1,
  *   "expenseDate": "2026-12-16",
  *   "participantIds": [1, 2, 3]
+ * }
+ *
+ * An unequal split sends splitType and splits instead of participantIds:
+ * {
+ *   "description": "Dinner", "amount": 100, "paidByMemberId": 1,
+ *   "expenseDate": "2026-12-16",
+ *   "splitType": "PERCENT",
+ *   "splits": [ { "memberId": 1, "value": 60 }, { "memberId": 2, "value": 40 } ]
  * }
  */

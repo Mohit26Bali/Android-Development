@@ -22,4 +22,11 @@ class MemberRepository {
 
     return json['name'] as String;
   }
+
+  // Adds someone who already has an account, by their email
+  Future<Member> addMember(int groupId, String email) async {
+    final json = await _api.post('/groups/$groupId/members', {'email': email});
+
+    return Member.fromJson(json as Map<String, dynamic>);
+  }
 }

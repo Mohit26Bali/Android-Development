@@ -7,9 +7,10 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
-
-@Entity // stores objects of this class in the database
-@Table(name = "group_member")
+// A person with an account. Which groups they are in is kept in GroupMembership,
+// so one person can belong to many groups.
+@Entity
+@Table(name = "app_user")
 public class Member {
 
     @Id
@@ -19,30 +20,19 @@ public class Member {
     @Column(nullable = false)
     private String name;
 
-    @Column(nullable = false)
+    @Column(nullable = false, unique = true)
     private String email; // used to log in
 
-    @Column(nullable = false)
-    private Long groupId;
-
-    // BCrypt hash, never the password itself. Empty means cannot log in.
+    // BCrypt hash, never the password itself
     private String passwordHash;
 
     // JPA needs an empty constructor to build objects from database rows
     protected Member() {
     }
 
-    public Member(String name, String email, Long groupId) {
+    public Member(String name, String email, String passwordHash) {
         this.name = name;
         this.email = email;
-        this.groupId = groupId;
-    }
-
-    public String getPasswordHash() {
-        return passwordHash;
-    }
-
-    public void setPasswordHash(String passwordHash) {
         this.passwordHash = passwordHash;
     }
 
@@ -58,7 +48,7 @@ public class Member {
         return email;
     }
 
-    public Long getGroupId() {
-        return groupId;
+    public String getPasswordHash() {
+        return passwordHash;
     }
 }

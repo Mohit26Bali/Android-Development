@@ -16,7 +16,13 @@ public record ExpenseResponse(
         LocalDate expenseDate,
         // Each entry shows one participant's allocated amount.
         List<Share> shares,
-        boolean settlement
+        boolean settlement,
+        // EQUAL, EXACT, PERCENT or SHARES
+        String splitType,
+        // true if it was changed after being saved
+        boolean edited,
+        // FOOD, RENT, TRAVEL and so on
+        String category
 ) {
 
     // One participant's part of the expense

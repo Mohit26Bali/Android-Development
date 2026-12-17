@@ -1,7 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../models/category.dart';
+import '../models/expense.dart';
+import '../models/member.dart';
+import '../models/split_type.dart';
 import '../utils/app_colors.dart';
+import '../utils/category_icon.dart';
 import '../utils/format.dart';
 import '../viewmodels/add_expense_viewmodel.dart';
 import '../viewmodels/auth_viewmodel.dart';
@@ -9,7 +14,10 @@ import '../viewmodels/dashboard_viewmodel.dart';
 import '../widgets/member_avatar.dart';
 
 class AddExpenseScreen extends StatefulWidget {
-  const AddExpenseScreen({super.key});
+  // Pass an expense to change it; leave it out to add a new one
+  final Expense? editing;
+
+  const AddExpenseScreen({super.key, this.editing});
 
   @override
   State<AddExpenseScreen> createState() => _AddExpenseScreenState();
@@ -23,13 +31,16 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
   @override
   void initState() {
     super.initState();
-    // Reset the form: you are the payer and everyone takes part
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      context.read<AddExpenseViewModel>().start(
-            context.read<DashboardViewModel>().members,
-            context.read<AuthViewModel>().user!.memberId,
-          );
-    });
+    // changing an expense starts with its description and amount filled in
+    _description.text = widget.editing?.description ?? '';
+    _amount.text = widget.editing?.amount.toStringAsFixed(2) ?? '';
+    // Reset the form: you are the payer and everyone takes part. This runs
+    // BEFORE the first draw, so the boxes never show the last form's numbers.
+    context.read<AddExpenseViewModel>().start(
+          context.read<DashboardViewModel>().members,
+          context.read<AuthViewModel>().user!.memberId,
+          editing: widget.editing,
+        );
   }
 
   @override
@@ -75,6 +86,72 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
     return '$low to ${money((paise ~/ people + 1) / 100)} each';
   }
 
+  // One row per person, to type how much they pay
+  Widget _numberRows(AddExpenseViewModel form, List<Member> members) {
+    final total = double.tryParse(_amount.text.trim()) ?? 0;
+    final chosen = [
+      for (final member in members)
+        if (form.participantIds.contains(member.id)) member,
+    ];
+
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: AppColors.softPurple,
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text('Type each person\'s amount',
+              style: TextStyle(
+                  fontWeight: FontWeight.bold, color: AppColors.primary)),
+          for (final member in chosen)
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: MemberAvatar(memberId: member.id, name: member.name),
+              title: Text(member.name),
+              trailing: SizedBox(
+                width: 110,
+                child: TextFormField(
+                  key: ValueKey('amount-${member.id}'),
+                  keyboardType:
+                      const TextInputType.numberWithOptions(decimal: true),
+                  initialValue: form.values[member.id],
+                  onChanged: (text) => form.setValue(member.id, text),
+                  decoration: const InputDecoration(
+                    isDense: true,
+                    prefixText: '₹ ',
+                  ),
+                ),
+              ),
+            ),
+          Text(_summary(form, total),
+              style: const TextStyle(color: AppColors.textSecondary)),
+        ],
+      ),
+    );
+  }
+
+  // How the typed amounts stand against the total
+  String _summary(AddExpenseViewModel form, double total) {
+    final typed = form.valuesTotal;
+    final left = total - typed;
+
+    return (left * 100).round() == 0
+        ? 'All ${money(total)} is shared out'
+        : left > 0
+            ? '${money(typed)} of ${money(total)} · ${money(left)} left'
+            : '${money(typed)} is ${money(-left)} more than ${money(total)}';
+  }
+
+  String _nameOf(List<Member> members, int? id) {
+    for (final member in members) {
+      if (member.id == id) return member.name;
+    }
+    return 'The payer';
+  }
+
   // The per-person amount, large enough to spot at a glance
   Widget _splitPreview(String? each, int people) {
     return Container(
@@ -111,7 +188,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Add expense'),
+        title: Text(widget.editing == null ? 'Add expense' : 'Edit expense'),
       ),
       body: Form(
         key: _formKey,
@@ -127,6 +204,8 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                   border: OutlineInputBorder(),
                 ),
                 validator: form.checkDescription,
+                // the category follows what is typed, until you choose one
+                onChanged: form.suggestCategory,
               ),
               const SizedBox(height: 16),
               TextFormField(
@@ -143,6 +222,21 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                 onChanged: (_) => setState(() {}),
               ),
               const SizedBox(height: 16),
+              // what it was for; suggested from the description, and changeable
+              Wrap(
+                spacing: 8,
+                runSpacing: 4,
+                children: [
+                  for (final kind in Category.values)
+                    ChoiceChip(
+                      avatar: Icon(iconOf(kind), size: 18),
+                      label: Text(kind.label),
+                      selected: form.category == kind,
+                      onSelected: (_) => form.setCategory(kind),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 16),
               DropdownButtonFormField<int>(
                 // A new key makes the dropdown show the value set by start()
                 key: ValueKey(form.paidByMemberId),
@@ -156,9 +250,12 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                     DropdownMenuItem(
                         value: member.id, child: Text(member.name)),
                 ],
-                onChanged: (id) {
-                  if (id != null) form.setPayer(id);
-                },
+                // the payer of an existing expense cannot be changed
+                onChanged: widget.editing != null
+                    ? null
+                    : (id) {
+                        if (id != null) form.setPayer(id);
+                      },
               ),
               const SizedBox(height: 8),
               ListTile(
@@ -168,12 +265,29 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                 onTap: () => _pickDate(form),
               ),
               const Divider(),
-              const Text(
-                'Split equally between',
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              // Step 1: who is in it
+              Row(
+                children: [
+                  const Expanded(
+                    child: Text(
+                      'Split between',
+                      style:
+                          TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                    ),
+                  ),
+                  Text(
+                    '${form.participantIds.length} of ${members.length} people',
+                    style: TextStyle(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant),
+                  ),
+                ],
+              ),
+              Text(
+                'Tap a name to add or remove them.',
+                style: TextStyle(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant),
               ),
               const SizedBox(height: 8),
-              // Tap a chip to add or remove someone
               Wrap(
                 spacing: 8,
                 runSpacing: 4,
@@ -188,8 +302,47 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                     ),
                 ],
               ),
+              const SizedBox(height: 16),
+              // Step 2: how the amount is divided between them
+              const Text(
+                'How to divide it',
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              ),
               const SizedBox(height: 8),
-              _splitPreview(each, form.participantIds.length),
+              SegmentedButton<SplitType>(
+                segments: [
+                  // the two ways people use: the same for all, or an amount each
+                  for (final type in const [SplitType.equal, SplitType.exact])
+                    ButtonSegment(value: type, label: Text(type.label)),
+                ],
+                selected: {form.splitType},
+                onSelectionChanged: (choice) =>
+                    form.setSplitType(choice.first),
+              ),
+              const SizedBox(height: 4),
+              // one line saying what the chosen way means
+              Text(
+                form.splitType.explanation,
+                style: TextStyle(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant),
+              ),
+              const SizedBox(height: 12),
+              if (form.splitType == SplitType.equal)
+                _splitPreview(each, form.participantIds.length)
+              else
+                _numberRows(form, members),
+              // The payer need not take part (for example, treating friends)
+              if (form.participantIds.length >= 2 &&
+                  !form.participantIds.contains(form.paidByMemberId))
+                Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Text(
+                    '${_nameOf(members, form.paidByMemberId)} paid but is not '
+                    'sharing this expense, so gets all of it back.',
+                    style: TextStyle(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant),
+                  ),
+                ),
               if (form.error != null)
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 8),
@@ -201,7 +354,11 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
               const SizedBox(height: 8),
               FilledButton(
                 onPressed: form.saving ? null : _save,
-                child: Text(form.saving ? 'Saving...' : 'Save expense'),
+                child: Text(form.saving
+                    ? 'Saving...'
+                    : widget.editing == null
+                        ? 'Save expense'
+                        : 'Save changes'),
               ),
             ],
           ),

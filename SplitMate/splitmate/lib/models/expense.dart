@@ -1,3 +1,6 @@
+import 'category.dart';
+import 'split_type.dart';
+
 // One expense, as sent by the backend (ExpenseResponse)
 class Expense {
   final int id;
@@ -8,6 +11,9 @@ class Expense {
   final DateTime expenseDate;
   final List<Share> shares;
   final bool settlement; // a payback, not a purchase
+  final SplitType splitType; // how it was divided
+  final bool edited; // changed after it was saved
+  final Category category; // what it was for
 
   const Expense({
     required this.id,
@@ -18,6 +24,9 @@ class Expense {
     required this.expenseDate,
     required this.shares,
     this.settlement = false,
+    this.splitType = SplitType.equal,
+    this.edited = false,
+    this.category = Category.other,
   });
 
   factory Expense.fromJson(Map<String, dynamic> json) {
@@ -33,6 +42,9 @@ class Expense {
           .map((item) => Share.fromJson(item as Map<String, dynamic>))
           .toList(),
       settlement: json['settlement'] as bool? ?? false,
+      splitType: SplitType.fromApi(json['splitType'] as String?),
+      edited: json['edited'] as bool? ?? false,
+      category: Category.fromApi(json['category'] as String?),
     );
   }
 }

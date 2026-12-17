@@ -6,7 +6,6 @@ import com.splitmate.splitmate.entity.ExpenseShare;
 import com.splitmate.splitmate.entity.Member;
 import com.splitmate.splitmate.repository.ExpenseRepository;
 import com.splitmate.splitmate.repository.ExpenseShareRepository;
-import com.splitmate.splitmate.repository.MemberRepository;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -18,16 +17,13 @@ import java.util.stream.Stream;
 @Service
 public class BalanceService {
 
-    private final MemberRepository memberRepository;
     private final ExpenseRepository expenseRepository;
     private final ExpenseShareRepository shareRepository;
     private final MemberService memberService;
 
-    public BalanceService(MemberRepository memberRepository,
-                          ExpenseRepository expenseRepository,
+    public BalanceService(ExpenseRepository expenseRepository,
                           ExpenseShareRepository shareRepository,
                           MemberService memberService) {
-        this.memberRepository = memberRepository;
         this.expenseRepository = expenseRepository;
         this.shareRepository = shareRepository;
         this.memberService = memberService;
@@ -38,16 +34,27 @@ public class BalanceService {
         List<Expense> expenses = expenseRepository
                 .findByGroupIdOrderByExpenseDateDescIdDesc(groupId);
 
-        return memberRepository.findByGroupId(groupId)
+        // Only the shares of THIS group's expenses, as a person can be in many groups
+        List<ExpenseShare> shares = expenses.isEmpty()
+                ? List.of()
+                : shareRepository.findByExpenseIdIn(
+                        expenses.stream().map(Expense::getId).toList());
+
+        return memberService.membersOf(groupId)
                 .stream()
-                .map(member -> balanceOf(member, expenses))
+                .map(member -> balanceOf(member, expenses, shares))
                 .toList();
     }
 
     // balance = paid - own shares + paid back to others - received from others
-    private BalanceResponse balanceOf(Member member, List<Expense> expenses) {
+    private BalanceResponse balanceOf(Member member, List<Expense> expenses,
+                                      List<ExpenseShare> allShares) {
         Long id = member.getId();
-        List<ExpenseShare> shares = shareRepository.findByMemberId(id);
+        List<ExpenseShare> shares = allShares.stream()
+                .filter(s -> s.getMemberId().equals(id))
+                .toList();
+
+        // payments between members are stored as expenses marked "settlement"
         Set<Long> payments = expenses.stream()
                 .filter(Expense::isSettlement)
                 .map(Expense::getId)

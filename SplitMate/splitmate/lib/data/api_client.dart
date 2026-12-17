@@ -47,6 +47,14 @@ class ApiClient {
         ));
   }
 
+  Future<dynamic> put(String path, Map<String, dynamic> body) {
+    return _send(() => http.put(
+          Uri.parse('$baseUrl$path'),
+          headers: _headers,
+          body: jsonEncode(body),
+        ));
+  }
+
   Future<dynamic> delete(String path) {
     return _send(
         () => http.delete(Uri.parse('$baseUrl$path'), headers: _headers));

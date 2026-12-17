@@ -2,6 +2,7 @@ package com.splitmate.splitmate.service;
 
 import com.splitmate.splitmate.dto.LoginRequest;
 import com.splitmate.splitmate.dto.LoginResponse;
+import com.splitmate.splitmate.dto.RegisterRequest;
 import com.splitmate.splitmate.entity.Member;
 import com.splitmate.splitmate.repository.MemberRepository;
 import org.springframework.beans.factory.annotation.Value;
@@ -35,6 +36,25 @@ public class AuthService {
         this.expirationMs = expirationMs;
     }
 
+    // Creates an account and signs the person in. The password has already been
+    // checked by @StrongPassword on RegisterRequest.
+    public LoginResponse register(RegisterRequest request) {
+        String email = request.email().trim();
+
+        if (memberRepository.existsByEmailIgnoreCase(email)) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT, "An account with this email already exists");
+        }
+
+        Member member = memberRepository.save(new Member(
+                request.name().trim(),
+                email,
+                passwordEncoder.encode(request.password())));
+
+        return new LoginResponse(createToken(member), member.getId(), member.getName(),
+                member.getEmail());
+    }
+
     public LoginResponse login(LoginRequest request) {
         Member member = memberRepository
                 .findByEmailIgnoreCase(request.email().trim())
@@ -50,16 +70,16 @@ public class AuthService {
                 createToken(member),
                 member.getId(),
                 member.getName(),
-                member.getGroupId());
+                member.getEmail());
     }
 
-    // A signed token saying who the member is, and until when
+    // A signed token saying who the member is, and until when.
+    // It has no group: a person can be in many, and the URL says which.
     private String createToken(Member member) {
         Instant now = Instant.now();
 
         JwtClaimsSet claims = JwtClaimsSet.builder()
                 .subject(String.valueOf(member.getId()))
-                .claim("groupId", member.getGroupId())
                 .issuedAt(now)
                 .expiresAt(now.plusMillis(expirationMs))
                 .build();

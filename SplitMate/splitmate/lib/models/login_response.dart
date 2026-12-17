@@ -1,15 +1,15 @@
-// What the backend sends after a successful login (LoginResponse)
+// What the backend sends after login or sign-up (LoginResponse)
 class LoginResponse {
   final String token;
   final int memberId;
   final String name;
-  final int groupId;
+  final String email;
 
   const LoginResponse({
     required this.token,
     required this.memberId,
     required this.name,
-    required this.groupId,
+    required this.email,
   });
 
   factory LoginResponse.fromJson(Map<String, dynamic> json) {
@@ -17,7 +17,7 @@ class LoginResponse {
       token: json['token'] as String,
       memberId: json['memberId'] as int,
       name: json['name'] as String,
-      groupId: json['groupId'] as int,
+      email: (json['email'] as String?) ?? '',
     );
   }
 }

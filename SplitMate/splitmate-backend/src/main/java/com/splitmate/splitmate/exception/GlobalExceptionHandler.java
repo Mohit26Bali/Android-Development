@@ -1,5 +1,6 @@
 package com.splitmate.splitmate.exception;
 
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -43,6 +44,13 @@ public class GlobalExceptionHandler {
     public ResponseEntity<Map<String, String>> handleBadJson(
             Exception ex) {
         return error(HttpStatus.BAD_REQUEST, "Invalid request data");
+    }
+
+    // Two requests saved the same unique value (such as an email) at once
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity<Map<String, String>> handleDuplicate(
+            DataIntegrityViolationException ex) {
+        return error(HttpStatus.CONFLICT, "That already exists");
     }
 
     // Anything we did not handle above

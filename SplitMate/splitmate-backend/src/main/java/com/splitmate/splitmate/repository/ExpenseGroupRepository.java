@@ -8,10 +8,16 @@ import org.springframework.data.jpa.repository.Query;
 
 import java.util.Optional;
 
+// Database access for groups
 public interface ExpenseGroupRepository extends JpaRepository<ExpenseGroup, Long> {
 
     // Locks the group's row, so two payments cannot run at the same moment
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select g from ExpenseGroup g where g.id = :id")
     Optional<ExpenseGroup> lockById(Long id);
+
+    // Used when someone joins with a code
+    Optional<ExpenseGroup> findByJoinCode(String joinCode);
+
+    boolean existsByJoinCode(String joinCode);
 }

@@ -2,6 +2,8 @@ package com.splitmate.splitmate.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -47,6 +49,20 @@ public class Expense {
     @ColumnDefault("false")
     private boolean settlement;
 
+    // how it was divided
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    @ColumnDefault("'EQUAL'")
+    private SplitType splitType = SplitType.EQUAL;
+
+    // what it was for. Empty only on expenses saved before categories existed;
+    // DataSeeder gives those one when the app starts.
+    @Enumerated(EnumType.STRING)
+    private Category category;
+
+    // when it was last edited; empty if it never was
+    private LocalDateTime updatedAt;
+
     protected Expense() {
     }
 
@@ -60,12 +76,48 @@ public class Expense {
         this.createdAt = LocalDateTime.now();
     }
 
+    // Changes the details of an expense. The payer stays the same.
+    public void update(String description, BigDecimal amount,
+                       LocalDate expenseDate, SplitType splitType,
+                       Category category) {
+        this.description = description;
+        this.amount = amount;
+        this.expenseDate = expenseDate;
+        this.splitType = splitType;
+        this.category = category;
+        this.updatedAt = LocalDateTime.now();
+    }
+
+    public boolean isEdited() {
+        return updatedAt != null;
+    }
+
+    public SplitType getSplitType() {
+        return splitType;
+    }
+
+    public void setSplitType(SplitType splitType) {
+        this.splitType = splitType;
+    }
+
     public boolean isSettlement() {
         return settlement;
     }
 
     public void markAsSettlement() {
         this.settlement = true;
+    }
+
+    public Category getCategory() {
+        return category == null ? Category.OTHER : category;
+    }
+
+    public boolean hasCategory() {
+        return category != null;
+    }
+
+    public void setCategory(Category category) {
+        this.category = category;
     }
 
     public Long getId() {

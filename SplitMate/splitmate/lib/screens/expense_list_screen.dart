@@ -6,6 +6,8 @@ import '../utils/format.dart';
 import '../viewmodels/dashboard_viewmodel.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/error_retry.dart';
+import '../widgets/home_navigation.dart';
+import '../widgets/profile_button.dart';
 import 'expense_details_screen.dart';
 
 class ExpenseListScreen extends StatelessWidget {
@@ -17,7 +19,9 @@ class ExpenseListScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
+        leading: const HomeBackButton(),
         title: const Text('All expenses'),
+        actions: const [ProfileButton()],
       ),
       body: _body(data),
     );
@@ -53,7 +57,7 @@ class ExpenseListScreen extends StatelessWidget {
             child: Icon(
                 expense.settlement
                     ? Icons.payments
-                    : categoryIcon(expense.description),
+                    : iconOf(expense.category),
                 color: Theme.of(context).colorScheme.primary),
           ),
           title: Text(expense.description),
