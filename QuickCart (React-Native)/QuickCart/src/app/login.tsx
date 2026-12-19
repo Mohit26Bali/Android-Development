@@ -2,6 +2,7 @@ import { useState } from "react";
 import {
   ActivityIndicator,
   Alert,
+  Image,
   Pressable,
   StyleSheet,
   Text,
@@ -48,7 +49,12 @@ export default function LoginScreen() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.heading}>QuickCart</Text>
+      <Image
+        source={require("../../assets/images/quickcart-logo.png")}
+        style={styles.logo}
+        resizeMode="contain"
+        accessibilityLabel="QuickCart"
+      />
       <Text style={styles.subtitle}>Sign in to continue</Text>
 
       <TextInput
@@ -91,11 +97,10 @@ const styles = StyleSheet.create({
     padding: 24,
     backgroundColor: "#f5f5f5",
   },
-  heading: {
-    fontSize: 32,
-    fontWeight: "bold",
-    color: "#00695c",
-    textAlign: "center",
+  logo: {
+    width: 240,
+    height: 100,
+    alignSelf: "center",
   },
   subtitle: {
     fontSize: 16,
