@@ -5,15 +5,59 @@ import com.quickcart.quickcart_backend.repository.ProductRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.annotation.Order;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Map;
 
 // Inserts the starter catalog the first time the app runs against an empty table
 @Configuration
 public class DataSeeder {
 
+    // Pictures from Pexels (https://www.pexels.com), free to use. Used to fill in
+    // products that have no picture yet. Matched by exact product name.
+    private static final Map<String, Long> PICTURES = Map.ofEntries(
+            Map.entry("Wireless Mouse", 7151696L),
+            Map.entry("Mechanical Keyboard", 5380584L),
+            Map.entry("USB-C Hub", 4195404L),
+            Map.entry("Bluetooth Headphones", 7241360L),
+            Map.entry("Laptop Stand", 4792712L),
+            Map.entry("Webcam HD", 6937870L),
+            Map.entry("Power Bank 20000mAh", 4072683L),
+            Map.entry("Smart Watch", 39853428L),
+            Map.entry("Portable Mini Air Purifier", 32079707L),
+            Map.entry("Samsung Galaxy S24 5G", 47261L),
+            Map.entry("Motorola Edge 70", 215583L),
+            Map.entry("HP 15 Intel Core 5", 11129922L),
+            Map.entry("HP OmniBook 5", 1128207L),
+            Map.entry("Samsung S21 FE 5G", 6901037L),
+            Map.entry("Portable Mini Projector", 19374140L),
+            Map.entry("Aurora Galaxy Projector", 7296478L),
+            Map.entry("Smart Self-Watering Planter", 9032130L),
+            Map.entry("Motorola G-52 Android Phone", 336948L));
+
+    private static String pexels(long id) {
+        return "https://images.pexels.com/photos/" + id + "/pexels-photo-" + id
+                + ".jpeg?auto=compress&cs=tinysrgb&h=350";
+    }
+
+    // Runs after the catalog is seeded. Only touches products with no picture,
+    // so a picture an admin has set is never replaced
     @Bean
+    @Order(2)
+    CommandLineRunner fillProductPictures(ProductRepository repository) {
+        return args -> {
+            List<Product> missing = repository.findAll().stream()
+                    .filter(p -> p.getImageUrl() == null && PICTURES.containsKey(p.getName()))
+                    .toList();
+            missing.forEach(p -> p.setImageUrl(pexels(PICTURES.get(p.getName()))));
+            if (!missing.isEmpty()) repository.saveAll(missing);
+        };
+    }
+
+    @Bean
+    @Order(1)
     CommandLineRunner seedProducts(ProductRepository repository) {
         return args -> {
             if (repository.count() > 0) return;

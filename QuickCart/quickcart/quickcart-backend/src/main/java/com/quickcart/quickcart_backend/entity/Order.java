@@ -37,6 +37,36 @@ public class Order {
     @ColumnDefault("false")
     private boolean stockDeducted;
 
+
+    // Delivery address snapshot
+    // Intentionally stored independently of the Address entity.
+
+    @Column(length = 100)
+    private String recipientName;
+
+    @Column(length = 20)
+    private String deliveryPhone;
+
+    @Column(length = 200)
+    private String deliveryAddressLine1;
+
+    @Column(length = 200)
+    private String deliveryAddressLine2;
+
+    @Column(length = 100)
+    private String deliveryCity;
+
+    @Column(length = 100)
+    private String deliveryState;
+
+    @Column(length = 10)
+    private String deliveryPinCode;
+
+    @Enumerated(EnumType.STRING)
+    @Column(length = 20)
+    private AddressType deliveryAddressType;
+
+
     // One order can contain multiple order items
     @OneToMany(
         mappedBy = "order",
@@ -117,4 +147,70 @@ public class Order {
     public List<OrderItem> getItems() {
         return items;
     }
+
+
+    public String getRecipientName() {
+        return recipientName;
+    }
+
+    public void setRecipientName(String recipientName) {
+        this.recipientName = recipientName;
+    }
+
+    public String getDeliveryPhone() {
+        return deliveryPhone;
+    }
+
+    public void setDeliveryPhone(String deliveryPhone) {
+        this.deliveryPhone = deliveryPhone;
+    }
+
+    public String getDeliveryAddressLine1() {
+        return deliveryAddressLine1;
+    }
+
+    public void setDeliveryAddressLine1(String deliveryAddressLine1) {
+        this.deliveryAddressLine1 = deliveryAddressLine1;
+    }
+
+    public String getDeliveryAddressLine2() {
+        return deliveryAddressLine2;
+    }
+
+    public void setDeliveryAddressLine2(String deliveryAddressLine2) {
+        this.deliveryAddressLine2 = deliveryAddressLine2;
+    }
+
+    public String getDeliveryCity() {
+        return deliveryCity;
+    }
+
+    public void setDeliveryCity(String deliveryCity) {
+        this.deliveryCity = deliveryCity;
+    }
+
+    public String getDeliveryState() {
+        return deliveryState;
+    }
+
+    public void setDeliveryState(String deliveryState) {
+        this.deliveryState = deliveryState;
+    }
+
+    public String getDeliveryPinCode() {
+        return deliveryPinCode;
+    }
+
+    public void setDeliveryPinCode(String deliveryPinCode) {
+        this.deliveryPinCode = deliveryPinCode;
+    }
+
+    public AddressType getDeliveryAddressType() {
+        return deliveryAddressType;
+    }
+
+    public void setDeliveryAddressType(AddressType deliveryAddressType) {
+        this.deliveryAddressType = deliveryAddressType;
+    }
+
 }

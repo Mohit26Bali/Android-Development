@@ -1,4 +1,3 @@
-
 package com.quickcart.quickcart_backend.config;
 
 import org.springframework.context.annotation.Bean;
@@ -73,10 +72,14 @@ public class SecurityConfig {
 
                 .requestMatchers("/api/cart/**").hasRole("CUSTOMER")
 
-                // Orders: customers use their own, admins manage all
+                // Orders: a customer places and sees their own.
+                // Admins manage all orders through /api/admin/orders
                 .requestMatchers("/api/orders", "/api/orders/**")
-                    .hasAnyRole("CUSTOMER", "ADMIN")
+                    .hasRole("CUSTOMER")
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
+
+                // A customer's own profile
+                .requestMatchers("/api/customers/**").hasRole("CUSTOMER")
 
                 // All remaining endpoints require authentication
                 .anyRequest().authenticated()

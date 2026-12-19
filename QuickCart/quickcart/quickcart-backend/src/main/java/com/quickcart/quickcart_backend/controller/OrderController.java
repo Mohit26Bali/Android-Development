@@ -10,6 +10,10 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 
+import com.quickcart.quickcart_backend.dto.PlaceOrderRequest;
+import jakarta.validation.Valid;
+
+
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -52,18 +56,16 @@ public class OrderController {
     // PLACE ORDER
     @PostMapping
     public ResponseEntity<PlaceOrderResponse> placeOrder(
-            @AuthenticationPrincipal Jwt jwt) {
+            @AuthenticationPrincipal Jwt jwt,
+            @Valid @RequestBody(required = false) PlaceOrderRequest request) {
 
         String email = jwt.getSubject();
 
-        OrderResponse order = orderService.placeOrder(email);
+        OrderResponse order = orderService.placeOrder(email, request);
 
-        PlaceOrderResponse response = new PlaceOrderResponse(
-                "Order placed successfully",
-                order);
+        PlaceOrderResponse response =
+                new PlaceOrderResponse("Order placed successfully", order);
 
-        return ResponseEntity
-                .status(HttpStatus.CREATED)
-                .body(response);
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 }

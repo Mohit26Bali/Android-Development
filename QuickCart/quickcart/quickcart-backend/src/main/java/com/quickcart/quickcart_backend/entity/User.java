@@ -1,5 +1,6 @@
 package com.quickcart.quickcart_backend.entity;
 
+import org.hibernate.annotations.ColumnDefault;
 import jakarta.persistence.*;
 
 @Entity
@@ -24,6 +25,14 @@ public class User {
     @Column(nullable = false, unique = true)
     private String email;
 
+    @Column(nullable = false, length = 255)
+    @ColumnDefault("''")
+    private String address;
+
+    @Column(nullable = false, length = 20)
+    @ColumnDefault("''")
+    private String phoneNumber;
+
     @Column(nullable = false)
     private String password;
 
@@ -37,10 +46,11 @@ public class User {
     public User() {
     }
 
-    public User(String name, String email,
-                String password, Role role) {
+    public User(String name, String email, String address, String phoneNumber, String password, Role role) {
         this.name = name;
         this.email = email;
+        this.address = address;
+        this.phoneNumber = phoneNumber;
         this.password = password;
         this.role = role;
         this.enabled = true;
@@ -68,6 +78,22 @@ public class User {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public String getAddress() {
+        return address;
+    }
+
+    public void setAddress(String address) {
+        this.address = address;
+    }
+
+    public String getPhoneNumber() {
+        return phoneNumber;
+    }
+
+    public void setPhoneNumber(String phoneNumber) {
+        this.phoneNumber = phoneNumber;
     }
 
     public String getPassword() {

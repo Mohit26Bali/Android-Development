@@ -12,7 +12,8 @@ public record ProductResponse(
         String category,
         String description,
         List<String> features,
-        int stockQuantity
+        int stockQuantity,
+        String imageUrl // null when the product has no picture
 ) {
     public static ProductResponse from(Product product) {
         return new ProductResponse(
@@ -22,6 +23,7 @@ public record ProductResponse(
                 product.getCategory(),
                 product.getDescription(),
                 List.copyOf(product.getFeatures()),
-                product.getStockQuantity());
+                product.getStockQuantity(),
+                product.getImageUrl());
     }
 }

@@ -46,6 +46,10 @@ public class Product {
     @ColumnDefault("0")
     private int stockQuantity;
 
+    // A picture of the product: the address of an image on the internet. Optional
+    @Column(length = 500)
+    private String imageUrl;
+
     @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(name = "product_features", joinColumns = @JoinColumn(name = "product_id"))
     @Column(name = "feature")
@@ -70,6 +74,12 @@ public class Product {
     public String getDescription() { return description; }
     public List<String> getFeatures() { return features; }
     public int getStockQuantity() { return stockQuantity; }
+    public String getImageUrl() { return imageUrl; }
+
+    // Blank means "no picture"
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl == null || imageUrl.isBlank() ? null : imageUrl.trim();
+    }
 
     public void setStockQuantity(int stockQuantity) {
         if (stockQuantity < 0) {

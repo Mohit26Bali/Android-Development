@@ -2,7 +2,9 @@ package com.quickcart.quickcart_backend.service;
 
 import com.quickcart.quickcart_backend.dto.OrderItemResponse;
 import com.quickcart.quickcart_backend.dto.OrderResponse;
+import com.quickcart.quickcart_backend.dto.PlaceOrderRequest;
 
+import com.quickcart.quickcart_backend.entity.Address;
 import com.quickcart.quickcart_backend.entity.Cart;
 import com.quickcart.quickcart_backend.entity.CartItem;
 import com.quickcart.quickcart_backend.entity.Order;
@@ -12,6 +14,7 @@ import com.quickcart.quickcart_backend.entity.Role;
 import com.quickcart.quickcart_backend.entity.User;
 import com.quickcart.quickcart_backend.model.Product;
 
+import com.quickcart.quickcart_backend.repository.AddressRepository;
 import com.quickcart.quickcart_backend.repository.CartRepository;
 import com.quickcart.quickcart_backend.repository.OrderRepository;
 import com.quickcart.quickcart_backend.repository.ProductRepository;
@@ -40,6 +43,7 @@ public class OrderService {
     private final CartRepository cartRepository;
     private final UserRepository userRepository;
     private final ProductRepository productRepository;
+    private final AddressRepository addressRepository;
     private final EntityManager entityManager;
 
     public OrderService(
@@ -47,9 +51,11 @@ public class OrderService {
             CartRepository cartRepository,
             UserRepository userRepository,
             ProductRepository productRepository,
+            AddressRepository addressRepository,
             EntityManager entityManager) {
 
         this.productRepository = productRepository;
+        this.addressRepository = addressRepository;
         this.entityManager = entityManager;
         this.orderRepository = orderRepository;
         this.cartRepository = cartRepository;
@@ -93,7 +99,17 @@ public class OrderService {
                 order.getOrderDate(),
                 order.getStatus(),
                 order.getTotalAmount(),
-                itemResponses);
+                itemResponses,
+
+                // The address as it was when the order was placed (empty on old orders)
+                order.getRecipientName(),
+                order.getDeliveryPhone(),
+                order.getDeliveryAddressLine1(),
+                order.getDeliveryAddressLine2(),
+                order.getDeliveryCity(),
+                order.getDeliveryState(),
+                order.getDeliveryPinCode(),
+                order.getDeliveryAddressType());
     }
 
     // Locks the product and reads its current stock
@@ -126,10 +142,25 @@ public class OrderService {
     }
 
     // PLACE ORDER
-    public OrderResponse placeOrder(String email) {
+    // request may be null: then the customer's default address is used
+    public OrderResponse placeOrder(String email, PlaceOrderRequest request) {
 
         // Step 1: Identify authenticated customer
         User user = getCustomer(email);
+
+        // Step 1b: The chosen delivery address must be one of this customer's own.
+        // Someone else's address gets the same 404 as one that does not exist
+        Long addressId = request == null ? null : request.addressId();
+
+        Address address = addressId != null
+                ? addressRepository.findByIdAndUserId(addressId, user.getId())
+                        .orElseThrow(() -> new ResponseStatusException(
+                                HttpStatus.NOT_FOUND,
+                                "Delivery address not found"))
+                : addressRepository.findByUserIdAndDefaultAddressTrue(user.getId())
+                        .orElseThrow(() -> new ResponseStatusException(
+                                HttpStatus.BAD_REQUEST,
+                                "Please add a delivery address before placing an order"));
 
         // Step 2: Retrieve customer's cart. A customer who never added
         // anything has no cart yet, which is the same as an empty one.
@@ -147,6 +178,17 @@ public class OrderService {
 
         // Step 4: Create a new order
         Order order = new Order(user);
+
+        // Save a COPY of the address in the order. Editing or deleting the saved
+        // address later never changes an order that is already placed
+        order.setRecipientName(address.getRecipientName());
+        order.setDeliveryPhone(address.getPhoneNumber());
+        order.setDeliveryAddressLine1(address.getAddressLine1());
+        order.setDeliveryAddressLine2(address.getAddressLine2());
+        order.setDeliveryCity(address.getCity());
+        order.setDeliveryState(address.getState());
+        order.setDeliveryPinCode(address.getPinCode());
+        order.setDeliveryAddressType(address.getAddressType());
 
         // Step 5: for each cart item, lock the product, check and deduct
         // stock, and copy its current name and price. Products are locked in

@@ -49,6 +49,8 @@ public class AuthService {
         User user = new User(
             request.name().trim(),
             email,
+            "", // delivery addresses are saved separately, on the Addresses screen
+            blankIfNull(request.phoneNumber()),
             passwordEncoder.encode(request.password()),
             Role.CUSTOMER
         );
@@ -56,6 +58,11 @@ public class AuthService {
         User savedUser = userRepository.save(user);
 
         return createAuthResponse(savedUser);
+    }
+
+    // The profile fields are optional at sign-up; the customer can fill them in later
+    private static String blankIfNull(String value) {
+        return value == null ? "" : value.trim();
     }
 
     public AuthResponse login(LoginRequest request) {

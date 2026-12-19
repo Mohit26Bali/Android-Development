@@ -5,6 +5,7 @@ import com.quickcart.quickcart_backend.dto.ProductRequest;
 import com.quickcart.quickcart_backend.dto.ProductResponse;
 import com.quickcart.quickcart_backend.exception.ProductNotFoundException;
 import com.quickcart.quickcart_backend.model.Product;
+import com.quickcart.quickcart_backend.repository.CartItemRepository;
 import com.quickcart.quickcart_backend.repository.ProductRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -16,9 +17,11 @@ import java.util.List;
 public class ProductService {
 
     private final ProductRepository repository;
+    private final CartItemRepository cartItems;
 
-    public ProductService(ProductRepository repository) {
+    public ProductService(ProductRepository repository, CartItemRepository cartItems) {
         this.repository = repository;
+        this.cartItems = cartItems;
     }
 
     @Transactional(readOnly = true)
@@ -38,6 +41,9 @@ public class ProductService {
         if (request.stockQuantity() != null) {
             product.setStockQuantity(request.stockQuantity());
         }
+        if (request.imageUrl() != null) {
+            product.setImageUrl(request.imageUrl());
+        }
         return ProductResponse.from(repository.save(product));
     }
 
@@ -51,6 +57,9 @@ public class ProductService {
         if (request.stockQuantity() != null) {
             product.setStockQuantity(request.stockQuantity());
         }
+        if (request.imageUrl() != null) {
+            product.setImageUrl(request.imageUrl());
+        }
         return ProductResponse.from(repository.save(product));
     }
 
@@ -63,6 +72,7 @@ public class ProductService {
         if (request.description() != null) product.setDescription(request.description());
         if (request.features() != null) product.setFeatures(request.features());
         if (request.stockQuantity() != null) product.setStockQuantity(request.stockQuantity());
+        if (request.imageUrl() != null) product.setImageUrl(request.imageUrl());
         return ProductResponse.from(product);
     }
 
@@ -72,8 +82,12 @@ public class ProductService {
         return repository.findByIdForUpdate(id).orElseThrow(() -> new ProductNotFoundException(id));
     }
 
+    // A deleted product also leaves every customer's cart. Orders already placed
+    // keep their own copy of the name and price, so they are not affected
     public void delete(Long id) {
-        repository.delete(find(id));
+        Product product = find(id);
+        cartItems.deleteByProductId(id);
+        repository.delete(product);
     }
 
     private Product find(Long id) {
