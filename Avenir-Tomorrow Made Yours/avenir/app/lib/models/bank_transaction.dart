@@ -7,6 +7,8 @@ class BankTransaction {
   final String description;
   final String status;
   final String? type;
+  final String kind; // TRANSFER, DEPOSIT or WITHDRAWAL
+  final String? otherAccount; // the other side of a transfer
   final int? fromAccountId;
   final int? toAccountId;
 
@@ -17,11 +19,34 @@ class BankTransaction {
     required this.description,
     required this.status,
     this.type,
+    this.kind = 'TRANSFER',
+    this.otherAccount,
     this.fromAccountId,
     this.toAccountId,
   });
 
   bool get isDebit => type == 'DEBIT';
+
+  /// The small label under the amount: "card payment", "loan installment"...
+  String get kindLabel => kind.toLowerCase().replaceAll('_', ' ');
+
+  /// What to call it when no note was written.
+  String get title {
+    if (description.isNotEmpty) return description;
+    return switch (kind) {
+      'DEPOSIT' => 'Deposit',
+      'WITHDRAWAL' => 'Withdrawal',
+      'CARD_PAYMENT' => 'Card payment',
+      'FD_BOOKING' => 'Fixed deposit',
+      'FD_PAYOUT' => 'Fixed deposit paid out',
+      'LOAN_DISBURSAL' => 'Loan paid out',
+      'LOAN_PAYMENT' => 'Loan installment',
+      'BILL_PAYMENT' => 'Bill payment',
+      'GOAL_DEPOSIT' => 'Saved for a goal',
+      'GOAL_WITHDRAWAL' => 'Taken from a goal',
+      _ => isDebit ? 'Money sent' : 'Money received',
+    };
+  }
 
   factory BankTransaction.fromJson(Map<String, dynamic> json) {
     return BankTransaction(
@@ -31,6 +56,8 @@ class BankTransaction {
       description: json['description'] as String? ?? '',
       status: json['status'] as String,
       type: json['type'] as String?,
+      kind: (json['kind'] as String?) ?? 'TRANSFER',
+      otherAccount: json['otherAccount'] as String?,
       fromAccountId: json['fromAccountId'] as int?,
       toAccountId: json['toAccountId'] as int?,
     );

@@ -68,4 +68,5 @@ public class Account {
 
     // The only value that changes after creation: a transfer updates it
     public void setBalance(BigDecimal balance) { this.balance = balance; }
+    public void setStatus(Status status) { this.status = status; }
 }

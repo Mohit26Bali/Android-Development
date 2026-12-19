@@ -28,6 +28,10 @@ void main() {
     tester,
   ) async {
     FlutterSecureStorage.setMockInitialValues({'jwt_token': _token()});
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.75;
+    addTearDown(tester.view.reset);
+
     var balance = 1000.0;
     final sent = <Map<String, dynamic>>[];
 
@@ -61,17 +65,28 @@ void main() {
         expect(sent, isEmpty);
 
         await submit('1000001003', '250');
+        await tester.enterText(
+          find.descendant(
+            of: find.byType(AlertDialog),
+            matching: find.byType(TextField),
+          ),
+          'Password@123',
+        );
         await tester.tap(find.text('Send'));
         await tester.pumpAndSettle();
         expect(find.text('Transaction ID: 7'), findsNothing);
         expect(find.textContaining('Transaction ID: 7'), findsOneWidget);
         expect(sent.single['toAccountNumber'], '1000001003');
+        expect(sent.single['password'], 'Password@123');
 
         await tester.tap(find.text('DONE'));
         await tester.pumpAndSettle();
         expect(find.text('€750.00'), findsNWidgets(2));
       },
       () => MockClient((request) async {
+        if (request.url.path == '/api/beneficiaries') {
+          return http.Response(jsonEncode([]), 200);
+        }
         if (request.url.path == '/api/transfers') {
           sent.add(jsonDecode(request.body) as Map<String, dynamic>);
           balance -= 250;

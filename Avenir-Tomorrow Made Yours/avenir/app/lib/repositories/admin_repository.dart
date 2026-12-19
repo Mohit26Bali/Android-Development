@@ -1,4 +1,5 @@
 import '../data/api_client.dart';
+import '../models/admin_summary.dart';
 import '../models/account.dart';
 import '../models/bank_transaction.dart';
 import '../models/customer.dart';
@@ -18,6 +19,16 @@ class AdminRepository {
     final body = await _client.get('/admin/accounts') as List<dynamic>;
     return body.map((json) => Account.fromJson(json)).toList();
   }
+
+  /// GET /admin/summary
+  Future<AdminSummary> getSummary() async =>
+      AdminSummary.fromJson(await _client.get('/admin/summary'));
+
+  /// POST /admin/accounts/{id}/block or /unblock
+  Future<void> setBlocked(int accountId, bool blocked) => _client.post(
+    '/admin/accounts/$accountId/${blocked ? 'block' : 'unblock'}',
+    {},
+  );
 
   /// GET /admin/transactions
   Future<List<BankTransaction>> getTransactions() async {

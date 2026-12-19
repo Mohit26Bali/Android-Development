@@ -1,17 +1,13 @@
-# avenir_app
+# Avenir Bank: mobile app
 
-A new Flutter project.
+The Flutter app for Avenir Bank. See the [main README](../README.md) for what it does and how to
+run it together with the backend, and [FEATURES.md](../FEATURES.md) for every screen and rule.
 
-## Getting Started
+```
+flutter pub get
+flutter run                       # emulator
+flutter test                      # 18 tests
+```
 
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Code is in `lib/`, grouped by layer: `screens`, `viewmodels`, `services`, `repositories`, `models`,
+`widgets`, `utils` and `data` (the `ApiClient`). Photos are in `assets/promo/`.

@@ -12,6 +12,23 @@ class AuthService {
     return UserSession.fromToken(token);
   }
 
+  /// Sign up, then behave exactly like a login.
+  Future<UserSession?> register({
+    required String name,
+    required String email,
+    required String phone,
+    required String password,
+  }) async {
+    final token = await _repository.register(
+      name: name,
+      email: email,
+      phone: phone,
+      password: password,
+    );
+    await _repository.saveToken(token);
+    return UserSession.fromToken(token);
+  }
+
   /// Stay logged in only while the saved token has not expired.
   Future<UserSession?> restoreSession() async {
     final token = await _repository.readToken();

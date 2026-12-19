@@ -1,6 +1,7 @@
 package com.avenir.config;
 
 import com.avenir.entity.Account;
+import com.avenir.service.CardService;
 import com.avenir.entity.Customer;
 import com.avenir.repository.AccountRepository;
 import com.avenir.repository.CustomerRepository;
@@ -21,10 +22,12 @@ public class DataSeeder implements CommandLineRunner {
     private final CustomerRepository customers;
     private final AccountRepository accounts;
     private final PasswordEncoder passwordEncoder;
+    private final CardService cardService;
 
     // Spring passes these in (constructor injection)
     public DataSeeder(CustomerRepository customers, AccountRepository accounts,
-                      PasswordEncoder passwordEncoder) {
+                      PasswordEncoder passwordEncoder, CardService cardService) {
+        this.cardService = cardService;
         this.customers = customers;
         this.accounts = accounts;
         this.passwordEncoder = passwordEncoder;
@@ -43,6 +46,9 @@ public class DataSeeder implements CommandLineRunner {
         createIfMissing("Emma Moreau", "emma@avenir.com");
         createIfMissing("Lucas Bernard", "lucas@avenir.com");
         createIfMissing("Manon Petit", "manon@avenir.com");
+
+        // Accounts made before cards existed get theirs now
+        accounts.findAll().forEach(cardService::issueIfMissing);
     }
 
     private void createIfMissing(String name, String email) {

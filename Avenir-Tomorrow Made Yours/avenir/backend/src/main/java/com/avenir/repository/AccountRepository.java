@@ -24,6 +24,13 @@ public interface AccountRepository extends JpaRepository<Account, Long> {
     @Query("select a.accountId from Account a where a.accountNumber = :number")
     Optional<Long> findIdByAccountNumber(@Param("number") String accountNumber);
 
+    Optional<Account> findByAccountNumber(String accountNumber);
+
+    long countByStatus(Account.Status status);
+
+    @Query("select coalesce(sum(a.balance), 0) from Account a")
+    java.math.BigDecimal totalBalance();
+
     // Used to make sure a new account number is not taken
     boolean existsByAccountNumber(String accountNumber);
 

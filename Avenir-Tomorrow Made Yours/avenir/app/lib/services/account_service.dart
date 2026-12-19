@@ -10,17 +10,39 @@ class AccountService {
 
   Future<List<Account>> getAccounts() => _repository.getAccounts();
 
-  Future<Account> openAccount(String accountType) =>
-      _repository.openAccount(accountType);
+  Future<Account> openAccount(String accountType, String password) =>
+      _repository.openAccount(accountType, password);
 
-  Future<List<BankTransaction>> getHistory(int accountId) =>
-      _repository.getHistory(accountId);
+  Future<List<BankTransaction>> getHistory(
+    int accountId, {
+    String? type,
+    DateTime? from,
+    DateTime? to,
+    String? search,
+  }) => _repository.getHistory(
+    accountId,
+    type: type,
+    from: from,
+    to: to,
+    search: search,
+  );
+
+  Future<void> deposit(int accountId, String amount, String description) =>
+      _repository.deposit(accountId, amount, description);
+
+  Future<void> withdraw(
+    int accountId,
+    String amount,
+    String description,
+    String password,
+  ) => _repository.withdraw(accountId, amount, description, password);
 
   Future<TransferResult> transfer({
     required int fromAccountId,
     required String toAccountNumber,
     required String amount,
     required String description,
+    required String password,
   }) async {
     try {
       return await _repository.transfer(
@@ -28,6 +50,7 @@ class AccountService {
         toAccountNumber: toAccountNumber,
         amount: amount,
         description: description,
+        password: password,
       );
     } on ApiException catch (e) {
       // With no answer we cannot know whether the money moved
@@ -59,6 +82,17 @@ class AccountService {
     if (number.isEmpty) return 'Enter the beneficiary account number';
     if (number == source?.accountNumber) {
       return 'Source and destination must be different';
+    }
+    return null;
+  }
+
+  /// Amount rules for a deposit: positive, 2 decimals, no balance check.
+  String? checkPositiveAmount(String? value) {
+    final text = value?.trim() ?? '';
+    final amount = double.tryParse(text);
+    if (amount == null || amount <= 0) return 'Enter an amount above zero';
+    if (!RegExp(r'^\d+(\.\d{1,2})?$').hasMatch(text)) {
+      return 'Use at most 2 decimal places';
     }
     return null;
   }

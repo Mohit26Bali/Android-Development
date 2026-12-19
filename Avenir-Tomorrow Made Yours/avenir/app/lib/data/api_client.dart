@@ -18,8 +18,12 @@ class ApiException implements Exception {
 /// Sends HTTP requests. It knows nothing about accounts or transfers:
 /// only the server address, the token and how to read errors.
 class ApiClient {
-  // 10.0.2.2 is how the Android emulator reaches this computer
-  static const baseUrl = 'http://10.0.2.2:9090/api';
+  // 10.0.2.2 is how the Android emulator reaches this computer. On a real
+  // phone, run with --dart-define=API_URL=http://localhost:9090/api
+  static const baseUrl = String.fromEnvironment(
+    'API_URL',
+    defaultValue: 'http://10.0.2.2:9090/api',
+  );
   static const _timeout = Duration(seconds: 15);
 
   final TokenStorage _tokenStorage = TokenStorage();
@@ -38,6 +42,24 @@ class ApiClient {
     final headers = await _headers(withToken: withToken);
     return _send(
       () => http.post(
+        Uri.parse('$baseUrl$path'),
+        headers: headers,
+        body: jsonEncode(body),
+      ),
+    );
+  }
+
+  Future<dynamic> delete(String path) async {
+    final headers = await _headers(withToken: true);
+    return _send(
+      () => http.delete(Uri.parse('$baseUrl$path'), headers: headers),
+    );
+  }
+
+  Future<dynamic> put(String path, Map<String, dynamic> body) async {
+    final headers = await _headers(withToken: true);
+    return _send(
+      () => http.put(
         Uri.parse('$baseUrl$path'),
         headers: headers,
         body: jsonEncode(body),
@@ -64,7 +86,8 @@ class ApiClient {
     }
 
     if (response.statusCode >= 200 && response.statusCode < 300) {
-      return jsonDecode(response.body);
+      // A 204 answer (e.g. after a delete) has no body
+      return response.body.isEmpty ? null : jsonDecode(response.body);
     }
 
     // The backend sends errors as {"error": "message"}

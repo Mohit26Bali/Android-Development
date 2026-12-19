@@ -15,6 +15,22 @@ class AuthRepository {
     return body['token'] as String;
   }
 
+  /// POST /auth/register. Creates the customer and returns a token.
+  Future<String> register({
+    required String name,
+    required String email,
+    required String phone,
+    required String password,
+  }) async {
+    final body = await _client.post('/auth/register', {
+      'name': name,
+      'email': email,
+      'phone': phone,
+      'password': password,
+    }, withToken: false);
+    return body['token'] as String;
+  }
+
   Future<void> saveToken(String token) => _tokenStorage.save(token);
 
   Future<String?> readToken() => _tokenStorage.read();

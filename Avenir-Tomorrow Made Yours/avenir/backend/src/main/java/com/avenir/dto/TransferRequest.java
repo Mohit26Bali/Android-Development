@@ -17,6 +17,8 @@ public record TransferRequest(
         @NotBlank String toAccountNumber,
         // At least 1 cent, at most 2 decimals
         @NotNull @DecimalMin("0.01") @Digits(integer = 13, fraction = 2) BigDecimal amount,
-        @Size(max = 100) String description
+        @Size(max = 100) String description,
+        // The login password again: proof that the owner is at the keyboard
+        @NotBlank String password
 ) {
 }

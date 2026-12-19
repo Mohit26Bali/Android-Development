@@ -12,14 +12,17 @@ public record TransactionResponse(
         BigDecimal amount,
         String type,
         String description,
-        String status
+        String status,
+        String kind,           // TRANSFER, DEPOSIT or WITHDRAWAL
+        String otherAccount    // the other side of a transfer; empty for cash
 ) {
     // The same record is a DEBIT for the sender and a CREDIT for the receiver,
     // so the type depends on whose account is being viewed
-    public static TransactionResponse from(BankTransaction t, Long viewedAccountId) {
-        String type = t.getFromAccountId().equals(viewedAccountId) ? "DEBIT" : "CREDIT";
+    public static TransactionResponse from(BankTransaction t, Long viewedAccountId, String otherAccount) {
+        String type = viewedAccountId.equals(t.getFromAccountId()) ? "DEBIT" : "CREDIT";
 
         return new TransactionResponse(t.getTransactionId(), t.getTransactionDate(),
-                t.getAmount(), type, t.getDescription(), t.getStatus().name());
+                t.getAmount(), type, t.getDescription(), t.getStatus().name(),
+                t.getKind().name(), otherAccount);
     }
 }

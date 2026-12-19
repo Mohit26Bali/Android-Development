@@ -28,6 +28,9 @@ void main() {
     tester,
   ) async {
     FlutterSecureStorage.setMockInitialValues({});
+    tester.view.physicalSize = const Size(1080, 3600);
+    tester.view.devicePixelRatio = 2.75;
+    addTearDown(tester.view.reset);
 
     await http.runWithClient(
       () async {
@@ -50,7 +53,11 @@ void main() {
         expect(find.text('History'), findsOneWidget);
         expect(find.text('•••• 1001'), findsOneWidget);
 
-        await tester.tap(find.byTooltip('Logout'));
+        await tester.tap(find.byTooltip('Profile'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Log out'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.widgetWithText(FilledButton, 'Log out'));
         await tester.pumpAndSettle();
         expect(find.text('LOGIN'), findsOneWidget);
       },
@@ -59,6 +66,18 @@ void main() {
           return http.Response(jsonEncode({'token': _token()}), 200);
         }
         expect(request.headers['Authorization'], startsWith('Bearer '));
+        if (request.url.path == '/api/profile') {
+          return http.Response(
+            jsonEncode({
+              'name': 'Louis Martin',
+              'email': 'louis@avenir.com',
+              'phone': null,
+              'role': 'CUSTOMER',
+              'memberSince': null,
+            }),
+            200,
+          );
+        }
         return http.Response(
           jsonEncode([
             {

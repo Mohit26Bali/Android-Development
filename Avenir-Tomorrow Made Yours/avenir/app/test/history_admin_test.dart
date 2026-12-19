@@ -5,6 +5,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:material_ui/material_ui.dart';
 
 String _token(String role) {
   final payload = base64Url
@@ -51,6 +52,15 @@ http.Client _server() => MockClient((request) async {
         _line(7, {'type': 'CREDIT'}),
         _line(6, {'type': 'DEBIT'}),
       ];
+    case '/api/admin/summary':
+      body = {
+        'customers': 3,
+        'accounts': 4,
+        'blockedAccounts': 1,
+        'totalDeposits': 250000.0,
+        'transactions': 9,
+        'transactionsToday': 2,
+      };
     case '/api/admin/customers':
       body = [
         {'customerId': 1, 'name': 'Chloe Dubois', 'email': 'chloe@avenir.com'},
@@ -69,18 +79,22 @@ void main() {
       'jwt_token': _token('CUSTOMER'),
     });
 
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.75;
+    addTearDown(tester.view.reset);
+
     await http.runWithClient(() async {
       await tester.pumpWidget(const AvenirApp());
       await tester.pumpAndSettle();
       await tester.tap(find.text('SAVINGS ACCOUNT').first);
       await tester.pumpAndSettle();
-      await tester.ensureVisible(find.text('Transaction History'));
-      await tester.tap(find.text('Transaction History'));
+      await tester.ensureVisible(find.text('Statement'));
+      await tester.tap(find.text('Statement'));
       await tester.pumpAndSettle();
 
       expect(find.text('+ €500.00'), findsOneWidget);
       expect(find.text('- €500.00'), findsOneWidget);
-      expect(find.textContaining('ID 6 · SUCCESS'), findsOneWidget);
+      expect(find.textContaining('ID 6'), findsOneWidget);
     }, _server);
   });
 
@@ -90,13 +104,29 @@ void main() {
     await http.runWithClient(() async {
       await tester.pumpWidget(const AvenirApp());
       await tester.pumpAndSettle();
+      // The overview comes first
+      expect(find.text('€250,000.00'), findsOneWidget);
+      expect(find.text('Blocked accounts'), findsOneWidget);
+
+      await tester.tap(find.widgetWithText(Tab, 'Customers'));
+      await tester.pumpAndSettle();
       expect(find.text('Chloe Dubois'), findsOneWidget);
 
-      await tester.tap(find.text('Accounts'));
+      // The search box narrows the list
+      await tester.enterText(find.byType(TextField), 'nobody');
+      await tester.pumpAndSettle();
+      expect(find.text('Chloe Dubois'), findsNothing);
+      await tester.enterText(find.byType(TextField), 'chloe');
+      await tester.pumpAndSettle();
+      expect(find.text('Chloe Dubois'), findsOneWidget);
+      await tester.enterText(find.byType(TextField), '');
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.widgetWithText(Tab, 'Accounts'));
       await tester.pumpAndSettle();
       expect(find.textContaining('1000001002'), findsOneWidget);
 
-      await tester.tap(find.text('Transactions'));
+      await tester.tap(find.widgetWithText(Tab, 'Transactions'));
       await tester.pumpAndSettle();
       expect(find.text('•••• 1001  →  •••• 1002'), findsOneWidget);
 

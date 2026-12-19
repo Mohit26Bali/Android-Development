@@ -1,0 +1,337 @@
+================================================================================
+                    Avenir - Tomorrow Made Yours
+================================================================================
+
+Technology   : Java 17 · Spring Boot · PostgreSQL/MySQL · Spring Security ·
+               JWT · Flutter · Dart · Provider
+Architecture : RESTful backend + Flutter mobile frontend
+
+
+================================================================================
+1. PROBLEM STATEMENT
+================================================================================
+
+Develop a simplified mobile banking application that allows customers to
+securely log in, view their bank accounts, check account balances, view
+transaction history and transfer funds between accounts.
+
+The application should provide basic banking functionality with proper
+authentication, authorization, transaction validation and database persistence.
+
+The application should support two roles:
+
+  CUSTOMER : Access own accounts, balances, transactions and fund transfers.
+  ADMIN    : View registered customers, accounts and transactions.
+
+
+================================================================================
+2. MODULE 1 - BACKEND DEVELOPMENT
+================================================================================
+
+Technology Stack: Java, Spring Boot and PostgreSQL/SQL
+
+--------------------------------------------------------------------------------
+A. Customer Authentication
+--------------------------------------------------------------------------------
+
+Implement:
+  - Customer login using email and password.
+  - Password encryption using BCrypt.
+  - JWT token generation after successful authentication.
+  - Role-based access using Spring Security.
+  - Customer registration can be optional if sample customers are preloaded.
+
+--------------------------------------------------------------------------------
+B. Bank Account Management
+--------------------------------------------------------------------------------
+
+Create an Account entity with:
+
+  Field                 Type
+  -------------------   ----------
+  accountId             Long
+  accountNumber         String
+  accountHolderName     String
+  accountType           String
+  balance               BigDecimal
+  status                String
+  customerId            Long
+
+Account types    : SAVINGS and CURRENT
+Account statuses : ACTIVE and BLOCKED
+
+Implement APIs to:
+  - Retrieve all accounts belonging to the logged-in customer.
+  - Retrieve account details by ID.
+  - Display account balance.
+  - Prevent customers from accessing another customer's accounts.
+
+--------------------------------------------------------------------------------
+C. Fund Transfer
+--------------------------------------------------------------------------------
+
+Implement a fund transfer API.
+The customer should be able to transfer funds between two accounts.
+
+Business rules:
+  - Source and destination accounts must exist.
+  - Both accounts must be active.
+  - Source account must have sufficient balance.
+  - Transfer amount must be greater than zero.
+  - Source and destination accounts must be different.
+  - Debit the source account and credit the destination account.
+  - Save the transaction in the database.
+  - Both balance changes and transaction creation must happen in one database
+    transaction using @Transactional.
+
+--------------------------------------------------------------------------------
+D. Transaction History
+--------------------------------------------------------------------------------
+
+Implement:
+  - View transactions for a particular account.
+  - Display debit and credit transactions.
+  - Show transaction ID, date, amount, transaction type and description.
+
+--------------------------------------------------------------------------------
+E. Admin Functionality
+--------------------------------------------------------------------------------
+
+Implement basic administrative APIs:
+  - View all customers.
+  - View all bank accounts.
+  - View all transactions.
+
+
+================================================================================
+3. BACKEND REST API CONTRACT
+================================================================================
+
+  Method   Endpoint                             Access
+  ------   ----------------------------------   --------
+  POST     /api/auth/login                      Public
+  GET      /api/accounts                        CUSTOMER
+  GET      /api/accounts/{id}                   CUSTOMER
+  GET      /api/accounts/{id}/balance           CUSTOMER
+  POST     /api/transfers                       CUSTOMER
+  GET      /api/accounts/{id}/transactions      CUSTOMER
+  GET      /api/admin/customers                 ADMIN
+  GET      /api/admin/accounts                  ADMIN
+  GET      /api/admin/transactions              ADMIN
+
+Sample fund transfer request:
+
+  {
+    "fromAccountId": 1001,
+    "toAccountId": 1002,
+    "amount": 2500.00,
+    "description": "Personal transfer"
+  }
+
+Sample response:
+
+  {
+    "transactionId": 5001,
+    "fromAccountId": 1001,
+    "toAccountId": 1002,
+    "amount": 2500.00,
+    "status": "SUCCESS",
+    "message": "Fund transfer completed successfully"
+  }
+
+--------------------------------------------------------------------------------
+F. Suggested Database Design
+--------------------------------------------------------------------------------
+
+Keep the database small: three main entities and one customer entity.
+
+  Customer
+    customerId (PK)
+    name
+    email
+    password
+    role
+
+  Account
+    accountId (PK)
+    accountNumber
+    accountHolderName
+    accountType
+    balance
+    status
+    customerId (FK)
+
+  Transaction
+    transactionId (PK)
+    fromAccountId
+    toAccountId
+    amount
+    transactionDate
+    status
+    description
+
+For transaction history, the backend should show a transaction as a debit when
+the account is the source and as a credit when it is the destination.
+
+IMPORTANT BANKING DESIGN RULE:
+Use BigDecimal for all monetary values, never double. Use a database transaction
+to ensure that a failed transfer cannot leave only one account balance updated.
+
+--------------------------------------------------------------------------------
+G. Technical Requirements
+--------------------------------------------------------------------------------
+
+  - Spring Boot REST APIs.
+  - Spring Data JPA and Hibernate.
+  - PostgreSQL/MySQL.
+  - Spring Security and JWT.
+  - BCrypt password encoding.
+  - DTOs for requests and responses.
+  - Service and repository layers.
+  - Input validation and exception handling.
+  - Transaction management using @Transactional.
+  - Swagger/OpenAPI or Postman for API testing.
+
+Expected backend deliverables:
+  - Runnable Spring Boot project.
+  - PostgreSQL database and sample data.
+  - Login and authentication APIs.
+  - Account and balance APIs.
+  - Fund transfer API.
+  - Transaction history API.
+  - Basic admin APIs.
+  - API testing evidence.
+
+
+================================================================================
+MODULE 2 - FRONTEND DEVELOPMENT
+================================================================================
+
+Technology Stack: Flutter, Dart, Provider
+
+--------------------------------------------------------------------------------
+A. Login Screen
+--------------------------------------------------------------------------------
+
+Develop a mobile login screen with:
+  - Email address.
+  - Password.
+  - Login button.
+  - Validation messages.
+  - Authentication using backend API.
+  - Secure JWT storage.
+  - Logout functionality.
+
+--------------------------------------------------------------------------------
+B. Banking Dashboard
+--------------------------------------------------------------------------------
+
+After successful login, display a dashboard containing:
+  - Customer name.
+  - List of bank accounts.
+  - Account type.
+  - Available balance.
+  - Quick actions.
+
+Suggested dashboard design:
+
+--------------------------------------------------------------------------------
+C. Account Details
+--------------------------------------------------------------------------------
+
+When the customer selects an account, display:
+  - Account number (masked where appropriate).
+  - Account holder name.
+  - Account type.
+  - Current balance.
+  - Account status.
+
+--------------------------------------------------------------------------------
+D. Fund Transfer Screen
+--------------------------------------------------------------------------------
+
+Develop a fund transfer form with:
+  - From account dropdown.
+  - Beneficiary account number or destination account selection.
+  - Transfer amount.
+  - Description.
+  - Transfer button.
+
+The application must validate:
+  - Amount is positive.
+  - Source and destination are different.
+  - Amount does not exceed the displayed balance.
+
+The backend remains the final authority for all validations.
+Show a confirmation screen after a successful transfer and a meaningful error
+message if the transfer fails.
+
+--------------------------------------------------------------------------------
+E. Transaction History
+--------------------------------------------------------------------------------
+
+Display a list of transactions with:
+  - Transaction ID.
+  - Date.
+  - Description.
+  - Debit or credit indicator.
+  - Amount.
+  - Transaction status.
+
+Use different visual indicators for debit and credit transactions.
+
+--------------------------------------------------------------------------------
+F. Admin Screen
+--------------------------------------------------------------------------------
+
+Provide a simple admin dashboard with:
+  - List of customers.
+  - List of bank accounts.
+  - List of transactions.
+
+Detailed administrative workflows are not required for this five-hour
+assignment.
+
+--------------------------------------------------------------------------------
+G. Technical Requirements
+--------------------------------------------------------------------------------
+
+  - Flutter and Dart.
+  - Provider state management.
+  - HTTP package for REST API calls.
+  - Flutter Secure Storage for JWT.
+  - Model classes for JSON serialization/deserialization.
+  - Service or repository layer.
+  - Navigation between screens.
+  - Loading indicators and error handling.
+  - Role-based screen visibility.
+
+Expected frontend deliverables:
+  - Login screen.
+  - Banking dashboard.
+  - Account details screen.
+  - Fund transfer screen.
+  - Transaction history screen.
+  - Basic admin dashboard.
+  - Backend integration.
+
+
+================================================================================
+SUGGESTED SAMPLE DATA
+================================================================================
+
+Provide trainees with preloaded test data so that they don't spend valuable
+assignment time creating accounts.
+
+  Customer        Account Number   Type      Opening Balance
+  -------------   --------------   -------   ---------------
+  Rahul Sharma    1000001001       SAVINGS           ₹50,000
+  Rahul Sharma    1000001002       SAVINGS           ₹25,000
+  Priya Nair      1000001003       SAVINGS           ₹75,000
+  Amit Verma      1000001004       CURRENT         ₹1,00,000
+
+Use fictional login credentials and a separate ADMIN account.
+
+================================================================================
+                                  END OF DOCUMENT
+================================================================================

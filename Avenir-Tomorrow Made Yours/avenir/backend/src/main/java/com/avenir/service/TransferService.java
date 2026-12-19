@@ -4,6 +4,7 @@ import com.avenir.dto.TransferRequest;
 import com.avenir.dto.TransferResponse;
 import com.avenir.entity.Account;
 import com.avenir.entity.BankTransaction;
+import com.avenir.entity.Notification;
 import com.avenir.repository.AccountRepository;
 import com.avenir.repository.BankTransactionRepository;
 import org.springframework.http.HttpStatus;
@@ -17,9 +18,17 @@ public class TransferService {
 
     private final AccountRepository accounts;
     private final BankTransactionRepository transactions;
+    private final ReauthService reauth;
+    private final LimitService limits;
+    private final NotificationService notifier;
 
     public TransferService(AccountRepository accounts,
-                           BankTransactionRepository transactions) {
+                           BankTransactionRepository transactions,
+                           ReauthService reauth, LimitService limits,
+                           NotificationService notifier) {
+        this.notifier = notifier;
+        this.reauth = reauth;
+        this.limits = limits;
         this.accounts = accounts;
         this.transactions = transactions;
     }
@@ -51,6 +60,8 @@ public class TransferService {
         if (!from.getCustomer().getEmail().equals(email)) {
             throw notFound("Source account not found"); // not yours
         }
+        reauth.verify(from.getCustomer(), request.password());
+        limits.checkDailyOutgoing(email, request.amount());
         if (from.getStatus() != Account.Status.ACTIVE
                 || to.getStatus() != Account.Status.ACTIVE) {
             throw badRequest("Both accounts must be active");
@@ -67,6 +78,14 @@ public class TransferService {
         // 5. Record the transfer
         BankTransaction saved = transactions.save(new BankTransaction(
                 fromId, toId, request.amount(), request.description()));
+
+        String amount = request.amount().toPlainString();
+        notifier.send(from.getCustomer(), Notification.Type.DEBIT, "Money sent",
+                amount + " sent to " + to.getAccountHolderName() + " (" + to.getAccountNumber() + ")");
+        if (!to.getCustomer().getCustomerId().equals(from.getCustomer().getCustomerId())) {
+            notifier.send(to.getCustomer(), Notification.Type.CREDIT, "Money received",
+                    amount + " received from " + from.getAccountHolderName());
+        }
 
         return new TransferResponse(saved.getTransactionId(), fromId, toId,
                 saved.getAmount(), saved.getStatus().name(),

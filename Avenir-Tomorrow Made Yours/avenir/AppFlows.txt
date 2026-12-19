@@ -1,0 +1,257 @@
+================================================================================
+                     AVENIR BANK - ALL FLOWS AND FEATURES
+================================================================================
+
+THE ONE PATH EVERY SERVER FEATURE FOLLOWS
+
+  App     : Screen -> ViewModel -> Service -> Repository -> ApiClient
+  Backend : Security -> Controller -> Service -> Repository -> MySQL
+
+  The answer returns as JSON, becomes a Dart object, and notifyListeners()
+  redraws the screen.
+
+  App files     : app/lib/
+  Backend files : backend/src/main/java/com/avenir/
+
+
+--------------------------------------------------------------------------------
+APP-SIDE PATH FOR EACH FEATURE
+--------------------------------------------------------------------------------
+  Screen -> ViewModel -> Service -> Repository -> ApiClient -> backend
+
+  Each feature group has a service between its view model and repository:
+  AuthService, AccountService, AdminService (.dart files in app/lib/services/).
+
+  Feature    ViewModel method                 Repository method
+  ---------  -------------------------------  ---------------------------------
+  Login      AuthViewModel.login              AuthRepository.login
+  Logout     AuthViewModel.logout             AuthRepository.logout
+  App start  AuthViewModel.restoreSession     AuthRepository.restoreSession
+  Dashboard  AccountViewModel.loadAccounts    AccountRepository.getAccounts
+  Transfer   AccountViewModel.transfer        AccountRepository.transfer
+  History    AccountViewModel.loadHistory     AccountRepository.getHistory
+  Admin      AdminViewModel.loadAll           AdminRepository.getCustomers,
+                                              getAccounts, getTransactions
+
+  Logout and app start stay on the phone: they only delete or read the token.
+
+  NOTE: the app and the backend both have an AccountService and an
+  AccountRepository. Say which side you mean (.dart = app, .java = backend).
+  The app's repository gets data from the REST API; the backend's from MySQL.
+
+
+--------------------------------------------------------------------------------
+WHO CAN DO WHAT
+--------------------------------------------------------------------------------
+  CUSTOMER : log in, view accounts and balances, view account details,
+             open a new account, transfer money, view transaction history,
+             log out
+  ADMIN    : log in, view customers, accounts and transactions, log out
+             (read only)
+
+
+================================================================================
+1. APP START (STAY LOGGED IN)
+================================================================================
+What it does : opens the right screen without asking to log in again.
+
+  1. main.dart            AuthViewModel()..restoreSession()
+  2. auth_viewmodel.dart  restoreSession()
+     auth_service.dart    restoreSession() checks the token
+     auth_repository.dart readToken()
+  3. token_storage.dart   read()
+  4. user_session.dart    fromToken() reads name, email, role and expiry
+  5. main.dart            StartupScreen chooses:
+                            checking       -> spinner
+                            no valid token -> LoginScreen
+                            ADMIN          -> AdminScreen
+                            CUSTOMER       -> DashboardScreen
+
+  An expired or unreadable token is deleted. No server call is made here.
+
+
+================================================================================
+2. LOGIN                                          POST /api/auth/login (public)
+================================================================================
+  1. login_screen.dart    _submit() checks the email and password fields
+  2. auth_viewmodel.dart  login() shows a spinner
+     auth_service.dart    login()
+     auth_repository.dart login()
+  3. api_client.dart      post() sends email and password as JSON
+  4. SecurityConfig.java  this URL is public
+  5. AuthController.java  login()
+  6. AuthService.java     findByEmail, BCrypt password check
+  7. JwtService.java      generateToken(): email, name, role, 1 hour expiry
+  8. auth_service.dart    saves it: token_storage.dart keeps it encrypted
+  9. main.dart            switches to the dashboard or the admin screen
+
+  Wrong email or password -> 401 "Invalid email or password"
+  (the same message for both, so nobody learns which emails exist)
+  Server not reachable    -> "Cannot reach the bank server."
+
+
+================================================================================
+3. LOGOUT
+================================================================================
+  1. dashboard_screen.dart or admin_screen.dart   _logout()
+  2. The data view model      clear() forgets the loaded data
+  3. auth_viewmodel.dart      logout() -> auth_service.dart logout()
+  4. auth_repository.dart     clearToken() -> token_storage.dart clear()
+  5. main.dart                shows the login screen
+
+  No server call. The token itself stays valid until it expires.
+
+
+================================================================================
+4. DASHBOARD (CUSTOMER)                          GET /api/accounts
+================================================================================
+Shows : name, total balance, Transfer and History buttons, each account
+        (type, masked number, balance, status).
+
+  1. dashboard_screen.dart   initState() -> _load()
+  2. account_viewmodel.dart  loadAccounts()
+     account_service.dart    getAccounts()
+     account_repository.dart getAccounts()
+  3. api_client.dart         get() with the token
+  4. AccountController.java  myAccounts()
+  5. AccountService.java     getMyAccounts(email)
+  6. AccountRepository.java  findByCustomerEmail(email)
+  7. account.dart            fromJson() turns the JSON into objects
+
+  Total balance is added up in account_service.dart, totalBalance().
+  Pull down to refresh.
+
+
+================================================================================
+4b. OPEN A NEW ACCOUNT                               POST /api/accounts
+================================================================================
+For a registered customer with no account yet, or wanting another one.
+
+  1. dashboard_screen.dart    Open New Account -> choose Savings or Current
+  2. account_viewmodel.dart   openAccount(type)
+  3. account_service.dart     openAccount()
+  4. account_repository.dart  openAccount() sends only the type
+  5. api_client.dart          post() with the token
+  6. SecurityConfig.java      CUSTOMER only
+  7. AccountController.java   open(), answers 201 Created
+  8. AccountService.java      openAccount(): owner from the token, random
+                              unused 10 digit number, balance 0, ACTIVE
+  9. account_viewmodel.dart   loadAccounts() shows the new account
+
+  The app cannot choose the owner, number, balance or status.
+
+
+================================================================================
+5. ACCOUNT DETAILS
+================================================================================
+Shows : balance, masked number, holder, type, status.
+Buttons : Transfer from this account, Transaction History.
+
+  account_details_screen.dart reads the account from AccountViewModel, which
+  already has it. No new server call, and the balance updates by itself
+  after a transfer.
+
+  The backend also offers GET /api/accounts/{id} and
+  GET /api/accounts/{id}/balance. They work in Swagger; the app does not
+  need them.
+
+
+================================================================================
+6. FUND TRANSFER                                  POST /api/transfers
+================================================================================
+  1. transfer_screen.dart     choose From, type destination number, amount,
+                              description
+  2. account_service.dart     form checks (see below), then a confirm dialog
+  3. account_viewmodel.dart   transfer() disables the button
+     account_service.dart     transfer()
+     account_repository.dart  transfer()
+  4. api_client.dart          post() sends the request with the token
+  5. SecurityConfig.java      CUSTOMER only
+  6. TransferController.java  validates input, takes email from the token
+  7. TransferService.java     transfer(), all in one @Transactional:
+                                a. find the destination account
+                                b. lock both accounts, lower ID first
+                                c. check the rules
+                                d. debit the source, credit the destination
+                                e. save the transaction
+  8. account_viewmodel.dart   loadAccounts() fetches new balances
+  9. transfer_success_screen  shows amount, transaction ID and status
+
+  Checks in the app    : number entered, different from source, amount above
+                         zero, at most 2 decimals, not above the balance
+  Checks on the server : source is yours, destination exists, different
+                         accounts, both ACTIVE, enough balance, valid amount
+
+  If anything fails, no money moves and the message is shown on the form.
+  If there is no answer at all, the app asks you to check your balance.
+
+
+================================================================================
+7. TRANSACTION HISTORY           GET /api/accounts/{id}/transactions
+================================================================================
+  1. dashboard (History button, then pick an account) or account details
+  2. history_screen.dart      initState() -> _load()
+  3. account_viewmodel.dart   loadHistory(accountId)
+     account_service.dart     getHistory()
+     account_repository.dart  getHistory()
+  4. api_client.dart          get()
+  5. AccountController.java   history()
+  6. AccountService.java      getHistory(): checks the account is yours
+  7. BankTransactionRepository.java
+                              sent or received, newest first
+  8. TransactionResponse.java marks each line DEBIT or CREDIT
+
+  Shows : ID, date, description, amount, DEBIT (red) or CREDIT (green),
+          status. One transfer is stored once and seen from both sides.
+
+
+================================================================================
+8. ADMIN                              GET /api/admin/customers
+                                      GET /api/admin/accounts
+                                      GET /api/admin/transactions
+================================================================================
+  1. admin_screen.dart       initState() -> _load()
+  2. admin_viewmodel.dart    loadAll() uses Future.wait to fetch all three
+     admin_service.dart      getCustomers, getAccounts, getTransactions
+     admin_repository.dart   the same three, calling the endpoints
+  3. api_client.dart         get()
+  4. SecurityConfig.java     ADMIN only
+  5. AdminController.java
+  6. AdminService.java       read only lists; passwords are never included
+
+  Three tabs: Customers, Accounts, Transactions. A refresh button reloads.
+
+
+================================================================================
+9. SECURITY AND ERRORS (APPLY TO EVERY FEATURE)
+================================================================================
+  - Every protected request carries: Authorization: Bearer <token>
+  - Spring checks signature and expiry before the controller runs
+  - 401 : no token, bad token or expired -> the app returns to login
+  - 403 : wrong role
+  - 404 : not found, or not yours
+  - 400 : bad input or a broken business rule
+  - GlobalExceptionHandler.java returns errors as {"error": "message"}
+  - The customer's identity always comes from the token, never the request
+
+
+================================================================================
+10. SAMPLE DATA
+================================================================================
+  DataSeeder.java loads this when the database is empty.
+
+  louis@avenir.com  Password@123   1000001001 (50,000), 1000001002 (25,000)
+  chloe@avenir.com  Password@123   1000001003 (75,000)
+  hugo@avenir.com   Password@123   1000001004 (1,00,000, current)
+  emma@avenir.com   Password@123   no account yet
+  lucas@avenir.com  Password@123   no account yet
+  manon@avenir.com  Password@123   no account yet
+  admin@avenir.com  Admin@123      admin
+
+
+================================================================================
+NOT INCLUDED
+================================================================================
+  Registration (optional in the assignment), deposit, withdrawal, closing or
+  blocking accounts, bill payments.
+================================================================================

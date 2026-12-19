@@ -5,6 +5,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:material_ui/material_ui.dart';
 
 String _token() {
   final payload = base64Url
@@ -25,6 +26,10 @@ String _token() {
 void main() {
   testWidgets('a customer with no account opens one', (tester) async {
     FlutterSecureStorage.setMockInitialValues({'jwt_token': _token()});
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.75;
+    addTearDown(tester.view.reset);
+
     final accounts = <Map<String, Object>>[];
 
     await http.runWithClient(
@@ -37,6 +42,9 @@ void main() {
         await tester.pumpAndSettle();
         await tester.tap(find.text('Savings account'));
         await tester.pumpAndSettle();
+        await tester.enterText(find.byType(TextField), 'Password@123');
+        await tester.tap(find.widgetWithText(FilledButton, 'Open'));
+        await tester.pumpAndSettle();
 
         expect(find.text('SAVINGS ACCOUNT'), findsOneWidget);
         expect(find.text('You do not have an account yet.'), findsNothing);
@@ -44,7 +52,10 @@ void main() {
       },
       () => MockClient((request) async {
         if (request.method == 'POST') {
-          expect(jsonDecode(request.body), {'accountType': 'SAVINGS'});
+          expect(jsonDecode(request.body), {
+            'accountType': 'SAVINGS',
+            'password': 'Password@123',
+          });
           accounts.add({
             'accountId': 9,
             'accountNumber': '5550001234',

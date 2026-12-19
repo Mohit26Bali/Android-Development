@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../viewmodels/account_viewmodel.dart';
 import '../theme.dart';
 import '../utils/format.dart';
+import 'cash_screen.dart';
 import 'history_screen.dart';
 import 'transfer_screen.dart';
 
@@ -73,6 +74,41 @@ class AccountDetailsScreen extends StatelessWidget {
                   label: const Text('Transfer from this account'),
                 ),
                 const SizedBox(height: 12),
+                Row(
+                  children: [
+                    Expanded(
+                      child: OutlinedButton.icon(
+                        onPressed: matches.first.status != 'ACTIVE'
+                            ? null
+                            : () => Navigator.of(context).push(
+                                MaterialPageRoute(
+                                  builder: (_) => CashScreen(accountId: accountId),
+                                ),
+                              ),
+                        icon: const Icon(Icons.add_card),
+                        label: const Text('Deposit'),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: OutlinedButton.icon(
+                        onPressed: matches.first.status != 'ACTIVE'
+                            ? null
+                            : () => Navigator.of(context).push(
+                                MaterialPageRoute(
+                                  builder: (_) => CashScreen(
+                                    accountId: accountId,
+                                    startWithWithdraw: true,
+                                  ),
+                                ),
+                              ),
+                        icon: const Icon(Icons.payments_outlined),
+                        label: const Text('Withdraw'),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 12),
                 OutlinedButton.icon(
                   onPressed: () => Navigator.of(context).push(
                     MaterialPageRoute(
@@ -80,7 +116,7 @@ class AccountDetailsScreen extends StatelessWidget {
                     ),
                   ),
                   icon: const Icon(Icons.receipt_long),
-                  label: const Text('Transaction History'),
+                  label: const Text('Statement'),
                 ),
               ],
             ),

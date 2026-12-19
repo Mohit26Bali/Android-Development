@@ -2,6 +2,9 @@ package com.avenir.controller;
 
 import com.avenir.dto.LoginRequest;
 import com.avenir.dto.LoginResponse;
+import com.avenir.dto.RegisterRequest;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import com.avenir.service.AuthService;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -18,6 +21,13 @@ public class AuthController {
 
     public AuthController(AuthService authService) {
         this.authService = authService;
+    }
+
+    // POST /api/auth/register: sign up and get a token
+    @PostMapping("/register")
+    @ResponseStatus(HttpStatus.CREATED)
+    public LoginResponse register(@Valid @RequestBody RegisterRequest request) {
+        return authService.register(request);
     }
 
     // POST /api/auth/login. @Valid runs the checks in LoginRequest

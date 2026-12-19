@@ -4,10 +4,24 @@ import 'package:provider/provider.dart';
 import '../models/account.dart';
 import '../viewmodels/account_viewmodel.dart';
 import '../viewmodels/auth_viewmodel.dart';
+import '../viewmodels/notification_viewmodel.dart';
 import '../theme.dart';
 import '../utils/format.dart';
 import 'account_details_screen.dart';
+import 'beneficiaries_screen.dart';
+import '../widgets/password_dialog.dart';
+import 'goals_screen.dart';
+import 'pay_bill_screen.dart';
+import 'service_hub_screen.dart';
+import '../widgets/profile_button.dart';
+import '../widgets/promo_carousel.dart';
+import 'cards_screen.dart';
+import 'cash_screen.dart';
+import 'insights_screen.dart';
+import 'deposits_screen.dart';
+import 'loans_screen.dart';
 import 'history_screen.dart';
+import 'notifications_screen.dart';
 import 'transfer_screen.dart';
 
 /// The customer's home: their name and accounts.
@@ -32,13 +46,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
     final accounts = context.read<AccountViewModel>();
     final auth = context.read<AuthViewModel>();
 
+    context.read<NotificationViewModel>().load(); // the bell's badge
     await accounts.loadAccounts();
     if (accounts.sessionExpired) await auth.logout();
-  }
-
-  Future<void> _logout() async {
-    context.read<AccountViewModel>().clear();
-    await context.read<AuthViewModel>().logout();
   }
 
   // Ask which type, create it on the server, then say how it went
@@ -70,11 +80,22 @@ class _DashboardScreenState extends State<DashboardScreen> {
     );
     if (type == null || !mounted) return;
 
+    // Opening an account needs the password again
+    final password = await showDialog<String>(
+      context: context,
+      builder: (_) => PasswordDialog(
+        title: 'Open a ${type.toLowerCase()} account',
+        message: 'Type your password to confirm.',
+        actionLabel: 'Open',
+      ),
+    );
+    if (password == null || !mounted) return;
+
     final accounts = context.read<AccountViewModel>();
     final auth = context.read<AuthViewModel>();
     final messenger = ScaffoldMessenger.of(context);
 
-    final failure = await accounts.openAccount(type);
+    final failure = await accounts.openAccount(type, password);
     if (accounts.sessionExpired) {
       await auth.logout();
       return;
@@ -117,20 +138,209 @@ class _DashboardScreenState extends State<DashboardScreen> {
     );
   }
 
+  // ---- services that hold sub-services open a page of choices first ----
+
+  void _hub(String title, String intro, List<SubService> items) {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => ServiceHubScreen(title: title, intro: intro, items: items),
+      ),
+    );
+  }
+
+  void _push(Widget screen) => Navigator.of(context).push(
+    MaterialPageRoute(builder: (_) => screen),
+  );
+
+  void _transferHub() => _hub(
+    'Transfer money',
+    'Where is the money going?',
+    [
+      SubService(
+        title: 'To a saved payee',
+        subtitle: 'Pick someone you have paid before',
+        image: 'assets/promo/transfer_payee.jpg',
+        onTap: () => _push(const BeneficiariesScreen()),
+      ),
+      SubService(
+        title: 'To a new account',
+        subtitle: 'Type the account number yourself',
+        image: 'assets/promo/transfer_new.jpg',
+        onTap: () => _push(const TransferScreen()),
+      ),
+      SubService(
+        title: 'Between my accounts',
+        subtitle: 'Move money from one of your accounts to another',
+        image: 'assets/promo/transfer_own.jpg',
+        onTap: () {
+          if (context.read<AccountViewModel>().activeAccounts.length < 2) {
+            ScaffoldMessenger.of(context)
+              ..hideCurrentSnackBar()
+              ..showSnackBar(
+                const SnackBar(content: Text('You need two active accounts for this')),
+              );
+            return;
+          }
+          _push(const TransferScreen(ownAccountsOnly: true));
+        },
+      ),
+    ],
+  );
+
+  void _cashHub() => _hub(
+    'Deposit & Withdraw',
+    'Add money to an account, or take cash out.',
+    [
+      SubService(
+        title: 'Deposit money',
+        subtitle: 'Add up to 100,000 at a time',
+        image: 'assets/promo/cash_deposit.jpg',
+        onTap: () => _push(const CashScreen()),
+      ),
+      SubService(
+        title: 'Withdraw cash',
+        subtitle: 'Needs your password',
+        image: 'assets/promo/cash_withdraw.jpg',
+        onTap: () => _push(const CashScreen(startWithWithdraw: true)),
+      ),
+    ],
+  );
+
+  void _loansHub() => _hub(
+    'Choose a loan',
+    'Every kind of loan has its own rate and time to pay.',
+    [
+      SubService(
+        title: 'Personal loan',
+        subtitle: 'For anything you need. Quick and simple.',
+        image: 'assets/promo/loan_personal.jpg',
+        onTap: () => _push(const LoansScreen(initialType: 'PERSONAL')),
+      ),
+      SubService(
+        title: 'Home loan',
+        subtitle: 'Buy, build or fix a home. Up to 20 years.',
+        image: 'assets/promo/loan_home.jpg',
+        onTap: () => _push(const LoansScreen(initialType: 'HOME')),
+      ),
+      SubService(
+        title: 'Car loan',
+        subtitle: 'Drive away today and pay over up to 7 years.',
+        image: 'assets/promo/loan_car.jpg',
+        onTap: () => _push(const LoansScreen(initialType: 'CAR')),
+      ),
+      SubService(
+        title: 'Education loan',
+        subtitle: 'Fees and living costs, at our lowest rate.',
+        image: 'assets/promo/loan_education.jpg',
+        onTap: () => _push(const LoansScreen(initialType: 'EDUCATION')),
+      ),
+    ],
+  );
+
+  void _billsHub() => _hub(
+    'Pay bills',
+    'Choose the bill you want to pay.',
+    [
+      for (final b in const [
+        ('ELECTRICITY', 'Electricity', 'Spark Power, City Grid', 'bill_electricity'),
+        ('WATER', 'Water', 'AquaCity, Hydro Board', 'bill_water'),
+        ('MOBILE', 'Mobile recharge', 'Zephyr Mobile, Nova Telecom', 'bill_mobile'),
+        ('INTERNET', 'Internet', 'FiberLink, SkyNet', 'bill_internet'),
+        ('TV', 'TV and streaming', 'StreamBox, CableOne', 'bill_tv'),
+      ])
+        SubService(
+          title: b.$2,
+          subtitle: b.$3,
+          image: 'assets/promo/${b.$4}.jpg',
+          onTap: () => _push(PayBillScreen(categoryKey: b.$1)),
+        ),
+    ],
+  );
+
+  // The sliding cards: each one opens the feature it talks about
+  List<PromoItem> _promos() {
+    void open(Widget screen) => Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => screen),
+    );
+
+    return [
+      PromoItem(
+        title: 'Earn up to 7.5% on a fixed deposit',
+        subtitle: 'Lock money away for 6 to 36 months',
+        icon: Icons.savings_outlined,
+        image: 'assets/promo/deposit.jpg',
+        colors: const [Color(0xFF0F766E), Color(0xFF064E3B)],
+        onTap: () => open(const DepositsScreen()),
+      ),
+      PromoItem(
+        title: 'Need cash? Borrow up to 100,000',
+        subtitle: 'See your monthly installment first',
+        icon: Icons.request_quote_outlined,
+        image: 'assets/promo/loan.jpg',
+        colors: const [Color(0xFF7C3AED), Color(0xFF3B0764)],
+        onTap: _loansHub,
+      ),
+      PromoItem(
+        title: 'Pay your bills without queues',
+        subtitle: 'Electricity, water, mobile, internet and TV',
+        icon: Icons.receipt_long_outlined,
+        image: 'assets/promo/bills.jpg',
+        colors: const [Color(0xFF0E7490), Color(0xFF164E63)],
+        onTap: _billsHub,
+      ),
+      PromoItem(
+        title: 'Saving for something special?',
+        subtitle: 'Set a goal and watch it fill up',
+        icon: Icons.flag_outlined,
+        image: 'assets/promo/goals.jpg',
+        colors: const [Color(0xFFBE185D), Color(0xFF831843)],
+        onTap: () => open(const GoalsScreen()),
+      ),
+      PromoItem(
+        title: 'Freeze your card in one tap',
+        subtitle: 'Set daily limits and switch off online payments',
+        icon: Icons.credit_card,
+        image: 'assets/promo/card.jpg',
+        colors: const [Color(0xFF1D4ED8), Color(0xFF1E3A8A)],
+        onTap: () => open(const CardsScreen()),
+      ),
+      PromoItem(
+        title: 'See where your money goes',
+        subtitle: 'Charts of the last six months',
+        icon: Icons.insights_outlined,
+        image: 'assets/promo/insights.jpg',
+        colors: const [Color(0xFFB45309), Color(0xFF78350F)],
+        onTap: () => open(const InsightsScreen()),
+      ),
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
     final user = context.watch<AuthViewModel>().user;
     final viewModel = context.watch<AccountViewModel>();
+    final unread = context.watch<NotificationViewModel>().unread;
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Avenir Bank'),
+        // The logo replaces the plain title
+        title: Image.asset('assets/logo_banner.png', height: 40),
+        centerTitle: false,
         actions: [
           IconButton(
-            tooltip: 'Logout',
-            onPressed: _logout,
-            icon: const Icon(Icons.logout),
+            tooltip: 'Notifications',
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => const NotificationsScreen(),
+              ),
+            ),
+            icon: Badge(
+              isLabelVisible: unread > 0,
+              label: Text('$unread'),
+              child: const Icon(Icons.notifications_outlined),
+            ),
           ),
+          const ProfileButton(),
         ],
       ),
       body: RefreshIndicator(
@@ -149,20 +359,68 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 count: viewModel.accounts.length,
               ),
               const SizedBox(height: 12),
+              PromoCarousel(items: _promos()),
+              const SizedBox(height: 12),
               Row(
                 children: [
                   _QuickAction(
                     icon: Icons.swap_horiz,
                     label: 'Transfer',
+                    onTap: _transferHub,
+                  ),
+                  const SizedBox(width: 8),
+                  _QuickAction(
+                    icon: Icons.account_balance_wallet_outlined,
+                    label: 'Cash',
+                    onTap: _cashHub,
+                  ),
+                  const SizedBox(width: 8),
+                  _QuickAction(
+                    icon: Icons.groups_outlined,
+                    label: 'Payees',
                     onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute(builder: (_) => const TransferScreen()),
+                      MaterialPageRoute(
+                        builder: (_) => const BeneficiariesScreen(),
+                      ),
                     ),
                   ),
-                  const SizedBox(width: 12),
+                  const SizedBox(width: 8),
                   _QuickAction(
                     icon: Icons.receipt_long,
                     label: 'History',
                     onTap: () => _openHistory(viewModel.accounts),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  _QuickAction(
+                    icon: Icons.savings_outlined,
+                    label: 'Deposits',
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute(builder: (_) => const DepositsScreen()),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  _QuickAction(
+                    icon: Icons.request_quote_outlined,
+                    label: 'Loans',
+                    onTap: _loansHub,
+                  ),
+                  const SizedBox(width: 8),
+                  _QuickAction(
+                    icon: Icons.receipt_outlined,
+                    label: 'Bills',
+                    onTap: _billsHub,
+                  ),
+                  const SizedBox(width: 8),
+                  _QuickAction(
+                    icon: Icons.flag_outlined,
+                    label: 'Goals',
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute(builder: (_) => const GoalsScreen()),
+                    ),
                   ),
                 ],
               ),

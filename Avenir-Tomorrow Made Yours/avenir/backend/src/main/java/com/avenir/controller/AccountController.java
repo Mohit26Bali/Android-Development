@@ -2,6 +2,11 @@ package com.avenir.controller;
 
 import com.avenir.dto.AccountResponse;
 import com.avenir.dto.BalanceResponse;
+import com.avenir.dto.CashRequest;
+import com.avenir.service.CashService;
+import java.time.LocalDate;
+import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.web.bind.annotation.RequestParam;
 import com.avenir.dto.OpenAccountRequest;
 import com.avenir.dto.TransactionResponse;
 import com.avenir.service.AccountService;
@@ -28,7 +33,10 @@ public class AccountController {
 
     private final AccountService accountService;
 
-    public AccountController(AccountService accountService) {
+    private final CashService cashService;
+
+    public AccountController(AccountService accountService, CashService cashService) {
+        this.cashService = cashService;
         this.accountService = accountService;
     }
 
@@ -44,7 +52,7 @@ public class AccountController {
     public AccountResponse open(Authentication authentication,
                                 @Valid @RequestBody OpenAccountRequest request) {
         return accountService.openAccount(
-                authentication.getName(), request.accountType());
+                authentication.getName(), request.accountType(), request.password());
     }
 
     // GET /api/accounts/{id}
@@ -63,8 +71,29 @@ public class AccountController {
 
     // GET /api/accounts/{id}/transactions
     @GetMapping("/{id}/transactions")
+    // Optional filters: ?type=CREDIT|DEBIT &from=2026-12-01 &to=2026-12-31 &q=rent
     public List<TransactionResponse> history(Authentication authentication,
-                                             @PathVariable Long id) {
-        return accountService.getHistory(authentication.getName(), id);
+                                             @PathVariable Long id,
+                                             @RequestParam(required = false) String type,
+                                             @RequestParam(required = false)
+                                             @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
+                                             @RequestParam(required = false)
+                                             @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to,
+                                             @RequestParam(required = false) String q) {
+        return accountService.getHistory(authentication.getName(), id, type, from, to, q);
+    }
+
+    // POST /api/accounts/{id}/deposit : add money
+    @PostMapping("/{id}/deposit")
+    public TransactionResponse deposit(Authentication authentication, @PathVariable Long id,
+                                       @Valid @RequestBody CashRequest request) {
+        return cashService.deposit(authentication.getName(), id, request);
+    }
+
+    // POST /api/accounts/{id}/withdraw : take money out (needs the password)
+    @PostMapping("/{id}/withdraw")
+    public TransactionResponse withdraw(Authentication authentication, @PathVariable Long id,
+                                        @Valid @RequestBody CashRequest request) {
+        return cashService.withdraw(authentication.getName(), id, request);
     }
 }

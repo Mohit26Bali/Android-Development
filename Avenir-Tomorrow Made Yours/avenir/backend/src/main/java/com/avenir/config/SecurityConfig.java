@@ -23,11 +23,13 @@ public class SecurityConfig {
             .csrf(AbstractHttpConfigurer::disable)
             .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/api/auth/login").permitAll()
+                .requestMatchers("/api/auth/login", "/api/auth/register").permitAll()
                 .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
                 .requestMatchers("/error").permitAll()
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
-                .requestMatchers("/api/accounts/**", "/api/transfers/**").hasRole("CUSTOMER")
+                .requestMatchers("/api/accounts/**", "/api/transfers/**", "/api/beneficiaries/**",
+                        "/api/notifications/**", "/api/cards/**", "/api/insights/**",
+                        "/api/deposits/**", "/api/loans/**", "/api/bills/**", "/api/goals/**", "/api/support/**").hasRole("CUSTOMER")
                 .anyRequest().authenticated())
             // Check the "Authorization: Bearer <token>" header
             .oauth2ResourceServer(o -> o.jwt(

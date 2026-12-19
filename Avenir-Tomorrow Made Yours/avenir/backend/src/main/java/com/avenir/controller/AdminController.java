@@ -2,7 +2,10 @@ package com.avenir.controller;
 
 import com.avenir.dto.AccountResponse;
 import com.avenir.dto.AdminTransactionResponse;
+import com.avenir.dto.AdminSummaryResponse;
 import com.avenir.dto.CustomerResponse;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import com.avenir.service.AdminService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -31,6 +34,23 @@ public class AdminController {
     @GetMapping("/accounts")
     public List<AccountResponse> accounts() {
         return adminService.getAccounts();
+    }
+
+    // GET /api/admin/summary
+    @GetMapping("/summary")
+    public AdminSummaryResponse summary() {
+        return adminService.getSummary();
+    }
+
+    // POST /api/admin/accounts/{id}/block and /unblock
+    @PostMapping("/accounts/{id}/block")
+    public AccountResponse block(@PathVariable Long id) {
+        return adminService.setBlocked(id, true);
+    }
+
+    @PostMapping("/accounts/{id}/unblock")
+    public AccountResponse unblock(@PathVariable Long id) {
+        return adminService.setBlocked(id, false);
     }
 
     // GET /api/admin/transactions

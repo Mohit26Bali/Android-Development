@@ -55,14 +55,14 @@ class AccountViewModel extends ChangeNotifier {
 
   /// Opens a new account, then reloads the list. Returns null on success,
   /// otherwise the message to show.
-  Future<String?> openAccount(String accountType) async {
+  Future<String?> openAccount(String accountType, String password) async {
     isOpening = true;
     sessionExpired = false;
     notifyListeners();
 
     String? failure;
     try {
-      await _service.openAccount(accountType);
+      await _service.openAccount(accountType, password);
     } on ApiException catch (e) {
       failure = e.message;
       sessionExpired = e.statusCode == 401;
@@ -76,7 +76,13 @@ class AccountViewModel extends ChangeNotifier {
   }
 
   /// Loads the transactions of one account.
-  Future<void> loadHistory(int accountId) async {
+  Future<void> loadHistory(
+    int accountId, {
+    String? type,
+    DateTime? from,
+    DateTime? to,
+    String? search,
+  }) async {
     history = []; // never show another account's lines while loading
     isHistoryLoading = true;
     historyError = null;
@@ -84,7 +90,13 @@ class AccountViewModel extends ChangeNotifier {
     notifyListeners();
 
     try {
-      history = await _service.getHistory(accountId);
+      history = await _service.getHistory(
+        accountId,
+        type: type,
+        from: from,
+        to: to,
+        search: search,
+      );
     } on ApiException catch (e) {
       historyError = e.message;
       sessionExpired = e.statusCode == 401;
@@ -101,6 +113,7 @@ class AccountViewModel extends ChangeNotifier {
     required String toAccountNumber,
     required String amount,
     required String description,
+    required String password,
   }) async {
     isTransferring = true;
     transferError = null;
@@ -113,6 +126,7 @@ class AccountViewModel extends ChangeNotifier {
         toAccountNumber: toAccountNumber,
         amount: amount,
         description: description,
+        password: password,
       );
     } on ApiException catch (e) {
       sessionExpired = e.statusCode == 401;
@@ -124,6 +138,40 @@ class AccountViewModel extends ChangeNotifier {
 
     if (result != null) await loadAccounts();
     return result;
+  }
+
+  String? checkPositiveAmount(String? value) => _service.checkPositiveAmount(value);
+
+  /// Adds or takes out money, then reloads the balances.
+  /// Returns null on success, otherwise the message to show.
+  Future<String?> moveCash({
+    required bool deposit,
+    required int accountId,
+    required String amount,
+    required String description,
+    required String password,
+  }) async {
+    isTransferring = true;
+    sessionExpired = false;
+    notifyListeners();
+
+    String? failure;
+    try {
+      if (deposit) {
+        await _service.deposit(accountId, amount, description);
+      } else {
+        await _service.withdraw(accountId, amount, description, password);
+      }
+    } on ApiException catch (e) {
+      failure = e.message;
+      sessionExpired = e.statusCode == 401;
+    }
+
+    isTransferring = false;
+    notifyListeners();
+
+    if (failure == null) await loadAccounts();
+    return failure;
   }
 
   void clearTransferError() {
