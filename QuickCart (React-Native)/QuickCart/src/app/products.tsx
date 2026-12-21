@@ -17,6 +17,7 @@ import ProductCard from "../components/ProductCard";
 import { SessionExpiredError } from "../services/api";
 import { addCartItem, getCart } from "../services/cartService";
 import { deleteProduct, getProducts } from "../services/productService";
+import { registerDevicePushToken } from "../services/pushTokenService";
 import { endSession } from "../services/session";
 import { getUser, type SavedUser } from "../services/tokenService";
 
@@ -130,6 +131,14 @@ export default function HomeScreen() {
       refreshCount();
     }, [isCustomer]),
   );
+
+  // A customer's phone tells the backend where to send order notifications.
+  // This also covers fingerprint unlock, which never goes through login.
+  useEffect(() => {
+    if (isCustomer) {
+      registerDevicePushToken();
+    }
+  }, [isCustomer]);
 
   // Load saved user profile
   useEffect(() => {
@@ -297,6 +306,16 @@ export default function HomeScreen() {
               label="Orders"
               onPress={() => router.push("/orders" as never)}
             />
+            <ActionItem
+              icon="📊"
+              label="Analytics"
+              onPress={() => router.push("/analytics" as never)}
+            />
+            <ActionItem
+              icon="🔔"
+              label="Notify"
+              onPress={() => router.push("/notification-test" as never)}
+            />
           </View>
         )}
 
@@ -306,6 +325,11 @@ export default function HomeScreen() {
               icon="⚙️"
               label="Admin Orders"
               onPress={() => router.push("/admin-orders" as never)}
+            />
+            <ActionItem
+              icon="📊"
+              label="Analytics"
+              onPress={() => router.push("/admin-analytics" as never)}
             />
           </View>
         )}

@@ -44,3 +44,7 @@ example
 
 # Local tool settings
 .claude/
+
+# Firebase config (project keys): never commit
+google-services.json
+GoogleService-Info.plist

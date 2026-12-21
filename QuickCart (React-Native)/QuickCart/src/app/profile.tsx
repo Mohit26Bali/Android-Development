@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 import {
   ActivityIndicator,
@@ -6,20 +6,29 @@ import {
   Pressable,
   ScrollView,
   StyleSheet,
+  Switch,
   Text,
   TextInput,
   View,
 } from "react-native";
 
-import { router, useFocusEffect } from "expo-router";
+import { router } from "expo-router";
 
 import {
   getCustomerProfile,
   updateCustomerProfile,
   type CustomerProfile,
-} from "@/services/customerService";
-import { getAddresses } from "@/services/addressService";
-import type { Address } from "@/types/address";
+} from "../services/customerService";
+
+import {
+  authenticateWithBiometrics,
+  getBiometricStatus,
+} from "../services/biometricService";
+
+import {
+  isBiometricEnabled,
+  setBiometricEnabled,
+} from "../services/biometricPreference";
 
 export default function ProfileScreen() {
   const [profile, setProfile] = useState<CustomerProfile | null>(null);
@@ -27,27 +36,29 @@ export default function ProfileScreen() {
   const [name, setName] = useState("");
   const [phoneNumber, setPhoneNumber] = useState("");
 
-  // The default delivery address, from the saved-addresses list.
-  // undefined = still loading, null = the customer has none yet.
-  const [defaultAddress, setDefaultAddress] = useState<
-    Address | null | undefined
-  >(undefined);
-
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [biometricLoading, setBiometricLoading] = useState(false);
+
+  const [biometricEnabled, setBiometricEnabledState] = useState(false);
+
   const [error, setError] = useState<string | null>(null);
 
-  // Load customer profile from backend
+  // Load customer profile and biometric preference
   async function loadProfile() {
     try {
       setLoading(true);
       setError(null);
 
-      const data = await getCustomerProfile();
+      const [data, biometricPreference] = await Promise.all([
+        getCustomerProfile(),
+        isBiometricEnabled(),
+      ]);
 
       setProfile(data);
       setName(data.name);
       setPhoneNumber(data.phoneNumber ?? "");
+      setBiometricEnabledState(biometricPreference);
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Unable to load customer profile.",
@@ -61,23 +72,60 @@ export default function ProfileScreen() {
     loadProfile();
   }, []);
 
-  // Read the default address every time this screen comes into view, so a
-  // change made on the Addresses screen shows here when you come back
-  useFocusEffect(
-    useCallback(() => {
-      async function loadDefaultAddress() {
-        try {
-          const list = await getAddresses();
-          setDefaultAddress(list.find((a) => a.defaultAddress) ?? null);
-        } catch {
-          // The rest of the profile still works without it
-          setDefaultAddress(null);
-        }
-      }
+  // Enable or disable biometric unlock
+  async function handleBiometricToggle(value: boolean) {
+    if (biometricLoading) {
+      return;
+    }
 
-      loadDefaultAddress();
-    }, []),
-  );
+    try {
+      setBiometricLoading(true);
+
+      if (value) {
+        const status = await getBiometricStatus();
+
+        if (!status.biometricAvailable) {
+          Alert.alert("Biometrics Unavailable", status.message);
+          return;
+        }
+
+        const authenticated = await authenticateWithBiometrics();
+
+        if (!authenticated) {
+          Alert.alert(
+            "Authentication Failed",
+            "Biometric verification was unsuccessful. Biometric unlock has not been enabled.",
+          );
+          return;
+        }
+
+        await setBiometricEnabled(true);
+        setBiometricEnabledState(true);
+
+        Alert.alert(
+          "Success",
+          "Biometric unlock has been enabled for QuickCart.",
+        );
+      } else {
+        await setBiometricEnabled(false);
+        setBiometricEnabledState(false);
+
+        Alert.alert(
+          "Biometric Unlock Disabled",
+          "You can continue using QuickCart with your normal login session.",
+        );
+      }
+    } catch (err) {
+      Alert.alert(
+        "Biometric Settings Error",
+        err instanceof Error
+          ? err.message
+          : "Unable to update biometric settings.",
+      );
+    } finally {
+      setBiometricLoading(false);
+    }
+  }
 
   // Validate and update customer profile
   async function handleSave() {
@@ -169,7 +217,7 @@ export default function ProfileScreen() {
       <Pressable
         style={styles.homeButton}
         onPress={() => router.replace("/products")}
-        disabled={saving}
+        disabled={saving || biometricLoading}
       >
         <Text style={styles.buttonText}>← Back to Products</Text>
       </Pressable>
@@ -219,55 +267,48 @@ export default function ProfileScreen() {
         editable={!saving}
       />
 
-      {/* Default delivery address: read only. It is managed on the Addresses screen */}
-      <Text style={styles.label}>Default Delivery Address</Text>
+      {/* Biometric Unlock */}
+      <View style={styles.biometricCard}>
+        <View style={styles.biometricHeader}>
+          <View style={styles.biometricTextContainer}>
+            <Text style={styles.biometricHeading}>Biometric Unlock 🔐</Text>
 
-      <View style={styles.addressCard}>
-        {defaultAddress === undefined ? (
-          <Text style={styles.helperText}>Loading...</Text>
-        ) : defaultAddress === null ? (
-          <Text style={styles.addressEmpty}>
-            You have not saved a delivery address yet.
-          </Text>
-        ) : (
-          <>
-            <Text style={styles.addressName}>
-              {defaultAddress.recipientName} · {defaultAddress.addressType}
+            <Text style={styles.biometricDescription}>
+              Use your fingerprint or Face ID to unlock QuickCart.
             </Text>
-            <Text style={styles.addressLine}>
-              {defaultAddress.addressLine1}
+          </View>
+
+          <Switch
+            value={biometricEnabled}
+            onValueChange={handleBiometricToggle}
+            disabled={biometricLoading || saving}
+            trackColor={{
+              false: "#cccccc",
+              true: "#80cbc4",
+            }}
+            thumbColor={biometricEnabled ? "#00796b" : "#f4f3f4"}
+          />
+        </View>
+
+        {biometricLoading && (
+          <View style={styles.biometricStatus}>
+            <ActivityIndicator size="small" color="#00796b" />
+            <Text style={styles.helperText}>
+              Verifying biometric settings...
             </Text>
-            {defaultAddress.addressLine2 ? (
-              <Text style={styles.addressLine}>
-                {defaultAddress.addressLine2}
-              </Text>
-            ) : null}
-            <Text style={styles.addressLine}>
-              {defaultAddress.city}, {defaultAddress.state}{" "}
-              {defaultAddress.pinCode}
-            </Text>
-            <Text style={styles.addressLine}>
-              Phone: {defaultAddress.phoneNumber}
-            </Text>
-          </>
+          </View>
         )}
 
-        <Pressable
-          style={styles.manageButton}
-          onPress={() => router.push("/addresses" as never)}
-          disabled={saving}
-        >
-          <Text style={styles.manageText}>
-            {defaultAddress ? "Manage addresses →" : "Add an address →"}
-          </Text>
-        </Pressable>
+        <Text style={styles.biometricStatusText}>
+          Status: {biometricEnabled ? "Enabled" : "Disabled"}
+        </Text>
       </View>
 
       {/* Save Button */}
       <Pressable
         style={[styles.saveButton, saving && styles.disabledButton]}
         onPress={handleSave}
-        disabled={saving}
+        disabled={saving || biometricLoading}
       >
         <Text style={styles.buttonText}>
           {saving ? "Saving..." : "Save Changes"}
@@ -281,7 +322,7 @@ export default function ProfileScreen() {
           setName(profile.name);
           setPhoneNumber(profile.phoneNumber ?? "");
         }}
-        disabled={saving}
+        disabled={saving || biometricLoading}
       >
         <Text style={styles.cancelText}>Reset Changes</Text>
       </Pressable>
@@ -331,35 +372,6 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     padding: 13,
     fontSize: 16,
-  },
-  addressCard: {
-    backgroundColor: "#ffffff",
-    borderWidth: 1,
-    borderColor: "#b2dfdb",
-    borderRadius: 8,
-    padding: 14,
-  },
-  addressName: {
-    fontSize: 16,
-    fontWeight: "bold",
-    color: "#00695c",
-    marginBottom: 4,
-  },
-  addressLine: {
-    fontSize: 15,
-    color: "#333333",
-    lineHeight: 21,
-  },
-  addressEmpty: {
-    color: "#777777",
-  },
-  manageButton: {
-    alignSelf: "flex-end",
-    marginTop: 10,
-  },
-  manageText: {
-    color: "#00796b",
-    fontWeight: "bold",
   },
   readOnlyInput: {
     backgroundColor: "#eaeaea",
@@ -417,5 +429,44 @@ const styles = StyleSheet.create({
   },
   disabledButton: {
     opacity: 0.5,
+  },
+  biometricCard: {
+    backgroundColor: "#ffffff",
+    padding: 16,
+    borderRadius: 10,
+    marginTop: 25,
+    borderWidth: 1,
+    borderColor: "#dddddd",
+  },
+  biometricHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+  },
+  biometricTextContainer: {
+    flex: 1,
+    paddingRight: 10,
+  },
+  biometricHeading: {
+    fontSize: 17,
+    fontWeight: "bold",
+    color: "#00695c",
+  },
+  biometricDescription: {
+    fontSize: 13,
+    color: "#666666",
+    marginTop: 6,
+    lineHeight: 19,
+  },
+  biometricStatus: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+    marginTop: 12,
+  },
+  biometricStatusText: {
+    marginTop: 12,
+    fontSize: 13,
+    color: "#555555",
   },
 });

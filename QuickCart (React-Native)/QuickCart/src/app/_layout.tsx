@@ -3,6 +3,9 @@ import { Stack } from "expo-router";
 // Every screen is registered INSIDE the <Stack>. A Stack.Screen placed outside it
 // crashes the app with "The name prop on the Screen component may only be used
 // when it is inside a Layout route".
+//
+// The startup check (login or fingerprint) is NOT here. It lives in index.tsx,
+// the first screen, where the navigator is already running.
 export default function RootLayout() {
   return (
     <Stack>
@@ -12,6 +15,15 @@ export default function RootLayout() {
           title: "Login",
           headerShown: false,
         }}
+      />
+
+      <Stack.Screen
+        name="biometric-unlock"
+        options={{ title: "Biometric Unlock", headerShown: false }}
+      />
+      <Stack.Screen
+        name="notification-test"
+        options={{ title: "Notification Test" }}
       />
 
       <Stack.Screen
@@ -103,6 +115,16 @@ export default function RootLayout() {
       <Stack.Screen
         name="addresses"
         options={{ title: "My Addresses", headerShown: false }}
+      />
+
+      <Stack.Screen
+        name="analytics"
+        options={{ title: "My Analytics", headerShown: false }}
+      />
+
+      <Stack.Screen
+        name="admin-analytics"
+        options={{ title: "Admin Analytics", headerShown: false }}
       />
     </Stack>
   );
