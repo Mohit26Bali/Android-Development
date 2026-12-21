@@ -21,7 +21,7 @@ export async function registerForPushNotifications(): Promise<string> {
         name: "QuickCart Notifications",
         importance: Notifications.AndroidImportance.MAX,
         vibrationPattern: [0, 250, 250, 250],
-        lightColor: "#208AEF",
+        lightColor: "#00796b",
       });
     }
 
@@ -33,8 +33,7 @@ export async function registerForPushNotifications(): Promise<string> {
 
     // Request permission if not already granted.
     if (existingStatus !== "granted") {
-      const { status } =
-        await Notifications.requestPermissionsAsync();
+      const { status } = await Notifications.requestPermissionsAsync();
 
       finalStatus = status;
     }
@@ -58,8 +57,6 @@ export async function registerForPushNotifications(): Promise<string> {
         projectId,
       })
     ).data;
-
-    console.log("QuickCart Expo Push Token:", token);
 
     return token;
   } catch (error) {

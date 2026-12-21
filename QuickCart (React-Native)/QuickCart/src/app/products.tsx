@@ -19,6 +19,7 @@ import { addCartItem, getCart } from "../services/cartService";
 import { deleteProduct, getProducts } from "../services/productService";
 import { registerDevicePushToken } from "../services/pushTokenService";
 import { endSession } from "../services/session";
+import { useOpenOrderFromNotification } from "../services/useOpenOrderFromNotification";
 import { getUser, type SavedUser } from "../services/tokenService";
 
 import type { Product } from "../types/product";
@@ -131,6 +132,9 @@ export default function HomeScreen() {
       refreshCount();
     }, [isCustomer]),
   );
+
+  // Tapping an order notification opens that order
+  useOpenOrderFromNotification(isCustomer);
 
   // A customer's phone tells the backend where to send order notifications.
   // This also covers fingerprint unlock, which never goes through login.
@@ -310,11 +314,6 @@ export default function HomeScreen() {
               icon="📊"
               label="Analytics"
               onPress={() => router.push("/analytics" as never)}
-            />
-            <ActionItem
-              icon="🔔"
-              label="Notify"
-              onPress={() => router.push("/notification-test" as never)}
             />
           </View>
         )}

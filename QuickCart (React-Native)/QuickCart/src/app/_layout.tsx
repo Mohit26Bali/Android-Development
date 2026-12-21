@@ -21,10 +21,6 @@ export default function RootLayout() {
         name="biometric-unlock"
         options={{ title: "Biometric Unlock", headerShown: false }}
       />
-      <Stack.Screen
-        name="notification-test"
-        options={{ title: "Notification Test" }}
-      />
 
       <Stack.Screen
         name="products"
