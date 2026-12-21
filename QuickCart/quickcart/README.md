@@ -1,7 +1,9 @@
 # QuickCart
 
 QuickCart is a Flutter shopping application with a Spring Boot REST API and a
-MySQL database.
+MySQL database. The same API also serves the React Native app in
+`QuickCart (React-Native)/QuickCart/` (see its
+[README](../../QuickCart%20(React-Native)/QuickCart/README.md)).
 
 ## Features
 
@@ -11,6 +13,12 @@ MySQL database.
   cart.
 - Checkout, order history, and individual order details.
 - Admin product management and order status management.
+- Also in the API, and used by the React Native app: customer profile and
+  delivery addresses.
+- Analytics for customers (spending by category, order trend, monthly spending)
+  and for admins (order statistics and revenue).
+- Push notifications: the backend tells a customer's phone when an order is
+  placed, confirmed, shipped, delivered or cancelled.
 
 ## Project layout
 
@@ -29,7 +37,8 @@ android/, ios/, web/    Flutter platform projects
 
 ## Run the backend
 
-The backend runs on port `8080` by default. It requires a MySQL database and a
+The backend runs on port `8080` by default; set the `PORT` environment variable
+to use another port. It requires a MySQL database and a
 Base64-encoded JWT signing secret that decodes to at least 32 bytes. Configure
 these values in PowerShell before starting the server; do not commit real
 credentials or signing secrets.
@@ -90,5 +99,25 @@ flutter test
 - Customer cart: `/api/cart`
 - Customer orders: `/api/orders`
 - Admin order management: `/api/admin/orders`
+- Customer profile and addresses: `/api/customers/profile`,
+  `/api/customers/addresses`
+- Customer analytics: `/api/analytics/customer/category-spending`,
+  `/api/analytics/customer/order-trend?period=DAILY|WEEKLY|MONTHLY`,
+  `/api/analytics/customer/monthly-spending`
+- Admin analytics: `/api/analytics/admin/order-stats?period=...`,
+  `/api/analytics/admin/revenue`
+- Push tokens (customers): `POST` and `DELETE` on
+  `/api/customers/me/push-tokens`
 
 Protected endpoints require the JWT returned by login or registration.
+
+## Push notifications
+
+A customer's app registers its Expo push token with
+`POST /api/customers/me/push-tokens` (stored in the `customer_push_tokens`
+table). When an order is placed, or an admin changes its status, the backend
+sends a message to the customer's active tokens through the Expo push service
+(`https://exp.host/--/api/v2/push/send`, configurable with
+`app.push.expo-url`). The message is sent only after the database change is
+saved, on a separate thread, and a failed push never fails the order. No
+Firebase key is stored in the backend; it is uploaded to Expo (EAS).

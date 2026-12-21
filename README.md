@@ -8,7 +8,7 @@ REST API and **MySQL** database.
 | Project | What it is | Backend port |
 | --- | --- | --- |
 | [Avenir Bank](#avenir-bank) | Mobile banking: accounts, fund transfers, transaction history | `9090` |
-| [QuickCart](#quickcart) | Shopping: products, cart, orders | `8080` |
+| [QuickCart](#quickcart) | Shopping: products, cart, orders, analytics, push notifications (Flutter and React Native apps) | `8080` |
 
 ---
 
@@ -158,10 +158,14 @@ currently has a startup test only.
 
 ## QuickCart
 
-A Flutter shopping app backed by a Spring Boot REST API and MySQL.
+A shopping app backed by a Spring Boot REST API and MySQL, with two clients: a
+Flutter app and a React Native (Expo) app.
 
 - Project guide: [QuickCart README](./QuickCart/quickcart/README.md)
 - Flutter application: `QuickCart/quickcart/`
+- React Native application: `QuickCart (React-Native)/QuickCart/`, with
+  analytics, biometric unlock and push notifications (see its
+  [README](./QuickCart%20(React-Native)/QuickCart/README.md))
 - Spring Boot backend: `QuickCart/quickcart/quickcart-backend/`
 
 ### Quick start
