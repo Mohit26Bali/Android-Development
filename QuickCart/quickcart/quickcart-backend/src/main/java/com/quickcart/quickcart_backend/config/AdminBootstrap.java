@@ -59,6 +59,8 @@ public class AdminBootstrap {
             admin.setPassword(passwordEncoder.encode(adminPassword));
             admin.setRole(Role.ADMIN);
             admin.setEnabled(true);
+            // The users table does not allow a missing address (same as AuthService)
+            admin.setAddress("");
 
             userRepository.save(admin);
 

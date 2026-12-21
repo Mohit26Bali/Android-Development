@@ -78,6 +78,10 @@ public class SecurityConfig {
                     .hasRole("CUSTOMER")
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
 
+                // Analytics: customer and admin charts are kept apart
+                .requestMatchers("/api/analytics/customer/**").hasRole("CUSTOMER")
+                .requestMatchers("/api/analytics/admin/**").hasRole("ADMIN")
+
                 // A customer's own profile
                 .requestMatchers("/api/customers/**").hasRole("CUSTOMER")
 

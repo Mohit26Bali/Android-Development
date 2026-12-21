@@ -23,6 +23,7 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.LockModeType;
 import com.quickcart.quickcart_backend.repository.UserRepository;
 
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Isolation;
@@ -45,6 +46,7 @@ public class OrderService {
     private final ProductRepository productRepository;
     private final AddressRepository addressRepository;
     private final EntityManager entityManager;
+    private final ApplicationEventPublisher eventPublisher;
 
     public OrderService(
             OrderRepository orderRepository,
@@ -52,11 +54,13 @@ public class OrderService {
             UserRepository userRepository,
             ProductRepository productRepository,
             AddressRepository addressRepository,
-            EntityManager entityManager) {
+            EntityManager entityManager,
+            ApplicationEventPublisher eventPublisher) {
 
         this.productRepository = productRepository;
         this.addressRepository = addressRepository;
         this.entityManager = entityManager;
+        this.eventPublisher = eventPublisher;
         this.orderRepository = orderRepository;
         this.cartRepository = cartRepository;
         this.userRepository = userRepository;
@@ -230,6 +234,10 @@ public class OrderService {
 
         cartRepository.save(cart);
 
+        // Tell the customer (sent only after this transaction is saved)
+        eventPublisher.publishEvent(new OrderStatusChangedEvent(
+                user.getId(), savedOrder.getId(), OrderStatus.PLACED));
+
         // Step 9: Convert saved entity into response DTO
         return toOrderResponse(savedOrder);
     }
@@ -320,6 +328,10 @@ public class OrderService {
         if (next == OrderStatus.CANCELLED) {
             restoreStock(order);
         }
+
+        // Tell the customer (sent only after this transaction is saved)
+        eventPublisher.publishEvent(new OrderStatusChangedEvent(
+                order.getUser().getId(), order.getId(), next));
 
         return toOrderResponse(order);
     }
