@@ -1,0 +1,4 @@
+# Copy to config/application.properties (git-ignored) and fill in real values.
+spring.datasource.password=YOUR_MYSQL_ROOT_PASSWORD
+# Base64 string of at least 32 random bytes, e.g.  node -e "console.log(require('crypto').randomBytes(48).toString('base64'))"
+app.jwt.secret=PASTE_A_RANDOM_BASE64_SECRET

@@ -1,0 +1,98 @@
+{
+  "hero.jpg": {
+    "photographer": "SHVETS production",
+    "url": "https://www.pexels.com/photo/man-in-white-t-shirt-holding-brown-paper-bag-8900035/"
+  },
+  "shopping.jpg": {
+    "photographer": "Jennifer Gentner",
+    "url": "https://www.pexels.com/photo/woman-sitting-on-a-grocery-scooter-and-putting-items-in-the-cart-11418768/"
+  },
+  "categories/dairy.jpg": {
+    "photographer": "Suzy Hazelwood",
+    "url": "https://www.pexels.com/photo/grayscale-photo-of-bottles-in-groups-with-milk-4578396/"
+  },
+  "categories/vegetables.jpg": {
+    "photographer": "Muhamad Guruh Budi Hartono",
+    "url": "https://www.pexels.com/photo/vibrant-display-of-fresh-market-vegetables-37321079/"
+  },
+  "categories/fruits.jpg": {
+    "photographer": "Jewel  Jordan",
+    "url": "https://www.pexels.com/photo/orange-and-lemons-27556847/"
+  },
+  "categories/bakery.jpg": {
+    "photographer": "Chris F",
+    "url": "https://www.pexels.com/photo/brown-breads-in-the-oven-10481790/"
+  },
+  "categories/grains.jpg": {
+    "photographer": "Jonathan Borba",
+    "url": "https://www.pexels.com/photo/close-up-of-uncooked-white-rice-grains-36346840/"
+  },
+  "categories/meat.jpg": {
+    "photographer": "Alejandro Maroto",
+    "url": "https://www.pexels.com/photo/close-up-of-meat-hanging-on-hooks-13524831/"
+  },
+  "categories/beverages.jpg": {
+    "photographer": "Kindel Media",
+    "url": "https://www.pexels.com/photo/a-variety-of-fruit-juices-on-a-table-8215110/"
+  },
+  "categories/snacks.jpg": {
+    "photographer": "Caleb Oquendo",
+    "url": "https://www.pexels.com/photo/close-up-of-crispy-golden-potato-chips-34466116/"
+  },
+  "categories/sauces.jpg": {
+    "photographer": "Atlantic Ambience",
+    "url": "https://www.pexels.com/photo/red-tomatoes-on-wooden-chopping-board-12932886/"
+  },
+  "categories/spices.jpg": {
+    "photographer": "Joel Camelot",
+    "url": "https://www.pexels.com/photo/assorted-spices-in-bowls-with-cinnamon-sticks-32281706/"
+  },
+  "categories/pantry.jpg": {
+    "photographer": "Mathias Reding",
+    "url": "https://www.pexels.com/photo/jars-of-spices-on-a-shelf-11911870/"
+  },
+  "categories/other.jpg": {
+    "photographer": "DH 黄",
+    "url": "https://www.pexels.com/photo/fruits-in-a-plastic-bag-5900192/"
+  },
+  "recipes/veggie-omelette.jpg": {
+    "photographer": "Shameel mukkath",
+    "url": "https://www.pexels.com/photo/scrambled-eggs-with-green-onions-on-black-skillet-pan-5639284/"
+  },
+  "recipes/french-toast.jpg": {
+    "photographer": "Vitaly Gorbachev",
+    "url": "https://www.pexels.com/photo/cake-with-fruits-12091684/"
+  },
+  "recipes/egg-fried-rice.jpg": {
+    "photographer": "UNDO KIM",
+    "url": "https://www.pexels.com/photo/thai-omelette-with-heart-shaped-rice-on-rustic-table-35049888/"
+  },
+  "recipes/banana-yogurt-bowl.jpg": {
+    "photographer": "Nicola Barts",
+    "url": "https://www.pexels.com/photo/a-mouthwatering-breakfast-on-a-wooden-bowl-7937000/"
+  },
+  "recipes/spinach-yogurt-dip.jpg": {
+    "photographer": "Novkov Visuals",
+    "url": "https://www.pexels.com/photo/healthy-vegetable-platter-with-dips-and-bread-34227781/"
+  },
+  "recipes/lemon-olive-rice.jpg": {
+    "photographer": "Vinícius Caricatte",
+    "url": "https://www.pexels.com/photo/cooked-food-on-white-ceramic-plate-8864543/"
+  },
+  "recipes/cheesy-toast.jpg": {
+    "photographer": "Cats Coming",
+    "url": "https://www.pexels.com/photo/melted-cheese-on-meat-by-fried-egg-on-plate-9478371/"
+  },
+  "recipes/pancakes.jpg": {
+    "photographer": "Hebert  Santos",
+    "url": "https://www.pexels.com/photo/breakfast-on-plate-22882256/"
+  },
+  "recipes/milk-rice-pudding.jpg": {
+    "photographer": "Gundula Vogel",
+    "url": "https://www.pexels.com/photo/delicious-rice-porridge-with-mixed-berries-33088380/"
+  },
+  "recipes/spinach-egg-scramble.jpg": {
+    "photographer": "Shameel mukkath",
+    "url": "https://www.pexels.com/photo/scrambled-eggs-with-green-onions-on-black-skillet-pan-5639286/"
+  }
+}

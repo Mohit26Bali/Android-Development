@@ -1,0 +1,42 @@
+{
+  "plumbing": {
+    "photographer": "AR Abnoy",
+    "url": "https://www.pexels.com/photo/close-up-of-man-using-a-spanner-16509869/"
+  },
+  "electrical": {
+    "photographer": "Kathleen Austin Kuhn",
+    "url": "https://www.pexels.com/photo/electrician-inspecting-residential-fuse-box-area-32497160/"
+  },
+  "appliance": {
+    "photographer": "Ekaterina Belinskaya",
+    "url": "https://www.pexels.com/photo/white-front-load-washing-machine-4700389/"
+  },
+  "carpentry": {
+    "photographer": "Ono  Kosuki",
+    "url": "https://www.pexels.com/photo/focused-ethnic-male-carpenter-hammering-nail-into-wooden-detail-in-workshop-5974413/"
+  },
+  "painting": {
+    "photographer": "Polina Tankilevitch",
+    "url": "https://www.pexels.com/photo/hand-holding-a-pain-roller-5583126/"
+  },
+  "pest-control": {
+    "photographer": "Gustavo Fring",
+    "url": "https://www.pexels.com/photo/woman-in-hat-and-mask-spraying-a-tree-in-a-garden-with-pesticides-4894608/"
+  },
+  "air-conditioning": {
+    "photographer": "Multitech Institute",
+    "url": "https://www.pexels.com/photo/ac-repair-training-at-an-institute-in-new-delhi-33958627/"
+  },
+  "cleaning": {
+    "photographer": "Tima Miroshnichenko",
+    "url": "https://www.pexels.com/photo/women-cleaning-inside-of-a-house-6195274/"
+  },
+  "other": {
+    "photographer": "MART  PRODUCTION",
+    "url": "https://www.pexels.com/photo/a-light-box-in-a-tool-box-7640990/"
+  },
+  "hero": {
+    "photographer": "Karen Laårk Boshoff",
+    "url": "https://www.pexels.com/photo/part-of-machine-in-workshop-7423708/"
+  }
+}
