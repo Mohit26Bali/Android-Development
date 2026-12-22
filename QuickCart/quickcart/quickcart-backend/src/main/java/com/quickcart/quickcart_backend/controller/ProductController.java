@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -32,6 +33,24 @@ public class ProductController {
     @GetMapping
     public List<ProductResponse> getAll() {
         return service.getAll();
+    }
+
+    // GET /api/products/search
+    //   ?keyword=speaker&minPrice=1000&maxPrice=5000&availability=in_stock
+    // Every parameter is optional. availability is any, in_stock (the default)
+    // or out_of_stock. With no keyword you get all products that match the rest.
+    @GetMapping("/search")
+    public List<ProductResponse> search(
+            @RequestParam(required = false) String keyword,
+            @RequestParam(required = false) String category,
+            @RequestParam(required = false) java.math.BigDecimal minPrice,
+            @RequestParam(required = false) java.math.BigDecimal maxPrice,
+            @RequestParam(required = false) String availability) {
+        return service.search(keyword, category, minPrice, maxPrice,
+                        com.quickcart.quickcart_backend.service.StockFilter
+                                .parse(availability,
+                                        com.quickcart.quickcart_backend.service.StockFilter.IN_STOCK))
+                .stream().map(ProductResponse::from).toList();
     }
 
     @GetMapping("/{id}")

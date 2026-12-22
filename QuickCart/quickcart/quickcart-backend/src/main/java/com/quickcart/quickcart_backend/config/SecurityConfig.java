@@ -82,6 +82,9 @@ public class SecurityConfig {
                 .requestMatchers("/api/analytics/customer/**").hasRole("CUSTOMER")
                 .requestMatchers("/api/analytics/admin/**").hasRole("ADMIN")
 
+                // Shop assistant: customers only
+                .requestMatchers("/api/chat/**").hasRole("CUSTOMER")
+
                 // A customer's own profile
                 .requestMatchers("/api/customers/**").hasRole("CUSTOMER")
 
