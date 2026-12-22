@@ -65,6 +65,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
               children: [
                 TextFormField(
                   controller: _name,
+                  autofillHints: const [AutofillHints.name],
                   textCapitalization: TextCapitalization.words,
                   decoration: const InputDecoration(
                     labelText: 'Name',
@@ -78,6 +79,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 TextFormField(
                   controller: _email,
                   keyboardType: TextInputType.emailAddress,
+                  autofillHints: const [AutofillHints.email],
                   autocorrect: false,
                   decoration: const InputDecoration(
                     labelText: 'Email',
@@ -91,12 +93,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 TextFormField(
                   controller: _password,
                   obscureText: _hidePassword,
+                  autofillHints: const [AutofillHints.newPassword],
                   // each keystroke updates the checklist below
                   onChanged: form.setPassword,
                   decoration: InputDecoration(
                     labelText: 'Password',
                     prefixIcon: const Icon(Icons.lock_outline),
                     suffixIcon: IconButton(
+                      tooltip: 'Show or hide password',
                       icon: Icon(_hidePassword
                           ? Icons.visibility
                           : Icons.visibility_off),

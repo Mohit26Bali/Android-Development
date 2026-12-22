@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -21,6 +22,10 @@ import 'viewmodels/groups_viewmodel.dart';
 import 'viewmodels/register_viewmodel.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  // Let the app draw behind the status and navigation bars
+  SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+
   // Build the layers from the bottom up, each getting what it needs
   final api = ApiClient(); // one client, so everyone shares the token
   final authService = AuthService(AuthRepository(api), api);
@@ -61,7 +66,30 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'SplitMate',
       debugShowCheckedModeBanner: false,
-      theme: appTheme(),
+      // A short fade-and-rise between screens instead of Android's default
+      theme: appTheme().copyWith(
+        pageTransitionsTheme: const PageTransitionsTheme(
+          builders: {
+            TargetPlatform.android: FadeForwardsPageTransitionsBuilder(),
+          },
+        ),
+      ),
+      // Transparent system bars, with light or dark icons to suit the theme
+      builder: (context, child) {
+        final icons = Theme.of(context).brightness == Brightness.dark
+            ? Brightness.light
+            : Brightness.dark;
+        return AnnotatedRegion<SystemUiOverlayStyle>(
+          value: SystemUiOverlayStyle(
+            statusBarColor: Colors.transparent,
+            systemNavigationBarColor: Colors.transparent,
+            systemNavigationBarContrastEnforced: false,
+            statusBarIconBrightness: icons,
+            systemNavigationBarIconBrightness: icons,
+          ),
+          child: child!,
+        );
+      },
       // Not logged in: Login. Logged in but no group open: your groups.
       // A group open: the app itself. State alone decides the screen.
       home: !loggedIn

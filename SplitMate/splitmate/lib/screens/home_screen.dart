@@ -1,3 +1,4 @@
+import '../widgets/text_scale_cap.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -62,7 +63,7 @@ class _HomeScreenState extends State<HomeScreen> {
           const AnalyticsScreen(),
         ],
       ),
-      bottomNavigationBar: NavigationBar(
+      bottomNavigationBar: TextScaleCap(child: NavigationBar(
         selectedIndex: _tab,
         onDestinationSelected: _open,
         destinations: const [
@@ -78,7 +79,7 @@ class _HomeScreenState extends State<HomeScreen> {
           NavigationDestination(
               icon: Icon(Icons.pie_chart_outline), label: 'Spending'),
         ],
-      ),
+      )),
     );
   }
 }

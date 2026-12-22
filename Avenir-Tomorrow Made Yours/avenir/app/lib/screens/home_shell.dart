@@ -1,3 +1,4 @@
+import '../widgets/system_ui.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'cards_screen.dart';
@@ -31,7 +32,7 @@ class _HomeShellState extends State<HomeShell> {
           if (_index == 3) const ContactScreen() else const SizedBox.shrink(),
         ],
       ),
-      bottomNavigationBar: NavigationBar(
+      bottomNavigationBar: TextScaleCap(child: NavigationBar(
         selectedIndex: _index,
         onDestinationSelected: (i) => setState(() => _index = i),
         destinations: const [
@@ -56,7 +57,7 @@ class _HomeShellState extends State<HomeShell> {
             label: 'Contact',
           ),
         ],
-      ),
+      )),
     );
   }
 }

@@ -74,6 +74,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   TextFormField(
                     controller: _email,
                     keyboardType: TextInputType.emailAddress,
+                    autofillHints: const [AutofillHints.email],
                     autocorrect: false,
                     decoration: const InputDecoration(
                       labelText: 'Email',
@@ -89,12 +90,14 @@ class _LoginScreenState extends State<LoginScreen> {
                   TextFormField(
                     controller: _password,
                     obscureText: _hidePassword,
+                    autofillHints: const [AutofillHints.password],
                     onFieldSubmitted: (_) => _submit(),
                     decoration: InputDecoration(
                       labelText: 'Password',
                       prefixIcon: const Icon(Icons.lock_outline),
                       border: const OutlineInputBorder(),
                       suffixIcon: IconButton(
+                        tooltip: 'Show or hide password',
                         icon: Icon(_hidePassword
                             ? Icons.visibility
                             : Icons.visibility_off),

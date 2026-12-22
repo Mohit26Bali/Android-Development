@@ -1,6 +1,8 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import 'widgets/system_ui.dart';
 import 'viewmodels/account_viewmodel.dart';
 import 'viewmodels/admin_viewmodel.dart';
 import 'viewmodels/auth_viewmodel.dart';
@@ -25,6 +27,8 @@ import 'theme.dart';
 final navigatorKey = GlobalKey<NavigatorState>();
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
   runApp(const AvenirApp());
 }
 
@@ -57,9 +61,9 @@ class AvenirApp extends StatelessWidget {
         title: 'Avenir Bank',
         navigatorKey: navigatorKey,
         debugShowCheckedModeBanner: false,
-        theme: appTheme,
+        theme: appTheme.copyWith(pageTransitionsTheme: appPageTransitions),
         // The lock covers everything while the app is locked
-        builder: (context, child) => LockGate(child: child!),
+        builder: (context, child) => SystemUiScope(child: LockGate(child: child!)),
         home: const StartupScreen(),
       ),
     );
