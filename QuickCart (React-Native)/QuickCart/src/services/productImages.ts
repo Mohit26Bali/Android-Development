@@ -9,6 +9,9 @@ function pexels(id: number): string {
 }
 
 const BY_CATEGORY: Record<string, string> = {
+  Smartphones: pexels(47261),
+  "Laptops & PCs": pexels(1128207),
+  "Home & Living": pexels(7296478),
   Smartphone: pexels(47261),
   PCs: pexels(1128207),
   "Home Appliances": pexels(32079707),

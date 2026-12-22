@@ -1,18 +1,30 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import {
   Alert,
+  FlatList,
   Image,
   Pressable,
+  RefreshControl,
   ScrollView,
   StyleSheet,
   Text,
+  TextInput,
   View,
 } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { router, useFocusEffect } from "expo-router";
 
-import ProductCard from "../components/ProductCard";
+import EmptyState from "../components/EmptyState";
+import FloatingAssistant from "../components/FloatingAssistant";
+import Icon from "../components/Icon";
+import FilterSheet, { type Sort } from "../components/FilterSheet";
+import ProductDetailsSheet from "../components/ProductDetailsSheet";
+import ProductGridCard, {
+  ProductGridSkeleton,
+} from "../components/ProductGridCard";
+import SideMenu, { type MenuItem } from "../components/SideMenu";
 
 import { SessionExpiredError } from "../services/api";
 import { addCartItem, getCart } from "../services/cartService";
@@ -20,45 +32,19 @@ import { deleteProduct, getProducts } from "../services/productService";
 import { registerDevicePushToken } from "../services/pushTokenService";
 import { endSession } from "../services/session";
 import { useOpenOrderFromNotification } from "../services/useOpenOrderFromNotification";
+import { tapFeedback } from "../services/feedback";
 import { getUser, type SavedUser } from "../services/tokenService";
+import { useTheme, type Theme } from "../theme";
 
 import type { Product } from "../types/product";
 
-// One shortcut in the row under the header: a round icon, a label, and
-// (for the cart) a red count badge
-function ActionItem({
-  icon,
-  label,
-  badge = 0,
-  onPress,
-}: {
-  icon: string;
-  label: string;
-  badge?: number;
-  onPress: () => void;
-}) {
-  return (
-    <Pressable
-      accessibilityLabel={label}
-      style={styles.actionItem}
-      onPress={onPress}
-    >
-      <View style={styles.actionCircle}>
-        <Text style={styles.cartIcon}>{icon}</Text>
-
-        {badge > 0 && (
-          <View style={styles.badge}>
-            <Text style={styles.badgeText}>{badge > 99 ? "99+" : badge}</Text>
-          </View>
-        )}
-      </View>
-
-      <Text style={styles.actionLabel}>{label}</Text>
-    </Pressable>
-  );
-}
+// "Under ₹X" chips: the highest price to show
+const PRICE_CAPS = [2000, 10000, 30000];
 
 export default function HomeScreen() {
+  const theme = useTheme();
+  const styles = useMemo(() => makeStyles(theme), [theme]);
+  const insets = useSafeAreaInsets();
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -68,6 +54,20 @@ export default function HomeScreen() {
   const [adding, setAdding] = useState(false);
 
   const [user, setUser] = useState<SavedUser | null>(null);
+
+  // The hamburger menu, the search box and the chosen category
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState(ALL);
+
+  // Sorting, price limit, "in stock only", pull-to-refresh, and the product
+  // whose details sheet is open
+  const [sort, setSort] = useState<Sort>("featured");
+  const [priceCap, setPriceCap] = useState<number | null>(null);
+  const [inStockOnly, setInStockOnly] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const [detailsProduct, setDetailsProduct] = useState<Product | null>(null);
 
   // What the user may do. Customers shop; admins manage orders. Until the
   // saved profile has been read, neither is true and the header stays bare.
@@ -195,6 +195,7 @@ export default function HomeScreen() {
       });
 
       setCartCount(updatedCart.totalItems);
+      tapFeedback();
 
       const line = updatedCart.items.find((i) => i.productId === product.id);
       showToast(
@@ -264,105 +265,277 @@ export default function HomeScreen() {
     }
   }
 
+  // Category chips come from the products themselves, so a new category
+  // added by an admin shows up by itself
+  const categories = useMemo(
+    () => [ALL, ...Array.from(new Set(products.map((p) => p.category))).sort()],
+    [products],
+  );
+  const activeCategory = categories.includes(selectedCategory)
+    ? selectedCategory
+    : ALL;
+
+  const visibleProducts = useMemo(() => {
+    const text = query.trim().toLowerCase();
+    const list = products.filter(
+      (p) =>
+        (activeCategory === ALL || p.category === activeCategory) &&
+        (priceCap === null || p.price <= priceCap) &&
+        (!inStockOnly || p.stockQuantity > 0) &&
+        (text === "" ||
+          p.name.toLowerCase().includes(text) ||
+          p.category.toLowerCase().includes(text)),
+    );
+    if (sort === "priceAsc") list.sort((a, b) => a.price - b.price);
+    if (sort === "priceDesc") list.sort((a, b) => b.price - a.price);
+    return list;
+  }, [products, activeCategory, query, priceCap, inStockOnly, sort]);
+
+  async function handleRefresh() {
+    setRefreshing(true);
+    await loadProducts(true);
+    setRefreshing(false);
+  }
+
+  // How many of the sheet's filters are switched on (shown on the button)
+  const filterCount =
+    (priceCap !== null ? 1 : 0) +
+    (inStockOnly ? 1 : 0) +
+    (sort !== "featured" ? 1 : 0);
+  const filtersActive = filterCount > 0;
+
+  function resetFilters() {
+    setSort("featured");
+    setPriceCap(null);
+    setInStockOnly(false);
+  }
+
+  const menuItems: MenuItem[] = isCustomer
+    ? [
+        {
+          icon: "user",
+          label: "My Profile",
+          onPress: () => router.push("/profile" as never),
+        },
+        {
+          icon: "pin",
+          label: "My Addresses",
+          onPress: () => router.push("/addresses" as never),
+        },
+        {
+          icon: "robot",
+          label: "Ask QuickCart AI",
+          onPress: () => router.push("/chat" as never),
+        },
+        {
+          icon: "cart",
+          label: "My Cart",
+          badge: cartCount,
+          onPress: () => router.push("/cart" as never),
+        },
+        {
+          icon: "box",
+          label: "My Orders",
+          onPress: () => router.push("/orders" as never),
+        },
+        {
+          icon: "chart",
+          label: "Analytics",
+          onPress: () => router.push("/analytics" as never),
+        },
+      ]
+    : isAdmin
+      ? [
+          {
+            icon: "list",
+            label: "Admin Orders",
+            onPress: () => router.push("/admin-orders" as never),
+          },
+          {
+            icon: "chart",
+            label: "Analytics",
+            onPress: () => router.push("/admin-analytics" as never),
+          },
+          {
+            icon: "plus",
+            label: "Add Product",
+            onPress: () => router.push("/admin-create-product" as never),
+          },
+        ]
+      : [];
+
+  // Everything above the grid: it scrolls away together with the products
+  const header = (
+    <View>
+      <View style={styles.searchRow}>
+        <View style={styles.searchBox}>
+          <Icon name="search" size={18} color={theme.textMuted} />
+          <TextInput
+            style={styles.searchInput}
+            placeholder="Search products"
+            placeholderTextColor={theme.textMuted}
+            value={query}
+            onChangeText={setQuery}
+            returnKeyType="search"
+            autoCorrect={false}
+          />
+          {query !== "" && (
+            <Pressable
+              onPress={() => setQuery("")}
+              hitSlop={8}
+              accessibilityRole="button"
+              accessibilityLabel="Clear search"
+            >
+              <Icon name="close" size={18} color={theme.textMuted} />
+            </Pressable>
+          )}
+        </View>
+        <Pressable
+          style={styles.filterButton}
+          onPress={() => setFiltersOpen(true)}
+          accessibilityRole="button"
+          accessibilityLabel={
+            filterCount > 0 ? `Filters, ${filterCount} active` : "Filters"
+          }
+        >
+          <Icon name="sort" size={20} color={theme.primaryDark} />
+          {filterCount > 0 && (
+            <View style={styles.filterBadge}>
+              <Text style={styles.filterBadgeText}>{filterCount}</Text>
+            </View>
+          )}
+        </Pressable>
+      </View>
+
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={styles.chipRow}
+      >
+        {categories.map((category) => (
+          <Chip
+            key={category}
+            label={category}
+            selected={category === activeCategory}
+            onPress={() => setSelectedCategory(category)}
+          />
+        ))}
+      </ScrollView>
+
+      <View style={styles.headingRow}>
+        <Text style={styles.sectionHeading}>
+          {activeCategory === ALL ? "Product Catalogue" : activeCategory}
+        </Text>
+        <Text style={styles.sectionCount}>
+          {visibleProducts.length}{" "}
+          {visibleProducts.length === 1 ? "item" : "items"}
+        </Text>
+        {filtersActive && (
+          <Pressable
+            onPress={resetFilters}
+            hitSlop={8}
+            accessibilityRole="button"
+          >
+            <Text style={styles.clearFilters}>Clear filters</Text>
+          </Pressable>
+        )}
+      </View>
+
+      {isAdmin && (
+        <Pressable
+          style={styles.addProductButton}
+          onPress={() => router.push("/admin-create-product" as never)}
+        >
+          <Icon name="plus" size={18} color="#ffffff" />
+          <Text style={styles.buttonText}>Add product</Text>
+        </Pressable>
+      )}
+    </View>
+  );
+
+  // The grid shows two products per row. A grey placeholder stands in while
+  // loading, and an empty slot keeps the last odd product from stretching.
+  type GridItem = Product | "skeleton" | "filler";
+  const gridData: GridItem[] = loading
+    ? ["skeleton", "skeleton", "skeleton", "skeleton"]
+    : visibleProducts.length % 2 === 1
+      ? [...visibleProducts, "filler"]
+      : visibleProducts;
+
   return (
     <View style={styles.screen}>
-      <ScrollView style={styles.container}>
-        <View style={styles.header}>
-          <View style={styles.headerTitle}>
+      <View style={[styles.header, { paddingTop: insets.top + 8 }]}>
+        <Pressable
+          onPress={() => setMenuOpen(true)}
+          style={styles.iconButton}
+          accessibilityRole="button"
+          accessibilityLabel="Open menu"
+          hitSlop={8}
+        >
+          <Icon name="menu" size={22} color={theme.primaryDark} />
+        </Pressable>
+
+        <View style={styles.headerTitle}>
+          <View style={styles.logoBox}>
             <Image
               source={require("../../assets/images/quickcart-logo.png")}
               style={styles.logo}
               resizeMode="contain"
               accessibilityLabel="QuickCart"
             />
-
-            <Text style={{ color: "#555555", marginTop: 4 }} numberOfLines={1}>
-              Welcome, {user?.name ?? "Customer"}
-            </Text>
           </View>
 
-          <Pressable onPress={handleLogout} style={styles.logoutButton}>
-            <Text style={styles.buttonText}>Logout</Text>
-          </Pressable>
+          <Text style={styles.welcome} numberOfLines={1}>
+            Welcome, {user?.name ?? "Customer"}
+          </Text>
         </View>
 
-        {/* The shortcuts get their own row, so they never push each other off the screen */}
         {isCustomer && (
-          <View style={styles.actionBar}>
-            <ActionItem
-              icon="👤"
-              label="Profile"
-              onPress={() => router.push("/profile" as never)}
-            />
-            <ActionItem
-              icon="📍"
-              label="Addresses"
-              onPress={() => router.push("/addresses" as never)}
-            />
-            <ActionItem
-              icon="🛒"
-              label="Cart"
-              badge={cartCount}
-              onPress={() => router.push("/cart" as never)}
-            />
-            <ActionItem
-              icon="📦"
-              label="Orders"
-              onPress={() => router.push("/orders" as never)}
-            />
-            <ActionItem
-              icon="📊"
-              label="Analytics"
-              onPress={() => router.push("/analytics" as never)}
-            />
-          </View>
-        )}
-
-        {isAdmin && (
-          <View style={styles.actionBar}>
-            <ActionItem
-              icon="⚙️"
-              label="Admin Orders"
-              onPress={() => router.push("/admin-orders" as never)}
-            />
-            <ActionItem
-              icon="📊"
-              label="Analytics"
-              onPress={() => router.push("/admin-analytics" as never)}
-            />
-          </View>
-        )}
-
-        <Text style={styles.sectionHeading}>Product Catalogue</Text>
-
-        {isAdmin && (
           <Pressable
-            style={styles.addProductButton}
-            onPress={() => router.push("/admin-create-product" as never)}
+            onPress={() => router.push("/cart" as never)}
+            style={styles.iconButton}
+            accessibilityRole="button"
+            accessibilityLabel={
+              cartCount > 0 ? `Cart, ${cartCount} items` : "Cart"
+            }
           >
-            <Text style={styles.buttonText}>＋ Add product</Text>
+            <Icon name="cart" size={22} color={theme.primaryDark} />
+
+            {cartCount > 0 && (
+              <View style={styles.badge}>
+                <Text style={styles.badgeText}>
+                  {cartCount > 99 ? "99+" : cartCount}
+                </Text>
+              </View>
+            )}
           </Pressable>
         )}
+      </View>
 
-        {loading ? (
-          <Text style={styles.emptyText}>Loading products...</Text>
-        ) : error ? (
-          <View>
-            <Text style={{ color: "red", padding: 16 }}>{error}</Text>
-            <Pressable
-              style={styles.retryButton}
-              onPress={() => loadProducts()}
-            >
-              <Text style={styles.buttonText}>Retry</Text>
-            </Pressable>
-          </View>
-        ) : products.length === 0 ? (
-          <Text style={styles.emptyText}>No products available.</Text>
-        ) : (
-          products.map((product) => (
-            <ProductCard
-              key={product.id}
-              product={product}
+      <FlatList
+        data={gridData}
+        numColumns={2}
+        keyExtractor={(item, index) =>
+          typeof item === "string" ? `${item}-${index}` : String(item.id)
+        }
+        ListHeaderComponent={header}
+        contentContainerStyle={styles.listContent}
+        columnWrapperStyle={styles.column}
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={handleRefresh}
+            colors={[theme.primary]}
+            tintColor={theme.primary}
+          />
+        }
+        renderItem={({ item }) => {
+          if (item === "skeleton") return <ProductGridSkeleton />;
+          if (item === "filler") return <View style={styles.filler} />;
+          return (
+            <ProductGridCard
+              product={item}
+              onPress={setDetailsProduct}
               onAddToCart={handleAddToCart}
               showAddToCart={isCustomer}
               onEdit={
@@ -376,9 +549,45 @@ export default function HomeScreen() {
               }
               onDelete={isAdmin ? askToDelete : undefined}
             />
-          ))
-        )}
-      </ScrollView>
+          );
+        }}
+        ListEmptyComponent={
+          loading ? undefined : error ? (
+            <EmptyState
+              icon="refresh"
+              title="Could not load products"
+              message={error}
+              actionLabel="Try again"
+              onAction={() => loadProducts()}
+            />
+          ) : products.length === 0 ? (
+            <EmptyState
+              icon="box"
+              title="No products yet"
+              message="Products will appear here once they are added."
+            />
+          ) : (
+            <EmptyState
+              icon="search"
+              title="Nothing matches"
+              message="Try a different word, or clear the filters."
+              actionLabel="Clear search and filters"
+              onAction={() => {
+                setQuery("");
+                setSelectedCategory(ALL);
+                setSort("featured");
+                setPriceCap(null);
+                setInStockOnly(false);
+              }}
+            />
+          )
+        }
+      />
+
+      {/* The chat robot that floats over the catalogue (customers only) */}
+      {isCustomer && (
+        <FloatingAssistant onPress={() => router.push("/chat" as never)} />
+      )}
 
       {toast && (
         <View style={styles.toast}>
@@ -391,161 +600,208 @@ export default function HomeScreen() {
           </Pressable>
         </View>
       )}
+
+      <FilterSheet
+        visible={filtersOpen}
+        onClose={() => setFiltersOpen(false)}
+        sort={sort}
+        onSort={setSort}
+        priceCap={priceCap}
+        onPriceCap={setPriceCap}
+        priceCaps={PRICE_CAPS}
+        inStockOnly={inStockOnly}
+        onInStockOnly={setInStockOnly}
+        resultCount={visibleProducts.length}
+        onReset={resetFilters}
+      />
+
+      <ProductDetailsSheet
+        product={detailsProduct}
+        onClose={() => setDetailsProduct(null)}
+        onAddToCart={isCustomer ? handleAddToCart : undefined}
+      />
+
+      <SideMenu
+        visible={menuOpen}
+        onClose={() => setMenuOpen(false)}
+        title={user?.name ?? "Guest"}
+        subtitle={isAdmin ? "Administrator" : "Customer"}
+        items={menuItems}
+        onLogout={handleLogout}
+      />
     </View>
   );
 }
 
-const styles = StyleSheet.create({
-  screen: {
-    flex: 1,
-  },
-  toast: {
-    position: "absolute",
-    left: 16,
-    right: 16,
-    bottom: 24,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    gap: 12,
-    backgroundColor: "#263238",
-    paddingVertical: 14,
-    paddingHorizontal: 16,
-    borderRadius: 10,
-    elevation: 6,
-  },
-  toastText: {
-    flex: 1,
-    color: "#ffffff",
-    fontSize: 15,
-  },
-  toastAction: {
-    color: "#80cbc4",
-    fontWeight: "bold",
-  },
-  container: {
-    flex: 1,
-    backgroundColor: "#f5f5f5",
-  },
-  header: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    padding: 16,
-    backgroundColor: "#ffffff",
-  },
-  logo: {
-    width: 170,
-    height: 58,
-  },
-  headerTitle: {
-    flex: 1, // takes the free space and lets the long name shrink
-    marginRight: 12,
-  },
-  actionBar: {
-    flexDirection: "row",
-    justifyContent: "space-around",
-    backgroundColor: "#ffffff",
-    paddingHorizontal: 8,
-    paddingBottom: 12,
-    borderBottomWidth: 1,
-    borderBottomColor: "#e0e0e0",
-  },
-  actionItem: {
-    flex: 1,
-    alignItems: "center",
-  },
-  actionCircle: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
-    backgroundColor: "#e0f2f1",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  actionLabel: {
-    marginTop: 4,
-    fontSize: 12,
-    fontWeight: "600",
-    color: "#00695c",
-  },
-  headerActions: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 14,
-  },
-  cartIconButton: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    backgroundColor: "#e0f2f1",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  adminButton: {
-    backgroundColor: "#e0f2f1",
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    borderRadius: 8,
-  },
-  adminText: {
-    color: "#00695c",
-    fontWeight: "bold",
-  },
-  cartIcon: {
-    fontSize: 22,
-  },
-  badge: {
-    position: "absolute",
-    top: -4,
-    right: -4,
-    minWidth: 20,
-    height: 20,
-    paddingHorizontal: 5,
-    borderRadius: 10,
-    backgroundColor: "#d32f2f",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  badgeText: {
-    color: "#ffffff",
-    fontSize: 11,
-    fontWeight: "bold",
-  },
-  logoutButton: {
-    backgroundColor: "#d32f2f",
-    paddingHorizontal: 12,
-    paddingVertical: 7,
-    borderRadius: 6,
-  },
-  addProductButton: {
-    backgroundColor: "#00796b",
-    alignSelf: "flex-start",
-    marginHorizontal: 12,
-    marginBottom: 6,
-    paddingHorizontal: 18,
-    paddingVertical: 11,
-    borderRadius: 8,
-  },
-  retryButton: {
-    backgroundColor: "#00796b",
-    alignSelf: "flex-start",
-    marginHorizontal: 16,
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    borderRadius: 6,
-  },
-  sectionHeading: {
-    fontSize: 20,
-    fontWeight: "bold",
-    margin: 12,
-  },
-  emptyText: {
-    padding: 16,
-    color: "#777777",
-  },
-  buttonText: {
-    color: "#ffffff",
-    fontWeight: "bold",
-  },
-});
+const ALL = "All";
+
+// One tappable pill, used for categories, sorting and filters
+function Chip({
+  label,
+  selected,
+  onPress,
+}: {
+  label: string;
+  selected: boolean;
+  onPress: () => void;
+}) {
+  const theme = useTheme();
+  const styles = useMemo(() => makeStyles(theme), [theme]);
+
+  return (
+    <Pressable
+      onPress={onPress}
+      style={[styles.chip, selected && styles.chipSelected]}
+      accessibilityRole="button"
+      accessibilityState={{ selected }}
+      accessibilityLabel={`${label}${selected ? ", selected" : ""}`}
+    >
+      <Text style={[styles.chipText, selected && styles.chipTextSelected]}>
+        {label}
+      </Text>
+    </Pressable>
+  );
+}
+
+const makeStyles = (t: Theme) =>
+  StyleSheet.create({
+    screen: { flex: 1, backgroundColor: t.bg },
+    header: {
+      flexDirection: "row",
+      alignItems: "center",
+      backgroundColor: t.surface,
+      paddingHorizontal: 12,
+      paddingBottom: 10,
+      borderBottomWidth: 1,
+      borderBottomColor: t.border,
+    },
+    iconButton: {
+      width: 44,
+      height: 44,
+      borderRadius: 22,
+      backgroundColor: t.primarySoft,
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    headerTitle: { flex: 1, alignItems: "center", paddingHorizontal: 8 },
+    logoBox: {
+      backgroundColor: "#ffffff",
+      borderRadius: 10,
+      paddingHorizontal: 6,
+    },
+    logo: { width: 130, height: 42 },
+    welcome: { color: t.textMuted, marginTop: 2, fontSize: 12 },
+    badge: {
+      position: "absolute",
+      top: -2,
+      right: -2,
+      minWidth: 20,
+      height: 20,
+      borderRadius: 10,
+      paddingHorizontal: 5,
+      backgroundColor: t.danger,
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    badgeText: { color: "#ffffff", fontSize: 11, fontWeight: "bold" },
+    listContent: { paddingHorizontal: 6, paddingBottom: 90 },
+    column: { paddingHorizontal: 0 },
+    filler: { flex: 1, margin: 6 },
+    searchRow: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 8,
+      marginHorizontal: 6,
+      marginTop: 12,
+    },
+    filterButton: {
+      width: 48,
+      height: 48,
+      borderRadius: 24,
+      backgroundColor: t.primarySoft,
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    filterBadge: {
+      position: "absolute",
+      top: -2,
+      right: -2,
+      minWidth: 20,
+      height: 20,
+      borderRadius: 10,
+      backgroundColor: t.primary,
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    filterBadgeText: { color: "#ffffff", fontSize: 11, fontWeight: "bold" },
+    searchBox: {
+      flex: 1,
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 8,
+      backgroundColor: t.surface,
+      paddingHorizontal: 14,
+      borderRadius: 24,
+      borderWidth: 1,
+      borderColor: t.border,
+    },
+    searchInput: {
+      flex: 1,
+      paddingVertical: 10,
+      fontSize: 15,
+      color: t.text,
+    },
+    chipRow: { paddingHorizontal: 6, paddingTop: 12, gap: 8 },
+    chip: {
+      paddingHorizontal: 16,
+      minHeight: 44,
+      justifyContent: "center",
+      borderRadius: 22,
+      borderWidth: 1,
+      borderColor: t.border,
+      backgroundColor: t.surface,
+    },
+    chipSelected: { backgroundColor: t.primary, borderColor: t.primary },
+    chipText: { color: t.primaryDark, fontWeight: "600", fontSize: 13 },
+    chipTextSelected: { color: "#ffffff" },
+    headingRow: {
+      flexDirection: "row",
+      alignItems: "baseline",
+      gap: 10,
+      marginHorizontal: 8,
+      marginTop: 16,
+      marginBottom: 4,
+    },
+    sectionHeading: { fontSize: 20, fontWeight: "800", color: t.text },
+    sectionCount: { fontSize: 13, color: t.textMuted, flex: 1 },
+    clearFilters: { fontSize: 13, color: t.primaryDark, fontWeight: "700" },
+    addProductButton: {
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: 6,
+      backgroundColor: t.primary,
+      marginHorizontal: 6,
+      marginTop: 8,
+      paddingVertical: 12,
+      borderRadius: 10,
+    },
+    buttonText: { color: "#ffffff", fontWeight: "bold" },
+    toast: {
+      position: "absolute",
+      left: 14,
+      right: 14,
+      bottom: 24,
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "space-between",
+      gap: 12,
+      backgroundColor: "#263238",
+      borderRadius: 12,
+      paddingVertical: 12,
+      paddingHorizontal: 16,
+      elevation: 6,
+    },
+    toastText: { flex: 1, color: "#ffffff", fontSize: 14 },
+    toastAction: { color: "#80cbc4", fontWeight: "bold", fontSize: 13 },
+  });

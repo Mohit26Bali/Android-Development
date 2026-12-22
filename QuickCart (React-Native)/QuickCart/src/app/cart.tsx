@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 
 import {
   ActivityIndicator,
@@ -12,6 +12,13 @@ import {
 } from "react-native";
 
 import { router, useFocusEffect } from "expo-router";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+
+import EmptyState from "../components/EmptyState";
+import { SessionExpiredError } from "../services/api";
+import { endSession } from "../services/session";
+import Icon from "../components/Icon";
+import { useTheme, type Theme } from "../theme";
 
 import {
   getCart,
@@ -28,6 +35,13 @@ import type { Product } from "../types/product";
 import type { Address } from "../types/address";
 
 export default function CartScreen() {
+  const theme = useTheme();
+  const styles = useMemo(() => makeStyles(theme), [theme]);
+  const insets = useSafeAreaInsets();
+
+  // Add one to reload everything (the Try again button)
+  const [reloadKey, setReloadKey] = useState(0);
+
   const [cart, setCart] = useState<CartResponse | null>(null);
   const [products, setProducts] = useState<Product[]>([]);
   const [addresses, setAddresses] = useState<Address[]>([]);
@@ -44,6 +58,8 @@ export default function CartScreen() {
   // Load cart, products and saved addresses whenever this screen receives focus
   useFocusEffect(
     useCallback(() => {
+      // Pressing "Try again" changes reloadKey, which runs this again
+      void reloadKey;
       let active = true;
 
       async function loadData() {
@@ -103,6 +119,12 @@ export default function CartScreen() {
         } catch (err) {
           if (!active) return;
 
+          // The login ran out: go back to the login screen
+          if (err instanceof SessionExpiredError) {
+            await endSession();
+            return;
+          }
+
           setError(
             err instanceof Error
               ? err.message
@@ -120,7 +142,7 @@ export default function CartScreen() {
       return () => {
         active = false;
       };
-    }, []),
+    }, [reloadKey]),
   );
 
   // Increase quantity
@@ -269,56 +291,68 @@ export default function CartScreen() {
   if (loading) {
     return (
       <View style={styles.center}>
-        <ActivityIndicator size="large" color="#00796b" />
+        <ActivityIndicator size="large" color={theme.primary} />
         <Text style={styles.message}>Loading your cart...</Text>
       </View>
     );
   }
 
-  // Display cart loading error
+  // The cart could not load: offer to try again, or go back
   if (error) {
     return (
       <View style={styles.center}>
-        <Text style={styles.error}>{error}</Text>
+        <EmptyState
+          icon="refresh"
+          title="Could not load your cart"
+          message={error}
+          actionLabel="Try again"
+          onAction={() => setReloadKey((key) => key + 1)}
+        />
 
-        <Pressable style={styles.primaryButton} onPress={() => router.back()}>
-          <Text style={styles.buttonText}>Go Back</Text>
+        <Pressable
+          style={styles.secondaryButton}
+          onPress={() => router.back()}
+          accessibilityRole="button"
+          accessibilityLabel="Go back"
+        >
+          <Text style={styles.secondaryText}>Go back</Text>
         </Pressable>
       </View>
     );
   }
 
   const cartItems = cart?.items ?? [];
+  const hasItems = cartItems.length > 0;
 
   return (
     <View style={styles.container}>
       {/* Header */}
-      <View style={styles.header}>
-        <Pressable onPress={() => router.replace("/products")}>
-          <Text style={styles.backButton}>← Continue Shopping</Text>
+      <View style={[styles.header, { paddingTop: insets.top + 8 }]}>
+        <Pressable
+          onPress={() => router.replace("/products")}
+          style={styles.backRow}
+          accessibilityRole="button"
+          accessibilityLabel="Continue shopping"
+          hitSlop={8}
+        >
+          <Icon name="chevronLeft" size={18} color={theme.primary} />
+          <Text style={styles.backButton}>Continue Shopping</Text>
         </Pressable>
 
-        <Text style={styles.heading}>Shopping Cart</Text>
+        <Text style={styles.heading} accessibilityRole="header">
+          Shopping Cart
+        </Text>
       </View>
 
       <ScrollView>
-        {cartItems.length === 0 ? (
-          <View style={styles.emptyContainer}>
-            <Text style={styles.emptyIcon}>🛒</Text>
-
-            <Text style={styles.emptyHeading}>Your cart is empty</Text>
-
-            <Text style={styles.message}>
-              Add some products to get started.
-            </Text>
-
-            <Pressable
-              style={styles.primaryButton}
-              onPress={() => router.replace("/products")}
-            >
-              <Text style={styles.buttonText}>Browse Products</Text>
-            </Pressable>
-          </View>
+        {!hasItems ? (
+          <EmptyState
+            icon="cart"
+            title="Your cart is empty"
+            message="Add some products to get started."
+            actionLabel="Browse products"
+            onAction={() => router.replace("/products")}
+          />
         ) : (
           <>
             {/* Cart Items */}
@@ -335,10 +369,11 @@ export default function CartScreen() {
                       source={{ uri: product.imageUrl }}
                       style={styles.productImage}
                       resizeMode="contain"
+                      accessibilityLabel={item.productName}
                     />
                   ) : (
                     <View style={styles.imagePlaceholder}>
-                      <Text>No Image</Text>
+                      <Icon name="box" size={30} color={theme.textMuted} />
                     </View>
                   )}
 
@@ -362,11 +397,23 @@ export default function CartScreen() {
                         ]}
                         disabled={actionLoading}
                         onPress={() => decreaseQuantity(item)}
+                        accessibilityRole="button"
+                        accessibilityLabel={
+                          item.quantity <= 1
+                            ? `Remove ${item.productName} from cart`
+                            : `Decrease quantity of ${item.productName}`
+                        }
+                        accessibilityState={{ disabled: actionLoading }}
                       >
-                        <Text style={styles.buttonText}>−</Text>
+                        <Text style={styles.quantityButtonText}>−</Text>
                       </Pressable>
 
-                      <Text style={styles.quantity}>{item.quantity}</Text>
+                      <Text
+                        style={styles.quantity}
+                        accessibilityLabel={`Quantity ${item.quantity}`}
+                      >
+                        {item.quantity}
+                      </Text>
 
                       <Pressable
                         style={[
@@ -376,14 +423,26 @@ export default function CartScreen() {
                         ]}
                         disabled={actionLoading || stockLimitReached}
                         onPress={() => increaseQuantity(item)}
+                        accessibilityRole="button"
+                        accessibilityLabel={
+                          stockLimitReached
+                            ? `No more stock of ${item.productName}`
+                            : `Increase quantity of ${item.productName}`
+                        }
+                        accessibilityState={{
+                          disabled: actionLoading || stockLimitReached,
+                        }}
                       >
-                        <Text style={styles.buttonText}>+</Text>
+                        <Text style={styles.quantityButtonText}>+</Text>
                       </Pressable>
                     </View>
 
                     <Pressable
                       disabled={actionLoading}
                       onPress={() => handleRemove(item.itemId)}
+                      style={styles.removeButton}
+                      accessibilityRole="button"
+                      accessibilityLabel={`Remove ${item.productName} from cart`}
                     >
                       <Text style={styles.removeText}>Remove</Text>
                     </Pressable>
@@ -395,9 +454,15 @@ export default function CartScreen() {
             {/* Delivery Address Selection */}
             <View style={styles.addressSection}>
               <View style={styles.addressHeader}>
-                <Text style={styles.summaryHeading}>Delivery Address</Text>
+                <Text style={styles.summaryHeading} accessibilityRole="header">
+                  Delivery Address
+                </Text>
 
-                <Pressable onPress={() => router.push("/addresses")}>
+                <Pressable
+                  onPress={() => router.push("/addresses")}
+                  hitSlop={8}
+                  accessibilityRole="button"
+                >
                   <Text style={styles.manageAddressText}>Manage Addresses</Text>
                 </Pressable>
               </View>
@@ -413,6 +478,7 @@ export default function CartScreen() {
                   <Pressable
                     style={styles.primaryButton}
                     onPress={() => router.push("/addresses")}
+                    accessibilityRole="button"
                   >
                     <Text style={styles.buttonText}>
                       + Add Delivery Address
@@ -432,6 +498,9 @@ export default function CartScreen() {
                       ]}
                       onPress={() => setSelectedAddressId(address.id)}
                       disabled={actionLoading}
+                      accessibilityRole="radio"
+                      accessibilityState={{ checked: selected }}
+                      accessibilityLabel={`${address.recipientName}, ${address.addressLine1}, ${address.city}${selected ? ", selected for delivery" : ""}`}
                     >
                       <View style={styles.addressCardHeader}>
                         <View style={styles.addressTitleRow}>
@@ -486,309 +555,317 @@ export default function CartScreen() {
               )}
             </View>
 
-            {/* Cart Summary */}
+            {/* Cart Summary (the Checkout button is in the bar below) */}
             <View style={styles.summary}>
-              <Text style={styles.summaryHeading}>Order Summary</Text>
+              <Text style={styles.summaryHeading} accessibilityRole="header">
+                Order Summary
+              </Text>
 
               <View style={styles.summaryRow}>
-                <Text>Total Items</Text>
-                <Text>{cart?.totalItems ?? 0}</Text>
+                <Text style={styles.summaryLabel}>Total Items</Text>
+                <Text style={styles.summaryLabel}>{cart?.totalItems ?? 0}</Text>
               </View>
 
               <View style={styles.summaryRow}>
-                <Text>Grand Total</Text>
+                <Text style={styles.summaryLabel}>Grand Total</Text>
 
                 <Text style={styles.grandTotal}>
                   ₹{(cart?.totalAmount ?? 0).toFixed(2)}
                 </Text>
               </View>
-
-              <Pressable
-                style={[
-                  styles.checkoutButton,
-                  (actionLoading || addresses.length === 0) &&
-                    styles.disabledButton,
-                ]}
-                disabled={actionLoading}
-                onPress={handleCheckout}
-              >
-                {actionLoading ? (
-                  <ActivityIndicator color="#ffffff" />
-                ) : (
-                  <Text style={styles.buttonText}>Proceed to Checkout</Text>
-                )}
-              </Pressable>
-
-              {addresses.length === 0 && (
-                <Text style={styles.addressHint}>
-                  Add a delivery address to place your order.
-                </Text>
-              )}
             </View>
           </>
         )}
       </ScrollView>
+
+      {/* Always visible, so the total and Checkout never scroll away */}
+      {hasItems && (
+        <View
+          style={[styles.checkoutBar, { paddingBottom: insets.bottom + 12 }]}
+        >
+          <View style={styles.checkoutTotal}>
+            <Text style={styles.checkoutTotalLabel}>Total</Text>
+            <Text style={styles.checkoutTotalAmount}>
+              ₹{(cart?.totalAmount ?? 0).toFixed(2)}
+            </Text>
+          </View>
+
+          <Pressable
+            style={[
+              styles.checkoutButton,
+              (actionLoading || addresses.length === 0) &&
+                styles.disabledButton,
+            ]}
+            disabled={actionLoading}
+            onPress={handleCheckout}
+            accessibilityRole="button"
+            accessibilityLabel={`Proceed to checkout, total ${(cart?.totalAmount ?? 0).toFixed(2)} rupees`}
+            accessibilityState={{ busy: actionLoading }}
+          >
+            {actionLoading ? (
+              <ActivityIndicator color="#ffffff" />
+            ) : (
+              <Text style={styles.buttonText}>Proceed to Checkout</Text>
+            )}
+          </Pressable>
+
+          {addresses.length === 0 && (
+            <Text style={styles.addressHint}>
+              Add a delivery address to place your order.
+            </Text>
+          )}
+        </View>
+      )}
     </View>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: "#f5f5f5",
-  },
-  center: {
-    flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-    padding: 24,
-  },
-  header: {
-    backgroundColor: "#ffffff",
-    padding: 16,
-  },
-  backButton: {
-    color: "#00796b",
-    fontSize: 15,
-    marginBottom: 12,
-  },
-  heading: {
-    fontSize: 24,
-    fontWeight: "bold",
-    color: "#00695c",
-  },
-  message: {
-    color: "#777777",
-    marginTop: 10,
-    textAlign: "center",
-  },
-  error: {
-    color: "#d32f2f",
-    textAlign: "center",
-    marginBottom: 16,
-  },
-  emptyContainer: {
-    alignItems: "center",
-    padding: 40,
-  },
-  emptyIcon: {
-    fontSize: 55,
-  },
-  emptyHeading: {
-    fontSize: 21,
-    fontWeight: "bold",
-    marginTop: 15,
-  },
-  cartItem: {
-    flexDirection: "row",
-    backgroundColor: "#ffffff",
-    margin: 10,
-    padding: 12,
-    borderRadius: 10,
-    elevation: 2,
-  },
-  productImage: {
-    width: 110,
-    height: 130,
-  },
-  imagePlaceholder: {
-    width: 110,
-    height: 130,
-    backgroundColor: "#eeeeee",
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  itemDetails: {
-    flex: 1,
-    marginLeft: 12,
-  },
-  productName: {
-    fontSize: 17,
-    fontWeight: "bold",
-  },
-  price: {
-    fontSize: 16,
-    color: "#00796b",
-    marginTop: 6,
-  },
-  subtotal: {
-    fontWeight: "bold",
-    marginTop: 6,
-  },
-  actions: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 15,
-    marginTop: 12,
-  },
-  quantityButton: {
-    backgroundColor: "#00796b",
-    paddingHorizontal: 13,
-    paddingVertical: 5,
-    borderRadius: 5,
-  },
-  quantity: {
-    fontSize: 16,
-    fontWeight: "bold",
-  },
-  disabledButton: {
-    opacity: 0.4,
-  },
-  removeText: {
-    color: "#d32f2f",
-    marginTop: 10,
-    fontWeight: "bold",
-  },
-  addressSection: {
-    backgroundColor: "#ffffff",
-    padding: 16,
-    margin: 10,
-    borderRadius: 10,
-    elevation: 2,
-  },
-  addressHeader: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginBottom: 12,
-  },
-  manageAddressText: {
-    color: "#00796b",
-    fontWeight: "bold",
-    fontSize: 13,
-  },
-  addressCard: {
-    borderWidth: 1,
-    borderColor: "#dddddd",
-    borderRadius: 8,
-    padding: 12,
-    marginBottom: 10,
-    backgroundColor: "#ffffff",
-  },
-  selectedAddressCard: {
-    borderColor: "#00796b",
-    borderWidth: 2,
-    backgroundColor: "#f0faf8",
-  },
-  addressCardHeader: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    flexWrap: "wrap",
-    gap: 8,
-    marginBottom: 8,
-  },
-  addressTitleRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    flex: 1,
-  },
-  radioOuter: {
-    width: 20,
-    height: 20,
-    borderRadius: 10,
-    borderWidth: 2,
-    borderColor: "#888888",
-    alignItems: "center",
-    justifyContent: "center",
-    marginRight: 9,
-  },
-  radioOuterSelected: {
-    borderColor: "#00796b",
-  },
-  radioInner: {
-    width: 10,
-    height: 10,
-    borderRadius: 5,
-    backgroundColor: "#00796b",
-  },
-  addressName: {
-    fontSize: 16,
-    fontWeight: "bold",
-    flexShrink: 1,
-  },
-  addressBadges: {
-    flexDirection: "row",
-    gap: 5,
-    flexWrap: "wrap",
-  },
-  addressTypeBadge: {
-    color: "#555555",
-    backgroundColor: "#eeeeee",
-    paddingHorizontal: 7,
-    paddingVertical: 3,
-    borderRadius: 4,
-    fontSize: 11,
-    fontWeight: "bold",
-  },
-  defaultBadge: {
-    color: "#00695c",
-    backgroundColor: "#d8f2eb",
-    paddingHorizontal: 7,
-    paddingVertical: 3,
-    borderRadius: 4,
-    fontSize: 11,
-    fontWeight: "bold",
-  },
-  addressText: {
-    color: "#444444",
-    fontSize: 14,
-    lineHeight: 21,
-  },
-  addressPhone: {
-    color: "#555555",
-    marginTop: 5,
-    fontSize: 13,
-  },
-  selectedText: {
-    color: "#00796b",
-    fontWeight: "bold",
-    fontSize: 12,
-    marginTop: 8,
-  },
-  summary: {
-    backgroundColor: "#ffffff",
-    padding: 20,
-    margin: 10,
-    borderRadius: 10,
-  },
-  summaryHeading: {
-    fontSize: 20,
-    fontWeight: "bold",
-    marginBottom: 15,
-  },
-  summaryRow: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    marginVertical: 8,
-  },
-  grandTotal: {
-    fontSize: 22,
-    fontWeight: "bold",
-    color: "#00695c",
-  },
-  primaryButton: {
-    backgroundColor: "#00796b",
-    padding: 13,
-    borderRadius: 8,
-    marginTop: 20,
-    alignItems: "center",
-  },
-  checkoutButton: {
-    backgroundColor: "#00796b",
-    padding: 15,
-    borderRadius: 8,
-    alignItems: "center",
-    marginTop: 20,
-  },
-  addressHint: {
-    color: "#777777",
-    textAlign: "center",
-    fontSize: 12,
-    marginTop: 10,
-  },
-  buttonText: {
-    color: "#ffffff",
-    fontWeight: "bold",
-  },
-});
+const makeStyles = (t: Theme) =>
+  StyleSheet.create({
+    container: { flex: 1, backgroundColor: t.bg },
+    center: {
+      flex: 1,
+      justifyContent: "center",
+      alignItems: "center",
+      padding: 24,
+      backgroundColor: t.bg,
+    },
+    header: {
+      backgroundColor: t.surface,
+      paddingHorizontal: 16,
+      paddingBottom: 14,
+      borderBottomWidth: 1,
+      borderBottomColor: t.border,
+    },
+    backRow: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 4,
+      minHeight: 44,
+      alignSelf: "flex-start",
+    },
+    backButton: { color: t.primaryDark, fontSize: 15, fontWeight: "600" },
+    heading: { fontSize: 24, fontWeight: "bold", color: t.primaryDark },
+    message: { color: t.textMuted, marginTop: 10, textAlign: "center" },
+    error: { color: t.danger, textAlign: "center", marginBottom: 16 },
+    cartItem: {
+      flexDirection: "row",
+      backgroundColor: t.surface,
+      marginHorizontal: 10,
+      marginTop: 10,
+      padding: 12,
+      borderRadius: 12,
+      borderWidth: 1,
+      borderColor: t.border,
+    },
+    productImage: {
+      width: 100,
+      height: 120,
+      backgroundColor: "#ffffff",
+      borderRadius: 8,
+    },
+    imagePlaceholder: {
+      width: 100,
+      height: 120,
+      backgroundColor: t.bg,
+      borderRadius: 8,
+      justifyContent: "center",
+      alignItems: "center",
+    },
+    itemDetails: { flex: 1, marginLeft: 12 },
+    productName: { fontSize: 17, fontWeight: "bold", color: t.text },
+    price: { fontSize: 16, color: t.primaryDark, marginTop: 6 },
+    subtotal: { fontWeight: "bold", marginTop: 6, color: t.text },
+    actions: {
+      flexDirection: "row",
+      alignItems: "center",
+      flexWrap: "wrap",
+      gap: 12,
+      marginTop: 10,
+    },
+    quantityButton: {
+      backgroundColor: t.primary,
+      minWidth: 44,
+      minHeight: 44,
+      borderRadius: 10,
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    quantityButtonText: { color: "#ffffff", fontWeight: "bold", fontSize: 20 },
+    quantity: { fontSize: 17, fontWeight: "bold", color: t.text },
+    disabledButton: { opacity: 0.4 },
+    removeButton: {
+      minHeight: 44,
+      justifyContent: "center",
+      alignSelf: "flex-start",
+    },
+    removeText: { color: t.danger, fontWeight: "bold" },
+    addressSection: {
+      backgroundColor: t.surface,
+      padding: 16,
+      marginHorizontal: 10,
+      marginTop: 10,
+      borderRadius: 12,
+      borderWidth: 1,
+      borderColor: t.border,
+    },
+    addressHeader: {
+      flexDirection: "row",
+      justifyContent: "space-between",
+      alignItems: "center",
+      flexWrap: "wrap",
+      gap: 8,
+      marginBottom: 12,
+    },
+    manageAddressText: {
+      color: t.primaryDark,
+      fontWeight: "bold",
+      fontSize: 13,
+    },
+    addressCard: {
+      borderWidth: 1,
+      borderColor: t.border,
+      borderRadius: 10,
+      padding: 12,
+      marginBottom: 10,
+      backgroundColor: t.surface,
+    },
+    selectedAddressCard: {
+      borderColor: t.primary,
+      borderWidth: 2,
+      backgroundColor: t.primarySoft,
+    },
+    addressCardHeader: {
+      flexDirection: "row",
+      justifyContent: "space-between",
+      alignItems: "center",
+      flexWrap: "wrap",
+      gap: 8,
+      marginBottom: 8,
+    },
+    addressTitleRow: { flexDirection: "row", alignItems: "center", flex: 1 },
+    radioOuter: {
+      width: 20,
+      height: 20,
+      borderRadius: 10,
+      borderWidth: 2,
+      borderColor: t.textMuted,
+      alignItems: "center",
+      justifyContent: "center",
+      marginRight: 9,
+    },
+    radioOuterSelected: { borderColor: t.primary },
+    radioInner: {
+      width: 10,
+      height: 10,
+      borderRadius: 5,
+      backgroundColor: t.primary,
+    },
+    addressName: {
+      fontSize: 16,
+      fontWeight: "bold",
+      flexShrink: 1,
+      color: t.text,
+    },
+    addressBadges: { flexDirection: "row", gap: 5, flexWrap: "wrap" },
+    addressTypeBadge: {
+      color: t.textMuted,
+      backgroundColor: t.bg,
+      paddingHorizontal: 7,
+      paddingVertical: 3,
+      borderRadius: 4,
+      fontSize: 11,
+      fontWeight: "bold",
+      overflow: "hidden",
+    },
+    defaultBadge: {
+      color: t.primaryDark,
+      backgroundColor: t.primarySoft,
+      paddingHorizontal: 7,
+      paddingVertical: 3,
+      borderRadius: 4,
+      fontSize: 11,
+      fontWeight: "bold",
+      overflow: "hidden",
+    },
+    addressText: { color: t.text, fontSize: 14, lineHeight: 21 },
+    addressPhone: { color: t.textMuted, marginTop: 5, fontSize: 13 },
+    selectedText: {
+      color: t.primaryDark,
+      fontWeight: "bold",
+      fontSize: 12,
+      marginTop: 8,
+    },
+    summary: {
+      backgroundColor: t.surface,
+      padding: 20,
+      margin: 10,
+      borderRadius: 12,
+      borderWidth: 1,
+      borderColor: t.border,
+    },
+    summaryHeading: {
+      fontSize: 20,
+      fontWeight: "bold",
+      marginBottom: 12,
+      color: t.text,
+    },
+    summaryRow: {
+      flexDirection: "row",
+      justifyContent: "space-between",
+      marginVertical: 6,
+    },
+    summaryLabel: { color: t.text, fontSize: 15 },
+    grandTotal: { fontSize: 22, fontWeight: "bold", color: t.primaryDark },
+    primaryButton: {
+      backgroundColor: t.primary,
+      minHeight: 48,
+      paddingHorizontal: 16,
+      borderRadius: 10,
+      marginTop: 16,
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    secondaryButton: {
+      minHeight: 44,
+      paddingHorizontal: 20,
+      justifyContent: "center",
+    },
+    secondaryText: { color: t.primaryDark, fontWeight: "bold" },
+    checkoutBar: {
+      backgroundColor: t.surface,
+      borderTopWidth: 1,
+      borderTopColor: t.border,
+      paddingHorizontal: 16,
+      paddingTop: 12,
+      elevation: 12,
+      flexDirection: "row",
+      flexWrap: "wrap",
+      alignItems: "center",
+      gap: 12,
+    },
+    checkoutTotal: { minWidth: 90 },
+    checkoutTotalLabel: { color: t.textMuted, fontSize: 12 },
+    checkoutTotalAmount: {
+      color: t.primaryDark,
+      fontSize: 20,
+      fontWeight: "800",
+    },
+    checkoutButton: {
+      flex: 1,
+      minWidth: 160,
+      minHeight: 50,
+      backgroundColor: t.primary,
+      borderRadius: 12,
+      alignItems: "center",
+      justifyContent: "center",
+      paddingHorizontal: 12,
+    },
+    addressHint: {
+      width: "100%",
+      color: t.textMuted,
+      textAlign: "center",
+      fontSize: 12,
+    },
+    buttonText: { color: "#ffffff", fontWeight: "bold" },
+  });
