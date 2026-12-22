@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useState, useMemo } from "react";
 
 import {
   ActivityIndicator,
@@ -6,7 +6,6 @@ import {
   Pressable,
   ScrollView,
   StyleSheet,
-  Text,
   View,
 } from "react-native";
 
@@ -17,6 +16,8 @@ import { formatOrderDate, statusColor } from "../components/orderStatus";
 import { getAdminOrder, updateOrderStatus } from "../services/orderService";
 
 import type { OrderResponse, OrderStatus } from "../types/order";
+import { Text } from "../components/themed";
+import { useTheme, type Theme } from "../theme";
 
 // The moves the backend allows from each status (it checks again on its side)
 const NEXT_STATUSES: Record<OrderStatus, OrderStatus[]> = {
@@ -29,6 +30,9 @@ const NEXT_STATUSES: Record<OrderStatus, OrderStatus[]> = {
 
 // One order for the admin: who ordered, what, and buttons to move it along
 export default function AdminOrderDetailsScreen() {
+  const theme = useTheme();
+  const styles = useMemo(() => makeStyles(theme), [theme]);
+
   const { orderId } = useLocalSearchParams<{ orderId: string }>();
 
   const [order, setOrder] = useState<OrderResponse | null>(null);
@@ -209,138 +213,139 @@ export default function AdminOrderDetailsScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: "#f5f5f5",
-  },
-  center: {
-    flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-    padding: 24,
-  },
-  header: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 12,
-    paddingHorizontal: 12,
-    paddingTop: 48,
-    paddingBottom: 14,
-    backgroundColor: "#ffffff",
-  },
-  backButton: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: "#e0f2f1",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  backText: {
-    fontSize: 28,
-    lineHeight: 32,
-    color: "#00695c",
-  },
-  heading: {
-    fontSize: 22,
-    fontWeight: "bold",
-    color: "#00695c",
-  },
-  body: {
-    padding: 12,
-    paddingBottom: 30,
-  },
-  card: {
-    backgroundColor: "#ffffff",
-    padding: 16,
-    borderRadius: 12,
-    marginVertical: 6,
-    elevation: 2,
-  },
-  row: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    gap: 12,
-    marginVertical: 3,
-  },
-  label: {
-    color: "#777777",
-  },
-  value: {
-    color: "#222222",
-    flexShrink: 1,
-    textAlign: "right",
-  },
-  status: {
-    fontWeight: "bold",
-  },
-  item: {
-    backgroundColor: "#ffffff",
-    padding: 14,
-    borderRadius: 12,
-    marginVertical: 4,
-    elevation: 1,
-  },
-  itemName: {
-    flex: 1,
-    fontSize: 16,
-    fontWeight: "bold",
-    color: "#222222",
-  },
-  subtotal: {
-    fontWeight: "bold",
-    color: "#00695c",
-  },
-  unit: {
-    color: "#777777",
-    marginTop: 2,
-  },
-  totalLabel: {
-    fontSize: 17,
-    fontWeight: "bold",
-  },
-  totalAmount: {
-    fontSize: 22,
-    fontWeight: "bold",
-    color: "#00695c",
-  },
-  actions: {
-    marginTop: 12,
-  },
-  actionsTitle: {
-    color: "#555555",
-    marginBottom: 8,
-  },
-  statusButton: {
-    borderWidth: 1.5,
-    paddingVertical: 13,
-    borderRadius: 12,
-    alignItems: "center",
-    marginVertical: 5,
-    backgroundColor: "#ffffff",
-  },
-  statusButtonText: {
-    fontSize: 16,
-    fontWeight: "bold",
-  },
-  disabled: {
-    opacity: 0.5,
-  },
-  error: {
-    color: "#d32f2f",
-    textAlign: "center",
-    marginBottom: 16,
-  },
-  primaryButton: {
-    backgroundColor: "#00796b",
-    padding: 13,
-    borderRadius: 8,
-    marginTop: 8,
-  },
-  buttonText: {
-    color: "#ffffff",
-    fontWeight: "bold",
-  },
-});
+const makeStyles = (t: Theme) =>
+  StyleSheet.create({
+    container: {
+      flex: 1,
+      backgroundColor: t.bg,
+    },
+    center: {
+      flex: 1,
+      justifyContent: "center",
+      alignItems: "center",
+      padding: 24,
+    },
+    header: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 12,
+      paddingHorizontal: 12,
+      paddingTop: 48,
+      paddingBottom: 14,
+      backgroundColor: t.surface,
+    },
+    backButton: {
+      width: 40,
+      height: 40,
+      borderRadius: 20,
+      backgroundColor: t.primarySoft,
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    backText: {
+      fontSize: 28,
+      lineHeight: 32,
+      color: t.primaryDark,
+    },
+    heading: {
+      fontSize: 22,
+      fontWeight: "bold",
+      color: t.primaryDark,
+    },
+    body: {
+      padding: 12,
+      paddingBottom: 30,
+    },
+    card: {
+      backgroundColor: t.surface,
+      padding: 16,
+      borderRadius: 12,
+      marginVertical: 6,
+      elevation: 2,
+    },
+    row: {
+      flexDirection: "row",
+      justifyContent: "space-between",
+      alignItems: "center",
+      gap: 12,
+      marginVertical: 3,
+    },
+    label: {
+      color: t.textMuted,
+    },
+    value: {
+      color: t.text,
+      flexShrink: 1,
+      textAlign: "right",
+    },
+    status: {
+      fontWeight: "bold",
+    },
+    item: {
+      backgroundColor: t.surface,
+      padding: 14,
+      borderRadius: 12,
+      marginVertical: 4,
+      elevation: 1,
+    },
+    itemName: {
+      flex: 1,
+      fontSize: 16,
+      fontWeight: "bold",
+      color: t.text,
+    },
+    subtotal: {
+      fontWeight: "bold",
+      color: t.primaryDark,
+    },
+    unit: {
+      color: t.textMuted,
+      marginTop: 2,
+    },
+    totalLabel: {
+      fontSize: 17,
+      fontWeight: "bold",
+    },
+    totalAmount: {
+      fontSize: 22,
+      fontWeight: "bold",
+      color: t.primaryDark,
+    },
+    actions: {
+      marginTop: 12,
+    },
+    actionsTitle: {
+      color: t.textMuted,
+      marginBottom: 8,
+    },
+    statusButton: {
+      borderWidth: 1.5,
+      paddingVertical: 13,
+      borderRadius: 12,
+      alignItems: "center",
+      marginVertical: 5,
+      backgroundColor: t.surface,
+    },
+    statusButtonText: {
+      fontSize: 16,
+      fontWeight: "bold",
+    },
+    disabled: {
+      opacity: 0.5,
+    },
+    error: {
+      color: t.danger,
+      textAlign: "center",
+      marginBottom: 16,
+    },
+    primaryButton: {
+      backgroundColor: t.primary,
+      padding: 13,
+      borderRadius: 8,
+      marginTop: 8,
+    },
+    buttonText: {
+      color: "#ffffff",
+      fontWeight: "bold",
+    },
+  });

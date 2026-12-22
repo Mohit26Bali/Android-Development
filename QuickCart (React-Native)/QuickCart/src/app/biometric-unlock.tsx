@@ -1,19 +1,23 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 
 import {
   ActivityIndicator,
   Alert,
   Pressable,
   StyleSheet,
-  Text,
   View,
 } from "react-native";
 
 import { router } from "expo-router";
 
 import { authenticateWithBiometrics } from "../services/biometricService";
+import { Text } from "../components/themed";
+import { useTheme, type Theme } from "../theme";
 
 export default function BiometricUnlockScreen() {
+  const theme = useTheme();
+  const styles = useMemo(() => makeStyles(theme), [theme]);
+
   const [loading, setLoading] = useState(false);
 
   async function handleBiometricUnlock() {
@@ -82,55 +86,56 @@ export default function BiometricUnlockScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-    padding: 28,
-    backgroundColor: "#f5f5f5",
-  },
-  icon: {
-    fontSize: 58,
-    marginBottom: 20,
-  },
-  heading: {
-    fontSize: 28,
-    fontWeight: "bold",
-    color: "#00695c",
-    marginBottom: 14,
-    textAlign: "center",
-  },
-  description: {
-    fontSize: 16,
-    color: "#555555",
-    textAlign: "center",
-    lineHeight: 24,
-    marginBottom: 32,
-  },
-  unlockButton: {
-    width: "100%",
-    backgroundColor: "#00796b",
-    padding: 16,
-    borderRadius: 8,
-    alignItems: "center",
-  },
-  buttonText: {
-    color: "#ffffff",
-    fontSize: 17,
-    fontWeight: "bold",
-  },
-  loginButton: {
-    padding: 16,
-    marginTop: 16,
-  },
-  loginText: {
-    color: "#1565c0",
-    fontSize: 15,
-    fontWeight: "600",
-    textAlign: "center",
-  },
-  disabledButton: {
-    opacity: 0.6,
-  },
-});
+const makeStyles = (t: Theme) =>
+  StyleSheet.create({
+    container: {
+      flex: 1,
+      justifyContent: "center",
+      alignItems: "center",
+      padding: 28,
+      backgroundColor: t.bg,
+    },
+    icon: {
+      fontSize: 58,
+      marginBottom: 20,
+    },
+    heading: {
+      fontSize: 28,
+      fontWeight: "bold",
+      color: t.primaryDark,
+      marginBottom: 14,
+      textAlign: "center",
+    },
+    description: {
+      fontSize: 16,
+      color: t.textMuted,
+      textAlign: "center",
+      lineHeight: 24,
+      marginBottom: 32,
+    },
+    unlockButton: {
+      width: "100%",
+      backgroundColor: t.primary,
+      padding: 16,
+      borderRadius: 8,
+      alignItems: "center",
+    },
+    buttonText: {
+      color: "#ffffff",
+      fontSize: 17,
+      fontWeight: "bold",
+    },
+    loginButton: {
+      padding: 16,
+      marginTop: 16,
+    },
+    loginText: {
+      color: "#1565c0",
+      fontSize: 15,
+      fontWeight: "600",
+      textAlign: "center",
+    },
+    disabledButton: {
+      opacity: 0.6,
+    },
+  });

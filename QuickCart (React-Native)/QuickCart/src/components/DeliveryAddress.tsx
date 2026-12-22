@@ -1,12 +1,18 @@
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 
 import type { OrderResponse } from "../types/order";
+import { useMemo } from "react";
+import { Text } from "./themed";
+import { useTheme, type Theme } from "../theme";
 
 // The delivery address an order was placed with, shown on the customer's and the
 // admin's order details. It is the copy saved inside the order when it was placed,
 // not the customer's current saved address, so editing or deleting a saved address
 // later never changes an order that already exists.
 export default function DeliveryAddress({ order }: { order: OrderResponse }) {
+  const theme = useTheme();
+  const styles = useMemo(() => makeStyles(theme), [theme]);
+
   // Orders placed before addresses existed have none of these
   const hasDeliveryAddress =
     order.recipientName || order.deliveryAddressLine1 || order.deliveryCity;
@@ -64,47 +70,48 @@ export default function DeliveryAddress({ order }: { order: OrderResponse }) {
   );
 }
 
-const styles = StyleSheet.create({
-  card: {
-    backgroundColor: "#ffffff",
-    marginVertical: 6,
-    padding: 16,
-    borderRadius: 10,
-    elevation: 2,
-  },
-  sectionHeading: {
-    fontSize: 19,
-    fontWeight: "bold",
-    color: "#00695c",
-    marginBottom: 15,
-  },
-  addressHeader: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginBottom: 8,
-  },
-  recipientName: {
-    fontSize: 16,
-    fontWeight: "bold",
-    color: "#333333",
-  },
-  addressType: {
-    color: "#00695c",
-    backgroundColor: "#d8f2eb",
-    paddingHorizontal: 9,
-    paddingVertical: 4,
-    borderRadius: 5,
-    fontSize: 12,
-    fontWeight: "bold",
-  },
-  addressText: {
-    color: "#444444",
-    fontSize: 14,
-    lineHeight: 22,
-  },
-  message: {
-    color: "#777777",
-    marginTop: 10,
-  },
-});
+const makeStyles = (t: Theme) =>
+  StyleSheet.create({
+    card: {
+      backgroundColor: t.surface,
+      marginVertical: 6,
+      padding: 16,
+      borderRadius: 10,
+      elevation: 2,
+    },
+    sectionHeading: {
+      fontSize: 19,
+      fontWeight: "bold",
+      color: t.primaryDark,
+      marginBottom: 15,
+    },
+    addressHeader: {
+      flexDirection: "row",
+      justifyContent: "space-between",
+      alignItems: "center",
+      marginBottom: 8,
+    },
+    recipientName: {
+      fontSize: 16,
+      fontWeight: "bold",
+      color: t.text,
+    },
+    addressType: {
+      color: t.primaryDark,
+      backgroundColor: t.primarySoft,
+      paddingHorizontal: 9,
+      paddingVertical: 4,
+      borderRadius: 5,
+      fontSize: 12,
+      fontWeight: "bold",
+    },
+    addressText: {
+      color: t.text,
+      fontSize: 14,
+      lineHeight: 22,
+    },
+    message: {
+      color: t.textMuted,
+      marginTop: 10,
+    },
+  });

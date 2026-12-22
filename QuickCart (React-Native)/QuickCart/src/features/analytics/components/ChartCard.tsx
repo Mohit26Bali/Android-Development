@@ -1,14 +1,10 @@
-import type { ReactNode } from "react";
+import { ReactNode, useMemo } from "react";
 
-import {
-  ActivityIndicator,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
+import { ActivityIndicator, Pressable, StyleSheet, View } from "react-native";
 
 import { PRIMARY, TEXT, TEXT_MUTED } from "../utils/chartColors";
+import { Text } from "../../../components/themed";
+import { useTheme, type Theme } from "../../../theme";
 
 // The white card every chart sits in. It draws the title and takes care of the
 // four things any chart can be doing, so the chart components only draw charts:
@@ -42,6 +38,9 @@ export default function ChartCard({
   onRetry,
   children,
 }: Props) {
+  const theme = useTheme();
+  const styles = useMemo(() => makeStyles(theme), [theme]);
+
   let body: ReactNode;
 
   if (error) {
@@ -90,65 +89,66 @@ export default function ChartCard({
   );
 }
 
-const styles = StyleSheet.create({
-  card: {
-    backgroundColor: "#ffffff",
-    borderRadius: 12,
-    padding: 16,
-    marginBottom: 16,
-    elevation: 2,
-    shadowColor: "#000000",
-    shadowOpacity: 0.08,
-    shadowRadius: 6,
-    shadowOffset: { width: 0, height: 2 },
-  },
-  titleRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-  },
-  titleText: {
-    flex: 1,
-  },
-  title: {
-    fontSize: 17,
-    fontWeight: "700",
-    color: TEXT,
-  },
-  subtitle: {
-    marginTop: 2,
-    fontSize: 13,
-    color: TEXT_MUTED,
-  },
-  controls: {
-    marginTop: 12,
-  },
-  // Same height whatever is inside, so the card does not jump around
-  state: {
-    minHeight: 180,
-    alignItems: "center",
-    justifyContent: "center",
-    paddingVertical: 16,
-  },
-  message: {
-    fontSize: 14,
-    color: TEXT_MUTED,
-    textAlign: "center",
-  },
-  error: {
-    fontSize: 14,
-    color: "#d32f2f",
-    textAlign: "center",
-    marginBottom: 12,
-  },
-  retryButton: {
-    backgroundColor: PRIMARY,
-    paddingVertical: 10,
-    paddingHorizontal: 20,
-    borderRadius: 8,
-  },
-  retryText: {
-    color: "#ffffff",
-    fontWeight: "600",
-  },
-});
+const makeStyles = (t: Theme) =>
+  StyleSheet.create({
+    card: {
+      backgroundColor: t.surface,
+      borderRadius: 12,
+      padding: 16,
+      marginBottom: 16,
+      elevation: 2,
+      shadowColor: "#000000",
+      shadowOpacity: 0.08,
+      shadowRadius: 6,
+      shadowOffset: { width: 0, height: 2 },
+    },
+    titleRow: {
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "space-between",
+    },
+    titleText: {
+      flex: 1,
+    },
+    title: {
+      fontSize: 17,
+      fontWeight: "700",
+      color: TEXT,
+    },
+    subtitle: {
+      marginTop: 2,
+      fontSize: 13,
+      color: TEXT_MUTED,
+    },
+    controls: {
+      marginTop: 12,
+    },
+    // Same height whatever is inside, so the card does not jump around
+    state: {
+      minHeight: 180,
+      alignItems: "center",
+      justifyContent: "center",
+      paddingVertical: 16,
+    },
+    message: {
+      fontSize: 14,
+      color: TEXT_MUTED,
+      textAlign: "center",
+    },
+    error: {
+      fontSize: 14,
+      color: t.danger,
+      textAlign: "center",
+      marginBottom: 12,
+    },
+    retryButton: {
+      backgroundColor: PRIMARY,
+      paddingVertical: 10,
+      paddingHorizontal: 20,
+      borderRadius: 8,
+    },
+    retryText: {
+      color: "#ffffff",
+      fontWeight: "600",
+    },
+  });

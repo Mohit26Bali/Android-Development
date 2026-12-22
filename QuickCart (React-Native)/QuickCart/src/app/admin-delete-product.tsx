@@ -1,11 +1,10 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 
 import {
   ActivityIndicator,
   Image,
   Pressable,
   StyleSheet,
-  Text,
   View,
 } from "react-native";
 
@@ -16,16 +15,19 @@ import { deleteProduct, getProduct } from "../services/productService";
 import { endSession } from "../services/session";
 
 import type { Product } from "../types/product";
+import { Text } from "../components/themed";
+import { useTheme, type Theme } from "../theme";
 
 export default function AdminDeleteProductScreen() {
+  const theme = useTheme();
+  const styles = useMemo(() => makeStyles(theme), [theme]);
+
   const { productId: rawProductId } = useLocalSearchParams<{
     productId?: string;
   }>();
   const productId = Number(rawProductId);
   const validProductId =
-    Boolean(rawProductId) &&
-    Number.isSafeInteger(productId) &&
-    productId > 0;
+    Boolean(rawProductId) && Number.isSafeInteger(productId) && productId > 0;
 
   const [product, setProduct] = useState<Product | null>(null);
   const [loading, setLoading] = useState(validProductId);
@@ -162,102 +164,103 @@ export default function AdminDeleteProductScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: "#f5f5f5",
-  },
-  header: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 12,
-    paddingHorizontal: 12,
-    paddingTop: 48,
-    paddingBottom: 14,
-    backgroundColor: "#ffffff",
-  },
-  backButton: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: "#e0f2f1",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  backText: {
-    fontSize: 28,
-    lineHeight: 32,
-    color: "#00695c",
-  },
-  heading: {
-    fontSize: 22,
-    fontWeight: "bold",
-    color: "#00695c",
-  },
-  center: {
-    flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-    padding: 24,
-  },
-  content: {
-    padding: 20,
-  },
-  image: {
-    width: "100%",
-    height: 190,
-    borderRadius: 12,
-    backgroundColor: "#e0e0e0",
-    marginBottom: 16,
-  },
-  productName: {
-    fontSize: 22,
-    fontWeight: "bold",
-    color: "#263238",
-  },
-  category: {
-    color: "#555555",
-    marginTop: 6,
-  },
-  warning: {
-    marginTop: 20,
-    marginBottom: 20,
-    color: "#424242",
-    lineHeight: 22,
-  },
-  error: {
-    color: "#d32f2f",
-    textAlign: "center",
-    marginBottom: 14,
-  },
-  deleteButton: {
-    minHeight: 48,
-    backgroundColor: "#c62828",
-    borderRadius: 10,
-    alignItems: "center",
-    justifyContent: "center",
-    padding: 14,
-  },
-  buttonText: {
-    color: "#ffffff",
-    fontWeight: "bold",
-  },
-  cancelButton: {
-    alignItems: "center",
-    padding: 14,
-    marginTop: 6,
-  },
-  cancelText: {
-    color: "#00695c",
-    fontWeight: "bold",
-  },
-  retryButton: {
-    backgroundColor: "#00796b",
-    paddingHorizontal: 20,
-    paddingVertical: 12,
-    borderRadius: 8,
-  },
-  disabled: {
-    opacity: 0.6,
-  },
-});
+const makeStyles = (t: Theme) =>
+  StyleSheet.create({
+    container: {
+      flex: 1,
+      backgroundColor: t.bg,
+    },
+    header: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 12,
+      paddingHorizontal: 12,
+      paddingTop: 48,
+      paddingBottom: 14,
+      backgroundColor: t.surface,
+    },
+    backButton: {
+      width: 40,
+      height: 40,
+      borderRadius: 20,
+      backgroundColor: t.primarySoft,
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    backText: {
+      fontSize: 28,
+      lineHeight: 32,
+      color: t.primaryDark,
+    },
+    heading: {
+      fontSize: 22,
+      fontWeight: "bold",
+      color: t.primaryDark,
+    },
+    center: {
+      flex: 1,
+      justifyContent: "center",
+      alignItems: "center",
+      padding: 24,
+    },
+    content: {
+      padding: 20,
+    },
+    image: {
+      width: "100%",
+      height: 190,
+      borderRadius: 12,
+      backgroundColor: t.border,
+      marginBottom: 16,
+    },
+    productName: {
+      fontSize: 22,
+      fontWeight: "bold",
+      color: t.text,
+    },
+    category: {
+      color: t.textMuted,
+      marginTop: 6,
+    },
+    warning: {
+      marginTop: 20,
+      marginBottom: 20,
+      color: t.text,
+      lineHeight: 22,
+    },
+    error: {
+      color: t.danger,
+      textAlign: "center",
+      marginBottom: 14,
+    },
+    deleteButton: {
+      minHeight: 48,
+      backgroundColor: t.danger,
+      borderRadius: 10,
+      alignItems: "center",
+      justifyContent: "center",
+      padding: 14,
+    },
+    buttonText: {
+      color: "#ffffff",
+      fontWeight: "bold",
+    },
+    cancelButton: {
+      alignItems: "center",
+      padding: 14,
+      marginTop: 6,
+    },
+    cancelText: {
+      color: t.primaryDark,
+      fontWeight: "bold",
+    },
+    retryButton: {
+      backgroundColor: t.primary,
+      paddingHorizontal: 20,
+      paddingVertical: 12,
+      borderRadius: 8,
+    },
+    disabled: {
+      opacity: 0.6,
+    },
+  });

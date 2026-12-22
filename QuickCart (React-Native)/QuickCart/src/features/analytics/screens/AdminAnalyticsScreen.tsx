@@ -21,11 +21,15 @@ import {
   formatShortRupees,
   shortMonth,
 } from "../utils/chartFormat";
+import { useTheme, type Theme } from "../../../theme";
 
 // The admin's analytics: numbers for ALL customers together.
 //   1. Order statistics: how many orders, per day / week / month (bars)
 //   2. Revenue: the combined order value of every customer, month by month (bars)
 export default function AdminAnalyticsScreen() {
+  const theme = useTheme();
+  const styles = useMemo(() => makeStyles(theme), [theme]);
+
   const [period, setPeriod] = useState<AnalyticsPeriod>("DAILY");
 
   // Each chart loads on its own, so one failing does not hide the other
@@ -108,18 +112,19 @@ export default function AdminAnalyticsScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: "#f5f5f5",
-  },
-  content: {
-    padding: 16,
-    paddingBottom: 32,
-  },
-  tiles: {
-    flexDirection: "row",
-    gap: 8,
-    marginBottom: 16,
-  },
-});
+const makeStyles = (t: Theme) =>
+  StyleSheet.create({
+    container: {
+      flex: 1,
+      backgroundColor: t.bg,
+    },
+    content: {
+      padding: 16,
+      paddingBottom: 32,
+    },
+    tiles: {
+      flexDirection: "row",
+      gap: 8,
+      marginBottom: 16,
+    },
+  });

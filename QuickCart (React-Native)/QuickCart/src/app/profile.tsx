@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 
 import {
   ActivityIndicator,
@@ -7,8 +7,6 @@ import {
   ScrollView,
   StyleSheet,
   Switch,
-  Text,
-  TextInput,
   View,
 } from "react-native";
 
@@ -29,8 +27,13 @@ import {
   isBiometricEnabled,
   setBiometricEnabled,
 } from "../services/biometricPreference";
+import { Text, TextInput } from "../components/themed";
+import { useTheme, type Theme } from "../theme";
 
 export default function ProfileScreen() {
+  const theme = useTheme();
+  const styles = useMemo(() => makeStyles(theme), [theme]);
+
   const [profile, setProfile] = useState<CustomerProfile | null>(null);
 
   const [name, setName] = useState("");
@@ -330,143 +333,144 @@ export default function ProfileScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: "#f5f5f5",
-  },
-  content: {
-    padding: 20,
-    paddingBottom: 40,
-  },
-  center: {
-    flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-    padding: 20,
-    backgroundColor: "#f5f5f5",
-  },
-  heading: {
-    fontSize: 26,
-    fontWeight: "bold",
-    color: "#00695c",
-    marginTop: 20,
-    marginBottom: 8,
-  },
-  subtitle: {
-    fontSize: 15,
-    color: "#666666",
-    marginBottom: 20,
-  },
-  label: {
-    fontSize: 15,
-    fontWeight: "bold",
-    color: "#333333",
-    marginTop: 18,
-    marginBottom: 7,
-  },
-  input: {
-    backgroundColor: "#ffffff",
-    borderWidth: 1,
-    borderColor: "#cccccc",
-    borderRadius: 8,
-    padding: 13,
-    fontSize: 16,
-  },
-  readOnlyInput: {
-    backgroundColor: "#eaeaea",
-    color: "#666666",
-  },
-  helperText: {
-    fontSize: 12,
-    color: "#777777",
-    marginTop: 5,
-  },
-  homeButton: {
-    backgroundColor: "#1565c0",
-    padding: 12,
-    borderRadius: 8,
-    alignItems: "center",
-    marginBottom: 10,
-  },
-  saveButton: {
-    backgroundColor: "#00796b",
-    padding: 15,
-    borderRadius: 8,
-    alignItems: "center",
-    marginTop: 30,
-  },
-  retryButton: {
-    backgroundColor: "#00796b",
-    padding: 12,
-    borderRadius: 8,
-    marginTop: 15,
-    minWidth: 120,
-    alignItems: "center",
-  },
-  cancelButton: {
-    padding: 15,
-    alignItems: "center",
-    marginTop: 8,
-  },
-  buttonText: {
-    color: "#ffffff",
-    fontWeight: "bold",
-    fontSize: 16,
-  },
-  cancelText: {
-    color: "#d32f2f",
-    fontWeight: "bold",
-  },
-  loadingText: {
-    marginTop: 12,
-    color: "#555555",
-  },
-  error: {
-    color: "#d32f2f",
-    fontSize: 16,
-    textAlign: "center",
-  },
-  disabledButton: {
-    opacity: 0.5,
-  },
-  biometricCard: {
-    backgroundColor: "#ffffff",
-    padding: 16,
-    borderRadius: 10,
-    marginTop: 25,
-    borderWidth: 1,
-    borderColor: "#dddddd",
-  },
-  biometricHeader: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-  },
-  biometricTextContainer: {
-    flex: 1,
-    paddingRight: 10,
-  },
-  biometricHeading: {
-    fontSize: 17,
-    fontWeight: "bold",
-    color: "#00695c",
-  },
-  biometricDescription: {
-    fontSize: 13,
-    color: "#666666",
-    marginTop: 6,
-    lineHeight: 19,
-  },
-  biometricStatus: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 8,
-    marginTop: 12,
-  },
-  biometricStatusText: {
-    marginTop: 12,
-    fontSize: 13,
-    color: "#555555",
-  },
-});
+const makeStyles = (t: Theme) =>
+  StyleSheet.create({
+    container: {
+      flex: 1,
+      backgroundColor: t.bg,
+    },
+    content: {
+      padding: 20,
+      paddingBottom: 40,
+    },
+    center: {
+      flex: 1,
+      justifyContent: "center",
+      alignItems: "center",
+      padding: 20,
+      backgroundColor: t.bg,
+    },
+    heading: {
+      fontSize: 26,
+      fontWeight: "bold",
+      color: t.primaryDark,
+      marginTop: 20,
+      marginBottom: 8,
+    },
+    subtitle: {
+      fontSize: 15,
+      color: t.textMuted,
+      marginBottom: 20,
+    },
+    label: {
+      fontSize: 15,
+      fontWeight: "bold",
+      color: t.text,
+      marginTop: 18,
+      marginBottom: 7,
+    },
+    input: {
+      backgroundColor: t.surface,
+      borderWidth: 1,
+      borderColor: t.border,
+      borderRadius: 8,
+      padding: 13,
+      fontSize: 16,
+    },
+    readOnlyInput: {
+      backgroundColor: t.border,
+      color: t.textMuted,
+    },
+    helperText: {
+      fontSize: 12,
+      color: t.textMuted,
+      marginTop: 5,
+    },
+    homeButton: {
+      backgroundColor: "#1565c0",
+      padding: 12,
+      borderRadius: 8,
+      alignItems: "center",
+      marginBottom: 10,
+    },
+    saveButton: {
+      backgroundColor: t.primary,
+      padding: 15,
+      borderRadius: 8,
+      alignItems: "center",
+      marginTop: 30,
+    },
+    retryButton: {
+      backgroundColor: t.primary,
+      padding: 12,
+      borderRadius: 8,
+      marginTop: 15,
+      minWidth: 120,
+      alignItems: "center",
+    },
+    cancelButton: {
+      padding: 15,
+      alignItems: "center",
+      marginTop: 8,
+    },
+    buttonText: {
+      color: "#ffffff",
+      fontWeight: "bold",
+      fontSize: 16,
+    },
+    cancelText: {
+      color: t.danger,
+      fontWeight: "bold",
+    },
+    loadingText: {
+      marginTop: 12,
+      color: t.textMuted,
+    },
+    error: {
+      color: t.danger,
+      fontSize: 16,
+      textAlign: "center",
+    },
+    disabledButton: {
+      opacity: 0.5,
+    },
+    biometricCard: {
+      backgroundColor: t.surface,
+      padding: 16,
+      borderRadius: 10,
+      marginTop: 25,
+      borderWidth: 1,
+      borderColor: t.border,
+    },
+    biometricHeader: {
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "space-between",
+    },
+    biometricTextContainer: {
+      flex: 1,
+      paddingRight: 10,
+    },
+    biometricHeading: {
+      fontSize: 17,
+      fontWeight: "bold",
+      color: t.primaryDark,
+    },
+    biometricDescription: {
+      fontSize: 13,
+      color: t.textMuted,
+      marginTop: 6,
+      lineHeight: 19,
+    },
+    biometricStatus: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 8,
+      marginTop: 12,
+    },
+    biometricStatusText: {
+      marginTop: 12,
+      fontSize: 13,
+      color: t.textMuted,
+    },
+  });

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 
 import {
   ActivityIndicator,
@@ -9,8 +9,6 @@ import {
   Pressable,
   ScrollView,
   StyleSheet,
-  Text,
-  TextInput,
   View,
 } from "react-native";
 
@@ -25,6 +23,8 @@ import {
 import { endSession } from "../services/session";
 
 import type { ProductInput } from "../types/product";
+import { Text, TextInput } from "./themed";
+import { useTheme, type Theme } from "../theme";
 
 type Errors = Partial<
   Record<
@@ -34,11 +34,13 @@ type Errors = Partial<
 >;
 
 type AdminProductFormProps =
-  | { mode: "create" }
-  | { mode: "edit"; productId: number };
+  { mode: "create" } | { mode: "edit"; productId: number };
 
 // Shared fields and validation for the separate admin create/edit routes.
 export default function AdminProductForm(props: AdminProductFormProps) {
+  const theme = useTheme();
+  const styles = useMemo(() => makeStyles(theme), [theme]);
+
   const editing = props.mode === "edit";
 
   const [name, setName] = useState("");
@@ -326,6 +328,9 @@ function Field({
   error?: string;
   children: React.ReactNode;
 }) {
+  const theme = useTheme();
+  const styles = useMemo(() => makeStyles(theme), [theme]);
+
   return (
     <View style={styles.field}>
       <Text style={styles.label}>{label}</Text>
@@ -335,116 +340,117 @@ function Field({
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: "#f5f5f5",
-  },
-  center: {
-    flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-    padding: 24,
-  },
-  header: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 12,
-    paddingHorizontal: 12,
-    paddingTop: 48,
-    paddingBottom: 14,
-    backgroundColor: "#ffffff",
-  },
-  backButton: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: "#e0f2f1",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  backText: {
-    fontSize: 28,
-    lineHeight: 32,
-    color: "#00695c",
-  },
-  heading: {
-    fontSize: 22,
-    fontWeight: "bold",
-    color: "#00695c",
-  },
-  body: {
-    padding: 16,
-    paddingBottom: 40,
-  },
-  field: {
-    marginBottom: 14,
-  },
-  label: {
-    color: "#555555",
-    marginBottom: 6,
-    fontWeight: "600",
-  },
-  input: {
-    backgroundColor: "#ffffff",
-    borderWidth: 1,
-    borderColor: "#cfd8dc",
-    borderRadius: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    fontSize: 16,
-  },
-  multiline: {
-    minHeight: 90,
-    textAlignVertical: "top",
-  },
-  twoColumns: {
-    flexDirection: "row",
-    gap: 12,
-  },
-  column: {
-    flex: 1,
-  },
-  preview: {
-    width: "100%",
-    height: 170,
-    borderRadius: 10,
-    marginBottom: 14,
-    resizeMode: "cover",
-    backgroundColor: "#e0e0e0",
-  },
-  fieldError: {
-    color: "#d32f2f",
-    marginTop: 4,
-    fontSize: 13,
-  },
-  errorText: {
-    color: "#d32f2f",
-    textAlign: "center",
-    marginBottom: 12,
-  },
-  saveButton: {
-    backgroundColor: "#00796b",
-    paddingVertical: 15,
-    borderRadius: 12,
-    alignItems: "center",
-    marginTop: 8,
-  },
-  saveText: {
-    color: "#ffffff",
-    fontSize: 17,
-    fontWeight: "bold",
-  },
-  disabled: {
-    opacity: 0.5,
-  },
-  primaryButton: {
-    backgroundColor: "#00796b",
-    padding: 13,
-    borderRadius: 8,
-  },
-  buttonText: {
-    color: "#ffffff",
-    fontWeight: "bold",
-  },
-});
+const makeStyles = (t: Theme) =>
+  StyleSheet.create({
+    container: {
+      flex: 1,
+      backgroundColor: t.bg,
+    },
+    center: {
+      flex: 1,
+      justifyContent: "center",
+      alignItems: "center",
+      padding: 24,
+    },
+    header: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 12,
+      paddingHorizontal: 12,
+      paddingTop: 48,
+      paddingBottom: 14,
+      backgroundColor: t.surface,
+    },
+    backButton: {
+      width: 40,
+      height: 40,
+      borderRadius: 20,
+      backgroundColor: t.primarySoft,
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    backText: {
+      fontSize: 28,
+      lineHeight: 32,
+      color: t.primaryDark,
+    },
+    heading: {
+      fontSize: 22,
+      fontWeight: "bold",
+      color: t.primaryDark,
+    },
+    body: {
+      padding: 16,
+      paddingBottom: 40,
+    },
+    field: {
+      marginBottom: 14,
+    },
+    label: {
+      color: t.textMuted,
+      marginBottom: 6,
+      fontWeight: "600",
+    },
+    input: {
+      backgroundColor: t.surface,
+      borderWidth: 1,
+      borderColor: t.border,
+      borderRadius: 8,
+      paddingHorizontal: 12,
+      paddingVertical: 10,
+      fontSize: 16,
+    },
+    multiline: {
+      minHeight: 90,
+      textAlignVertical: "top",
+    },
+    twoColumns: {
+      flexDirection: "row",
+      gap: 12,
+    },
+    column: {
+      flex: 1,
+    },
+    preview: {
+      width: "100%",
+      height: 170,
+      borderRadius: 10,
+      marginBottom: 14,
+      resizeMode: "cover",
+      backgroundColor: t.border,
+    },
+    fieldError: {
+      color: t.danger,
+      marginTop: 4,
+      fontSize: 13,
+    },
+    errorText: {
+      color: t.danger,
+      textAlign: "center",
+      marginBottom: 12,
+    },
+    saveButton: {
+      backgroundColor: t.primary,
+      paddingVertical: 15,
+      borderRadius: 12,
+      alignItems: "center",
+      marginTop: 8,
+    },
+    saveText: {
+      color: "#ffffff",
+      fontSize: 17,
+      fontWeight: "bold",
+    },
+    disabled: {
+      opacity: 0.5,
+    },
+    primaryButton: {
+      backgroundColor: t.primary,
+      padding: 13,
+      borderRadius: 8,
+    },
+    buttonText: {
+      color: "#ffffff",
+      fontWeight: "bold",
+    },
+  });

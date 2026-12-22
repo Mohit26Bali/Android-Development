@@ -1,19 +1,22 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import {
   ActivityIndicator,
   Alert,
   Image,
   Pressable,
   StyleSheet,
-  Text,
-  TextInput,
   View,
 } from "react-native";
 
 import { router } from "expo-router";
 import { login } from "../services/authService";
+import { Text, TextInput } from "../components/themed";
+import { useTheme, type Theme } from "../theme";
 
 export default function LoginScreen() {
+  const theme = useTheme();
+  const styles = useMemo(() => makeStyles(theme), [theme]);
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -90,43 +93,44 @@ export default function LoginScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: "center",
-    padding: 24,
-    backgroundColor: "#f5f5f5",
-  },
-  logo: {
-    width: 240,
-    height: 100,
-    alignSelf: "center",
-  },
-  subtitle: {
-    fontSize: 16,
-    color: "#666666",
-    textAlign: "center",
-    marginBottom: 30,
-    marginTop: 8,
-  },
-  input: {
-    backgroundColor: "#ffffff",
-    padding: 15,
-    borderRadius: 8,
-    marginBottom: 16,
-    borderWidth: 1,
-    borderColor: "#dddddd",
-    fontSize: 16,
-  },
-  loginButton: {
-    backgroundColor: "#00796b",
-    padding: 16,
-    borderRadius: 8,
-    alignItems: "center",
-  },
-  buttonText: {
-    color: "#ffffff",
-    fontSize: 18,
-    fontWeight: "bold",
-  },
-});
+const makeStyles = (t: Theme) =>
+  StyleSheet.create({
+    container: {
+      flex: 1,
+      justifyContent: "center",
+      padding: 24,
+      backgroundColor: t.bg,
+    },
+    logo: {
+      width: 240,
+      height: 100,
+      alignSelf: "center",
+    },
+    subtitle: {
+      fontSize: 16,
+      color: t.textMuted,
+      textAlign: "center",
+      marginBottom: 30,
+      marginTop: 8,
+    },
+    input: {
+      backgroundColor: t.surface,
+      padding: 15,
+      borderRadius: 8,
+      marginBottom: 16,
+      borderWidth: 1,
+      borderColor: t.border,
+      fontSize: 16,
+    },
+    loginButton: {
+      backgroundColor: t.primary,
+      padding: 16,
+      borderRadius: 8,
+      alignItems: "center",
+    },
+    buttonText: {
+      color: "#ffffff",
+      fontSize: 18,
+      fontWeight: "bold",
+    },
+  });

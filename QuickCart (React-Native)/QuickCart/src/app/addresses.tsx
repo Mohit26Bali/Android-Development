@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from "react";
+import { useCallback, useState, useMemo } from "react";
 import {
   ActivityIndicator,
   Alert,
@@ -7,8 +7,6 @@ import {
   Pressable,
   ScrollView,
   StyleSheet,
-  Text,
-  TextInput,
   View,
 } from "react-native";
 import { useFocusEffect, useRouter } from "expo-router";
@@ -22,6 +20,8 @@ import {
 } from "../services/addressService";
 
 import type { Address, AddressRequest, AddressType } from "../types/address";
+import { Text, TextInput } from "../components/themed";
+import { useTheme, type Theme } from "../theme";
 
 const emptyForm: AddressRequest = {
   recipientName: "",
@@ -36,6 +36,9 @@ const emptyForm: AddressRequest = {
 };
 
 export default function AddressesScreen() {
+  const theme = useTheme();
+  const styles = useMemo(() => makeStyles(theme), [theme]);
+
   const router = useRouter();
 
   const [addresses, setAddresses] = useState<Address[]>([]);
@@ -428,175 +431,176 @@ export default function AddressesScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: "#f3f4f6",
-  },
-  content: {
-    padding: 18,
-    paddingBottom: 40,
-  },
-  heading: {
-    fontSize: 26,
-    fontWeight: "bold",
-    marginBottom: 12,
-    color: "#111827",
-  },
-  backButton: {
-    marginBottom: 18,
-  },
-  backButtonText: {
-    color: "#2563eb",
-    fontSize: 16,
-  },
-  button: {
-    backgroundColor: "#2563eb",
-    padding: 14,
-    borderRadius: 8,
-    alignItems: "center",
-    marginBottom: 16,
-  },
-  buttonText: {
-    color: "#ffffff",
-    fontWeight: "bold",
-    fontSize: 15,
-  },
-  disabledButton: {
-    opacity: 0.6,
-  },
-  addressCard: {
-    backgroundColor: "#ffffff",
-    padding: 16,
-    borderRadius: 10,
-    marginBottom: 14,
-    elevation: 2,
-  },
-  addressHeader: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    marginBottom: 10,
-  },
-  addressType: {
-    fontWeight: "bold",
-    color: "#374151",
-  },
-  defaultBadge: {
-    color: "#15803d",
-    fontWeight: "bold",
-    fontSize: 12,
-  },
-  recipient: {
-    fontSize: 17,
-    fontWeight: "bold",
-    marginBottom: 5,
-    color: "#111827",
-  },
-  addressText: {
-    fontSize: 14,
-    color: "#4b5563",
-    marginBottom: 3,
-  },
-  actionRow: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    gap: 8,
-    marginTop: 14,
-  },
-  smallButton: {
-    backgroundColor: "#2563eb",
-    paddingVertical: 9,
-    paddingHorizontal: 13,
-    borderRadius: 6,
-  },
-  smallButtonText: {
-    color: "#ffffff",
-    fontWeight: "600",
-  },
-  deleteButton: {
-    backgroundColor: "#dc2626",
-  },
-  defaultButton: {
-    backgroundColor: "#15803d",
-  },
-  formCard: {
-    backgroundColor: "#ffffff",
-    padding: 16,
-    borderRadius: 10,
-    marginBottom: 18,
-  },
-  formHeading: {
-    fontSize: 20,
-    fontWeight: "bold",
-    marginBottom: 16,
-  },
-  inputGroup: {
-    marginBottom: 12,
-  },
-  label: {
-    fontWeight: "600",
-    marginBottom: 6,
-    color: "#374151",
-  },
-  input: {
-    borderWidth: 1,
-    borderColor: "#d1d5db",
-    borderRadius: 7,
-    padding: 11,
-    fontSize: 15,
-    backgroundColor: "#ffffff",
-  },
-  typeRow: {
-    flexDirection: "row",
-    gap: 8,
-    marginTop: 8,
-    marginBottom: 16,
-  },
-  typeButton: {
-    borderWidth: 1,
-    borderColor: "#9ca3af",
-    borderRadius: 7,
-    padding: 10,
-  },
-  selectedType: {
-    backgroundColor: "#2563eb",
-    borderColor: "#2563eb",
-  },
-  typeText: {
-    color: "#374151",
-    fontWeight: "600",
-  },
-  selectedTypeText: {
-    color: "#ffffff",
-  },
-  checkboxRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    marginBottom: 18,
-  },
-  checkbox: {
-    fontSize: 22,
-    marginRight: 8,
-  },
-  checkboxLabel: {
-    fontSize: 15,
-    color: "#374151",
-  },
-  cancelButton: {
-    alignItems: "center",
-    padding: 12,
-  },
-  cancelText: {
-    color: "#dc2626",
-    fontWeight: "600",
-  },
-  emptyText: {
-    textAlign: "center",
-    color: "#6b7280",
-    marginTop: 25,
-  },
-  errorText: {
-    color: "#dc2626",
-    marginBottom: 12,
-  },
-});
+const makeStyles = (t: Theme) =>
+  StyleSheet.create({
+    container: {
+      flex: 1,
+      backgroundColor: t.bg,
+    },
+    content: {
+      padding: 18,
+      paddingBottom: 40,
+    },
+    heading: {
+      fontSize: 26,
+      fontWeight: "bold",
+      marginBottom: 12,
+      color: t.text,
+    },
+    backButton: {
+      marginBottom: 18,
+    },
+    backButtonText: {
+      color: "#2563eb",
+      fontSize: 16,
+    },
+    button: {
+      backgroundColor: "#2563eb",
+      padding: 14,
+      borderRadius: 8,
+      alignItems: "center",
+      marginBottom: 16,
+    },
+    buttonText: {
+      color: "#ffffff",
+      fontWeight: "bold",
+      fontSize: 15,
+    },
+    disabledButton: {
+      opacity: 0.6,
+    },
+    addressCard: {
+      backgroundColor: t.surface,
+      padding: 16,
+      borderRadius: 10,
+      marginBottom: 14,
+      elevation: 2,
+    },
+    addressHeader: {
+      flexDirection: "row",
+      justifyContent: "space-between",
+      marginBottom: 10,
+    },
+    addressType: {
+      fontWeight: "bold",
+      color: t.text,
+    },
+    defaultBadge: {
+      color: t.success,
+      fontWeight: "bold",
+      fontSize: 12,
+    },
+    recipient: {
+      fontSize: 17,
+      fontWeight: "bold",
+      marginBottom: 5,
+      color: t.text,
+    },
+    addressText: {
+      fontSize: 14,
+      color: t.textMuted,
+      marginBottom: 3,
+    },
+    actionRow: {
+      flexDirection: "row",
+      flexWrap: "wrap",
+      gap: 8,
+      marginTop: 14,
+    },
+    smallButton: {
+      backgroundColor: "#2563eb",
+      paddingVertical: 9,
+      paddingHorizontal: 13,
+      borderRadius: 6,
+    },
+    smallButtonText: {
+      color: "#ffffff",
+      fontWeight: "600",
+    },
+    deleteButton: {
+      backgroundColor: t.danger,
+    },
+    defaultButton: {
+      backgroundColor: t.success,
+    },
+    formCard: {
+      backgroundColor: t.surface,
+      padding: 16,
+      borderRadius: 10,
+      marginBottom: 18,
+    },
+    formHeading: {
+      fontSize: 20,
+      fontWeight: "bold",
+      marginBottom: 16,
+    },
+    inputGroup: {
+      marginBottom: 12,
+    },
+    label: {
+      fontWeight: "600",
+      marginBottom: 6,
+      color: t.text,
+    },
+    input: {
+      borderWidth: 1,
+      borderColor: t.border,
+      borderRadius: 7,
+      padding: 11,
+      fontSize: 15,
+      backgroundColor: t.surface,
+    },
+    typeRow: {
+      flexDirection: "row",
+      gap: 8,
+      marginTop: 8,
+      marginBottom: 16,
+    },
+    typeButton: {
+      borderWidth: 1,
+      borderColor: t.border,
+      borderRadius: 7,
+      padding: 10,
+    },
+    selectedType: {
+      backgroundColor: "#2563eb",
+      borderColor: "#2563eb",
+    },
+    typeText: {
+      color: t.text,
+      fontWeight: "600",
+    },
+    selectedTypeText: {
+      color: "#ffffff",
+    },
+    checkboxRow: {
+      flexDirection: "row",
+      alignItems: "center",
+      marginBottom: 18,
+    },
+    checkbox: {
+      fontSize: 22,
+      marginRight: 8,
+    },
+    checkboxLabel: {
+      fontSize: 15,
+      color: t.text,
+    },
+    cancelButton: {
+      alignItems: "center",
+      padding: 12,
+    },
+    cancelText: {
+      color: t.danger,
+      fontWeight: "600",
+    },
+    emptyText: {
+      textAlign: "center",
+      color: t.textMuted,
+      marginTop: 25,
+    },
+    errorText: {
+      color: t.danger,
+      marginBottom: 12,
+    },
+  });

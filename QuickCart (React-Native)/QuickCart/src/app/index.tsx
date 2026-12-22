@@ -7,6 +7,7 @@ import { router } from "expo-router";
 import { isBiometricEnabled } from "../services/biometricPreference";
 import { authenticateWithBiometrics } from "../services/biometricService";
 import { getToken } from "../services/tokenService";
+import { useTheme } from "../theme";
 
 // The first screen when QuickCart opens. It only decides where to go next:
 //   - not logged in                      -> Login
@@ -15,6 +16,7 @@ import { getToken } from "../services/tokenService";
 //                                            failed or cancelled -> the Locked screen
 //   - logged in, biometric unlock is OFF -> Login, as before
 export default function Index() {
+  const theme = useTheme();
   useEffect(() => {
     // If the screen is closed while we wait, do not navigate afterwards
     let active = true;
@@ -55,7 +57,7 @@ export default function Index() {
         flex: 1,
         justifyContent: "center",
         alignItems: "center",
-        backgroundColor: "#f5f5f5",
+        backgroundColor: theme.bg,
       }}
     >
       <ActivityIndicator size="large" color="#00796b" />

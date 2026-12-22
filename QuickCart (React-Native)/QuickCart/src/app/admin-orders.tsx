@@ -1,11 +1,10 @@
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useRef, useState, useMemo } from "react";
 
 import {
   ActivityIndicator,
   Pressable,
   ScrollView,
   StyleSheet,
-  Text,
   View,
 } from "react-native";
 
@@ -14,8 +13,13 @@ import { router, useFocusEffect } from "expo-router";
 import { getAllOrders } from "../services/orderService";
 
 import type { OrderResponse, OrderStatus } from "../types/order";
+import { Text } from "../components/themed";
+import { useTheme, type Theme } from "../theme";
 
 export default function AdminOrdersScreen() {
+  const theme = useTheme();
+  const styles = useMemo(() => makeStyles(theme), [theme]);
+
   const [orders, setOrders] = useState<OrderResponse[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -216,148 +220,149 @@ export default function AdminOrdersScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: "#f5f5f5",
-  },
-  center: {
-    flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-    padding: 24,
-  },
-  header: {
-    backgroundColor: "#ffffff",
-    padding: 16,
-  },
-  backLink: {
-    color: "#00796b",
-    fontSize: 15,
-    marginBottom: 12,
-  },
-  heading: {
-    fontSize: 23,
-    fontWeight: "bold",
-    color: "#00695c",
-  },
-  refreshButton: {
-    backgroundColor: "#00796b",
-    padding: 10,
-    borderRadius: 6,
-    alignSelf: "flex-start",
-    marginTop: 12,
-  },
-  scrollContent: {
-    paddingBottom: 25,
-  },
-  summaryContainer: {
-    flexDirection: "row",
-    margin: 8,
-    gap: 8,
-  },
-  summaryCard: {
-    flex: 1,
-    backgroundColor: "#ffffff",
-    padding: 12,
-    borderRadius: 8,
-    alignItems: "center",
-    elevation: 2,
-  },
-  summaryNumber: {
-    fontSize: 25,
-    fontWeight: "bold",
-    color: "#00695c",
-  },
-  summaryLabel: {
-    fontSize: 11,
-    color: "#666666",
-    textAlign: "center",
-    marginTop: 5,
-  },
-  sectionHeading: {
-    fontSize: 19,
-    fontWeight: "bold",
-    margin: 12,
-  },
-  orderCard: {
-    backgroundColor: "#ffffff",
-    marginHorizontal: 12,
-    marginVertical: 7,
-    padding: 16,
-    borderRadius: 10,
-    elevation: 2,
-  },
-  orderHeader: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-  },
-  orderId: {
-    fontSize: 18,
-    fontWeight: "bold",
-    color: "#00695c",
-  },
-  status: {
-    fontWeight: "bold",
-    fontSize: 13,
-  },
-  date: {
-    color: "#777777",
-    marginTop: 8,
-  },
-  divider: {
-    height: 1,
-    backgroundColor: "#eeeeee",
-    marginVertical: 12,
-  },
-  orderInfo: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    marginVertical: 5,
-  },
-  label: {
-    color: "#666666",
-  },
-  value: {
-    fontWeight: "bold",
-  },
-  totalAmount: {
-    fontSize: 17,
-    fontWeight: "bold",
-    color: "#00695c",
-  },
-  detailsLink: {
-    color: "#00796b",
-    fontWeight: "bold",
-    textAlign: "right",
-    marginTop: 12,
-  },
-  message: {
-    marginTop: 10,
-    color: "#777777",
-  },
-  error: {
-    color: "#d32f2f",
-    marginBottom: 15,
-    textAlign: "center",
-  },
-  refreshError: {
-    color: "#d32f2f",
-    padding: 10,
-  },
-  emptyMessage: {
-    textAlign: "center",
-    padding: 30,
-    color: "#777777",
-  },
-  primaryButton: {
-    backgroundColor: "#00796b",
-    padding: 13,
-    borderRadius: 8,
-  },
-  buttonText: {
-    color: "#ffffff",
-    fontWeight: "bold",
-  },
-});
+const makeStyles = (t: Theme) =>
+  StyleSheet.create({
+    container: {
+      flex: 1,
+      backgroundColor: t.bg,
+    },
+    center: {
+      flex: 1,
+      justifyContent: "center",
+      alignItems: "center",
+      padding: 24,
+    },
+    header: {
+      backgroundColor: t.surface,
+      padding: 16,
+    },
+    backLink: {
+      color: t.primaryDark,
+      fontSize: 15,
+      marginBottom: 12,
+    },
+    heading: {
+      fontSize: 23,
+      fontWeight: "bold",
+      color: t.primaryDark,
+    },
+    refreshButton: {
+      backgroundColor: t.primary,
+      padding: 10,
+      borderRadius: 6,
+      alignSelf: "flex-start",
+      marginTop: 12,
+    },
+    scrollContent: {
+      paddingBottom: 25,
+    },
+    summaryContainer: {
+      flexDirection: "row",
+      margin: 8,
+      gap: 8,
+    },
+    summaryCard: {
+      flex: 1,
+      backgroundColor: t.surface,
+      padding: 12,
+      borderRadius: 8,
+      alignItems: "center",
+      elevation: 2,
+    },
+    summaryNumber: {
+      fontSize: 25,
+      fontWeight: "bold",
+      color: t.primaryDark,
+    },
+    summaryLabel: {
+      fontSize: 11,
+      color: t.textMuted,
+      textAlign: "center",
+      marginTop: 5,
+    },
+    sectionHeading: {
+      fontSize: 19,
+      fontWeight: "bold",
+      margin: 12,
+    },
+    orderCard: {
+      backgroundColor: t.surface,
+      marginHorizontal: 12,
+      marginVertical: 7,
+      padding: 16,
+      borderRadius: 10,
+      elevation: 2,
+    },
+    orderHeader: {
+      flexDirection: "row",
+      justifyContent: "space-between",
+      alignItems: "center",
+    },
+    orderId: {
+      fontSize: 18,
+      fontWeight: "bold",
+      color: t.primaryDark,
+    },
+    status: {
+      fontWeight: "bold",
+      fontSize: 13,
+    },
+    date: {
+      color: t.textMuted,
+      marginTop: 8,
+    },
+    divider: {
+      height: 1,
+      backgroundColor: t.bg,
+      marginVertical: 12,
+    },
+    orderInfo: {
+      flexDirection: "row",
+      justifyContent: "space-between",
+      marginVertical: 5,
+    },
+    label: {
+      color: t.textMuted,
+    },
+    value: {
+      fontWeight: "bold",
+    },
+    totalAmount: {
+      fontSize: 17,
+      fontWeight: "bold",
+      color: t.primaryDark,
+    },
+    detailsLink: {
+      color: t.primaryDark,
+      fontWeight: "bold",
+      textAlign: "right",
+      marginTop: 12,
+    },
+    message: {
+      marginTop: 10,
+      color: t.textMuted,
+    },
+    error: {
+      color: t.danger,
+      marginBottom: 15,
+      textAlign: "center",
+    },
+    refreshError: {
+      color: t.danger,
+      padding: 10,
+    },
+    emptyMessage: {
+      textAlign: "center",
+      padding: 30,
+      color: t.textMuted,
+    },
+    primaryButton: {
+      backgroundColor: t.primary,
+      padding: 13,
+      borderRadius: 8,
+    },
+    buttonText: {
+      color: "#ffffff",
+      fontWeight: "bold",
+    },
+  });

@@ -1,6 +1,9 @@
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 
 import { PRIMARY_DARK, PRIMARY_LIGHT, TEXT_MUTED } from "../utils/chartColors";
+import { useMemo } from "react";
+import { Text } from "../../../components/themed";
+import { useTheme, type Theme } from "../../../theme";
 
 // A small summary box: a big value with a short label under it.
 //   ┌──────────┐
@@ -15,6 +18,9 @@ type Props = {
 };
 
 export default function StatTile({ label, value }: Props) {
+  const theme = useTheme();
+  const styles = useMemo(() => makeStyles(theme), [theme]);
+
   return (
     <View style={styles.tile}>
       {/* adjustsFontSizeToFit shrinks a long amount instead of cutting it off */}
@@ -33,23 +39,24 @@ export default function StatTile({ label, value }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
-  tile: {
-    flex: 1,
-    backgroundColor: PRIMARY_LIGHT,
-    borderRadius: 10,
-    paddingVertical: 12,
-    paddingHorizontal: 10,
-    alignItems: "center",
-  },
-  value: {
-    fontSize: 18,
-    fontWeight: "700",
-    color: PRIMARY_DARK,
-  },
-  label: {
-    marginTop: 2,
-    fontSize: 12,
-    color: TEXT_MUTED,
-  },
-});
+const makeStyles = (t: Theme) =>
+  StyleSheet.create({
+    tile: {
+      flex: 1,
+      backgroundColor: PRIMARY_LIGHT,
+      borderRadius: 10,
+      paddingVertical: 12,
+      paddingHorizontal: 10,
+      alignItems: "center",
+    },
+    value: {
+      fontSize: 18,
+      fontWeight: "700",
+      color: PRIMARY_DARK,
+    },
+    label: {
+      marginTop: 2,
+      fontSize: 12,
+      color: TEXT_MUTED,
+    },
+  });

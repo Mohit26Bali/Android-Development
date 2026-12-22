@@ -1,10 +1,12 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 
 import { BarChart } from "react-native-gifted-charts";
 
 import { PRIMARY, TEXT, TEXT_MUTED } from "../utils/chartColors";
+import { Text } from "../../../components/themed";
+import { useTheme, type Theme } from "../../../theme";
 
 // One bar of the chart. The screen decides the texts, so the same chart
 // can draw rupees (customer) or order counts (admin).
@@ -38,6 +40,9 @@ export default function TrendChart({
   formatAxis,
   hint = "Tap a bar for details",
 }: Props) {
+  const theme = useTheme();
+  const styles = useMemo(() => makeStyles(theme), [theme]);
+
   const [width, setWidth] = useState(0);
   const [selected, setSelected] = useState(-1);
 
@@ -136,27 +141,28 @@ function niceScale(biggest: number): { max: number; step: number } {
   return { max, step: max / 4 };
 }
 
-const styles = StyleSheet.create({
-  info: {
-    minHeight: 40,
-    justifyContent: "center",
-    marginBottom: 8,
-  },
-  infoTitle: {
-    fontSize: 14,
-    fontWeight: "700",
-    color: TEXT,
-  },
-  infoCaption: {
-    fontSize: 13,
-    color: TEXT_MUTED,
-  },
-  hint: {
-    fontSize: 13,
-    color: TEXT_MUTED,
-  },
-  axisText: {
-    fontSize: 10,
-    color: TEXT_MUTED,
-  },
-});
+const makeStyles = (t: Theme) =>
+  StyleSheet.create({
+    info: {
+      minHeight: 40,
+      justifyContent: "center",
+      marginBottom: 8,
+    },
+    infoTitle: {
+      fontSize: 14,
+      fontWeight: "700",
+      color: TEXT,
+    },
+    infoCaption: {
+      fontSize: 13,
+      color: TEXT_MUTED,
+    },
+    hint: {
+      fontSize: 13,
+      color: TEXT_MUTED,
+    },
+    axisText: {
+      fontSize: 10,
+      color: TEXT_MUTED,
+    },
+  });

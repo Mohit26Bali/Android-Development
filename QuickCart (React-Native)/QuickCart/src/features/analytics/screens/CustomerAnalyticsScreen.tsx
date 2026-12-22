@@ -24,12 +24,16 @@ import {
   formatRupees,
   formatShortRupees,
 } from "../utils/chartFormat";
+import { useTheme, type Theme } from "../../../theme";
 
 // The customer's analytics: three charts about their OWN orders.
 //   1. Spending by category   (donut)
 //   2. Order value over time  (bars, with Daily / Weekly / Monthly)
 //   3. Monthly spending       (donut)
 export default function CustomerAnalyticsScreen() {
+  const theme = useTheme();
+  const styles = useMemo(() => makeStyles(theme), [theme]);
+
   const [period, setPeriod] = useState<AnalyticsPeriod>("DAILY");
 
   // Each chart loads on its own, so one failing does not hide the others
@@ -144,18 +148,19 @@ export default function CustomerAnalyticsScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: "#f5f5f5",
-  },
-  content: {
-    padding: 16,
-    paddingBottom: 32,
-  },
-  tiles: {
-    flexDirection: "row",
-    gap: 8,
-    marginBottom: 16,
-  },
-});
+const makeStyles = (t: Theme) =>
+  StyleSheet.create({
+    container: {
+      flex: 1,
+      backgroundColor: t.bg,
+    },
+    content: {
+      padding: 16,
+      paddingBottom: 32,
+    },
+    tiles: {
+      flexDirection: "row",
+      gap: 8,
+      marginBottom: 16,
+    },
+  });

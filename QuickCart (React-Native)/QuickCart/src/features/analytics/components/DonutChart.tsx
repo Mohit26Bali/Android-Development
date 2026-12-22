@@ -1,11 +1,13 @@
 import { useMemo, useState } from "react";
 
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 
 import { PieChart } from "react-native-gifted-charts";
 
 import { formatPercent, formatRupees } from "../utils/chartFormat";
 import { PRIMARY_DARK, TEXT, TEXT_MUTED } from "../utils/chartColors";
+import { Text } from "../../../components/themed";
+import { useTheme, type Theme } from "../../../theme";
 
 // One slice of the donut. The colour comes from chartColors.ts.
 export type DonutSlice = {
@@ -30,6 +32,9 @@ export default function DonutChart({
   centerLabel,
   formatValue = formatRupees,
 }: Props) {
+  const theme = useTheme();
+  const styles = useMemo(() => makeStyles(theme), [theme]);
+
   const [width, setWidth] = useState(0);
   // The tapped slice, or -1 when none is tapped
   const [selected, setSelected] = useState(-1);
@@ -106,30 +111,31 @@ export default function DonutChart({
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    alignItems: "center",
-    paddingVertical: 8,
-  },
-  center: {
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  centerLabel: {
-    fontSize: 12,
-    color: TEXT_MUTED,
-    textAlign: "center",
-  },
-  centerValue: {
-    marginTop: 2,
-    fontSize: 18,
-    fontWeight: "700",
-    color: PRIMARY_DARK,
-  },
-  centerPercent: {
-    marginTop: 2,
-    fontSize: 12,
-    fontWeight: "600",
-    color: TEXT,
-  },
-});
+const makeStyles = (t: Theme) =>
+  StyleSheet.create({
+    container: {
+      alignItems: "center",
+      paddingVertical: 8,
+    },
+    center: {
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    centerLabel: {
+      fontSize: 12,
+      color: TEXT_MUTED,
+      textAlign: "center",
+    },
+    centerValue: {
+      marginTop: 2,
+      fontSize: 18,
+      fontWeight: "700",
+      color: PRIMARY_DARK,
+    },
+    centerPercent: {
+      marginTop: 2,
+      fontSize: 12,
+      fontWeight: "600",
+      color: TEXT,
+    },
+  });
