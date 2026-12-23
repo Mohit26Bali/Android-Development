@@ -21,6 +21,9 @@ import { useTheme, type Theme } from "../theme";
 
 // The moves the backend allows from each status (it checks again on its side)
 const NEXT_STATUSES: Record<OrderStatus, OrderStatus[]> = {
+  // Unpaid online orders can only be cancelled: payment confirms them
+  PENDING_PAYMENT: ["CANCELLED"],
+  PAYMENT_FAILED: ["CANCELLED"],
   PLACED: ["CONFIRMED", "CANCELLED"],
   CONFIRMED: ["SHIPPED", "CANCELLED"],
   SHIPPED: ["DELIVERED"],

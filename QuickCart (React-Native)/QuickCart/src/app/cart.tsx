@@ -28,7 +28,8 @@ import {
 
 import { getProducts } from "../services/productService";
 import { getAddresses } from "../services/addressService";
-import { placeOrder } from "../services/orderService";
+import { cancelOrder, placeOrder } from "../services/orderService";
+import { reconcilePayment } from "../services/paymentService";
 
 import type { CartItemResponse, CartResponse } from "../types/cartApi";
 import type { Product } from "../types/product";
@@ -287,6 +288,136 @@ export default function CartScreen() {
     }
   }
 
+  // PAY ONLINE (Razorpay): checks the cart and address, then opens the
+  // payment screen (app/payment.tsx), which does the paying
+  function handlePayOnline() {
+    if (actionLoading) return;
+
+    if (!cart || cart.items.length === 0) {
+      Alert.alert("Empty Cart", "Please add products before checkout.");
+      return;
+    }
+
+    if (addresses.length === 0) {
+      Alert.alert(
+        "Delivery Address Required",
+        "Please add a delivery address before paying.",
+        [
+          { text: "Cancel", style: "cancel" },
+          { text: "Add Address", onPress: () => router.push("/addresses") },
+        ],
+      );
+      return;
+    }
+
+    if (selectedAddressId === null) {
+      Alert.alert(
+        "Select Delivery Address",
+        "Please select a delivery address before paying.",
+      );
+      return;
+    }
+
+    // The payment screen shows the summary and does the paying
+    router.push({
+      pathname: "/payment",
+      params: { addressId: String(selectedAddressId) },
+    } as never);
+  }
+
+  // Asks the backend (which asks Razorpay) whether a payment was made that we
+  // never heard about, for example when the browser closed right after paying.
+  // Returns true if an order was settled, and tells the customer.
+  async function settleIfPaid(): Promise<boolean> {
+    try {
+      const result = await reconcilePayment();
+      if (!result.paid || !result.order) return false;
+
+      setCart(await getCart());
+      const order = result.order;
+
+      if (order.status === "CANCELLED") {
+        Alert.alert(
+          "Payment received, but...",
+          "An item sold out while you were paying, so the order was cancelled. Your payment will be refunded.",
+        );
+      } else {
+        Alert.alert(
+          "Payment received",
+          `Order #${order.orderId} is confirmed. Total: ₹${order.totalAmount.toFixed(2)}`,
+          [
+            {
+              text: "View order",
+              onPress: () =>
+                router.replace({
+                  pathname: "/order-details",
+                  params: { orderId: String(order.orderId) },
+                } as never),
+            },
+          ],
+        );
+      }
+      return true;
+    } catch (err) {
+      if (err instanceof SessionExpiredError) {
+        await endSession();
+      }
+      return false;
+    }
+  }
+
+  // The "I already paid" button in the locked-cart banner
+  async function handleCheckStatus() {
+    if (actionLoading) return;
+    setActionLoading(true);
+    const settled = await settleIfPaid();
+    setActionLoading(false);
+
+    if (!settled) {
+      Alert.alert(
+        "No payment found yet",
+        "If you just paid, wait a few seconds and try again. Otherwise tap Pay now to pay for this order.",
+      );
+    }
+  }
+
+  // Cancel the order that is waiting for payment, which unlocks the cart
+  function handleCancelUnpaid() {
+    if (actionLoading || unpaidOrderId === null) return;
+
+    Alert.alert(
+      "Cancel this order?",
+      "Nothing was charged. Your cart will be unlocked so you can change it.",
+      [
+        { text: "Keep it", style: "cancel" },
+        {
+          text: "Cancel order",
+          style: "destructive",
+          onPress: async () => {
+            try {
+              setActionLoading(true);
+              await cancelOrder(unpaidOrderId);
+              setCart(await getCart());
+            } catch (err) {
+              if (err instanceof SessionExpiredError) {
+                await endSession();
+                return;
+              }
+              Alert.alert(
+                "Could not cancel",
+                err instanceof Error
+                  ? err.message
+                  : "Unable to cancel the order.",
+              );
+            } finally {
+              setActionLoading(false);
+            }
+          },
+        },
+      ],
+    );
+  }
+
   // Display loading screen
   if (loading) {
     return (
@@ -324,6 +455,10 @@ export default function CartScreen() {
   const cartItems = cart?.items ?? [];
   const hasItems = cartItems.length > 0;
 
+  // An online order is waiting for payment: the cart can be seen but not changed
+  const unpaidOrderId = cart?.unpaidOrderId ?? null;
+  const locked = unpaidOrderId !== null;
+
   return (
     <View style={styles.container}>
       {/* Header */}
@@ -355,6 +490,40 @@ export default function CartScreen() {
           />
         ) : (
           <>
+            {/* An online order is waiting: say so, and offer the way out */}
+            {locked && (
+              <View style={styles.lockBanner} accessibilityRole="alert">
+                <Text style={styles.lockTitle}>
+                  Order #{unpaidOrderId} is waiting for payment
+                </Text>
+                <Text style={styles.lockText}>
+                  Your cart is locked so the payment matches what you see. Pay
+                  for it with the button below, or cancel the order to change
+                  your cart.
+                </Text>
+                <Pressable
+                  style={styles.lockCheck}
+                  disabled={actionLoading}
+                  onPress={handleCheckStatus}
+                  accessibilityRole="button"
+                  accessibilityLabel="I already paid. Check the payment status."
+                >
+                  <Text style={styles.lockCheckText}>
+                    I already paid: check status
+                  </Text>
+                </Pressable>
+                <Pressable
+                  style={styles.lockCancel}
+                  disabled={actionLoading}
+                  onPress={handleCancelUnpaid}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Cancel order ${unpaidOrderId}`}
+                >
+                  <Text style={styles.lockCancelText}>Cancel this order</Text>
+                </Pressable>
+              </View>
+            )}
+
             {/* Cart Items */}
             {cartItems.map((item) => {
               const product = products.find((p) => p.id === item.productId);
@@ -393,9 +562,9 @@ export default function CartScreen() {
                       <Pressable
                         style={[
                           styles.quantityButton,
-                          actionLoading && styles.disabledButton,
+                          (actionLoading || locked) && styles.disabledButton,
                         ]}
-                        disabled={actionLoading}
+                        disabled={actionLoading || locked}
                         onPress={() => decreaseQuantity(item)}
                         accessibilityRole="button"
                         accessibilityLabel={
@@ -403,7 +572,9 @@ export default function CartScreen() {
                             ? `Remove ${item.productName} from cart`
                             : `Decrease quantity of ${item.productName}`
                         }
-                        accessibilityState={{ disabled: actionLoading }}
+                        accessibilityState={{
+                          disabled: actionLoading || locked,
+                        }}
                       >
                         <Text style={styles.quantityButtonText}>−</Text>
                       </Pressable>
@@ -418,10 +589,10 @@ export default function CartScreen() {
                       <Pressable
                         style={[
                           styles.quantityButton,
-                          (actionLoading || stockLimitReached) &&
+                          (actionLoading || stockLimitReached || locked) &&
                             styles.disabledButton,
                         ]}
-                        disabled={actionLoading || stockLimitReached}
+                        disabled={actionLoading || stockLimitReached || locked}
                         onPress={() => increaseQuantity(item)}
                         accessibilityRole="button"
                         accessibilityLabel={
@@ -430,7 +601,8 @@ export default function CartScreen() {
                             : `Increase quantity of ${item.productName}`
                         }
                         accessibilityState={{
-                          disabled: actionLoading || stockLimitReached,
+                          disabled:
+                            actionLoading || stockLimitReached || locked,
                         }}
                       >
                         <Text style={styles.quantityButtonText}>+</Text>
@@ -438,9 +610,12 @@ export default function CartScreen() {
                     </View>
 
                     <Pressable
-                      disabled={actionLoading}
+                      disabled={actionLoading || locked}
                       onPress={() => handleRemove(item.itemId)}
-                      style={styles.removeButton}
+                      style={[
+                        styles.removeButton,
+                        locked && styles.disabledButton,
+                      ]}
                       accessibilityRole="button"
                       accessibilityLabel={`Remove ${item.productName} from cart`}
                     >
@@ -597,16 +772,32 @@ export default function CartScreen() {
                 styles.disabledButton,
             ]}
             disabled={actionLoading}
-            onPress={handleCheckout}
+            onPress={handlePayOnline}
             accessibilityRole="button"
-            accessibilityLabel={`Proceed to checkout, total ${(cart?.totalAmount ?? 0).toFixed(2)} rupees`}
+            accessibilityLabel={`Pay online, total ${(cart?.totalAmount ?? 0).toFixed(2)} rupees`}
             accessibilityState={{ busy: actionLoading }}
           >
             {actionLoading ? (
               <ActivityIndicator color="#ffffff" />
             ) : (
-              <Text style={styles.buttonText}>Proceed to Checkout</Text>
+              <Text style={styles.buttonText}>
+                {locked ? "Pay now" : "Pay online"}
+              </Text>
             )}
+          </Pressable>
+
+          <Pressable
+            style={[
+              styles.codButton,
+              (actionLoading || addresses.length === 0 || locked) &&
+                styles.disabledButton,
+            ]}
+            disabled={actionLoading || locked}
+            onPress={handleCheckout}
+            accessibilityRole="button"
+            accessibilityLabel="Place order and pay on delivery"
+          >
+            <Text style={styles.codText}>Pay on delivery instead</Text>
           </Pressable>
 
           {addresses.length === 0 && (
@@ -861,6 +1052,39 @@ const makeStyles = (t: Theme) =>
       justifyContent: "center",
       paddingHorizontal: 12,
     },
+    lockBanner: {
+      backgroundColor: t.primarySoft,
+      borderColor: t.primary,
+      borderWidth: 1,
+      borderRadius: 12,
+      marginHorizontal: 10,
+      marginTop: 10,
+      padding: 14,
+      gap: 6,
+    },
+    lockTitle: { color: t.primaryDark, fontWeight: "bold", fontSize: 15 },
+    lockText: { color: t.text, fontSize: 13, lineHeight: 19 },
+    lockCheck: {
+      alignSelf: "flex-start",
+      minHeight: 44,
+      justifyContent: "center",
+      paddingHorizontal: 4,
+    },
+    lockCheckText: { color: t.primaryDark, fontWeight: "bold" },
+    lockCancel: {
+      alignSelf: "flex-start",
+      minHeight: 44,
+      justifyContent: "center",
+      paddingHorizontal: 4,
+    },
+    lockCancelText: { color: t.danger, fontWeight: "bold" },
+    codButton: {
+      width: "100%",
+      minHeight: 44,
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    codText: { color: t.primaryDark, fontWeight: "bold", fontSize: 14 },
     addressHint: {
       width: "100%",
       color: t.textMuted,

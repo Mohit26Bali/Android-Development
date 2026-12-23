@@ -129,6 +129,15 @@ export default function RootLayout() {
       />
 
       <Stack.Screen
+        name="payment"
+        options={{
+          title: "Payment",
+          headerShown: false,
+          gestureEnabled: false,
+        }}
+      />
+
+      <Stack.Screen
         name="chat"
         options={{ title: "QuickCart Assistant", headerShown: false }}
       />

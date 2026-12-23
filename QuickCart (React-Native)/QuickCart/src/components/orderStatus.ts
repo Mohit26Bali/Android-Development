@@ -3,6 +3,10 @@ import type { OrderStatus } from "../types/order";
 // One colour for each stage of an order, used by the order screens
 export function statusColor(status: OrderStatus): string {
   switch (status) {
+    case "PENDING_PAYMENT":
+      return "#6a1b9a";
+    case "PAYMENT_FAILED":
+      return "#c62828";
     case "PLACED":
       return "#1565c0";
     case "CONFIRMED":
@@ -15,6 +19,18 @@ export function statusColor(status: OrderStatus): string {
       return "#c62828";
     default:
       return "#616161";
+  }
+}
+
+// What the customer reads instead of the raw status
+export function statusLabel(status: OrderStatus): string {
+  switch (status) {
+    case "PENDING_PAYMENT":
+      return "AWAITING PAYMENT";
+    case "PAYMENT_FAILED":
+      return "PAYMENT FAILED";
+    default:
+      return status;
   }
 }
 

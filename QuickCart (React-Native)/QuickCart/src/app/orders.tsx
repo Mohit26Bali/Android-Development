@@ -10,7 +10,11 @@ import {
 
 import { router, useFocusEffect } from "expo-router";
 
-import { formatOrderDate, statusColor } from "../components/orderStatus";
+import {
+  formatOrderDate,
+  statusColor,
+  statusLabel,
+} from "../components/orderStatus";
 import { SessionExpiredError } from "../services/api";
 import { getOrders } from "../services/orderService";
 import { endSession } from "../services/session";
@@ -120,7 +124,7 @@ export default function OrdersScreen() {
                       { color: statusColor(order.status) },
                     ]}
                   >
-                    {order.status}
+                    {statusLabel(order.status)}
                   </Text>
                 </View>
 

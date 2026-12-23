@@ -12,6 +12,8 @@ export type CartResponse = {
   items: CartItemResponse[];
   totalAmount: number;
   totalItems: number;
+  // Set while an online order is waiting for payment: the cart is locked
+  unpaidOrderId?: number | null;
 };
 
 export type AddCartItemRequest = {

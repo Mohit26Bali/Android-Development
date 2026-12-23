@@ -1,5 +1,11 @@
 export type OrderStatus =
-  "PLACED" | "CONFIRMED" | "SHIPPED" | "DELIVERED" | "CANCELLED";
+  | "PENDING_PAYMENT" // online order that is not paid yet
+  | "PAYMENT_FAILED"
+  | "PLACED"
+  | "CONFIRMED"
+  | "SHIPPED"
+  | "DELIVERED"
+  | "CANCELLED";
 
 export type OrderItemResponse = {
   productId: number;

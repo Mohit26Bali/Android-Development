@@ -12,7 +12,11 @@ import {
 import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
 
 import DeliveryAddress from "../components/DeliveryAddress";
-import { formatOrderDate, statusColor } from "../components/orderStatus";
+import {
+  formatOrderDate,
+  statusColor,
+  statusLabel,
+} from "../components/orderStatus";
 import { SessionExpiredError } from "../services/api";
 import { cancelOrder, getOrder } from "../services/orderService";
 import { endSession } from "../services/session";
@@ -130,7 +134,7 @@ export default function OrderDetailsScreen() {
               <Text
                 style={[styles.status, { color: statusColor(order.status) }]}
               >
-                {order.status}
+                {statusLabel(order.status)}
               </Text>
             </View>
 
@@ -168,7 +172,17 @@ export default function OrderDetailsScreen() {
             </View>
           </View>
 
-          {order.status === "PLACED" && (
+          {(order.status === "PENDING_PAYMENT" ||
+            order.status === "PAYMENT_FAILED") && (
+            <Text style={styles.unpaidNote}>
+              This order is not paid yet, so nothing was charged and no stock
+              was reserved. Go to your cart to pay again, or cancel it here.
+            </Text>
+          )}
+
+          {(order.status === "PLACED" ||
+            order.status === "PENDING_PAYMENT" ||
+            order.status === "PAYMENT_FAILED") && (
             <Pressable
               style={[styles.cancelButton, cancelling && styles.disabled]}
               disabled={cancelling}
@@ -187,6 +201,13 @@ export default function OrderDetailsScreen() {
 
 const makeStyles = (t: Theme) =>
   StyleSheet.create({
+    unpaidNote: {
+      color: t.textMuted,
+      fontSize: 13,
+      lineHeight: 19,
+      marginTop: 14,
+      textAlign: "center",
+    },
     container: {
       flex: 1,
       backgroundColor: t.bg,

@@ -60,6 +60,10 @@ export default function AdminOrdersScreen() {
 
   function getStatusColor(status: OrderStatus) {
     switch (status) {
+      case "PENDING_PAYMENT":
+        return "#6a1b9a";
+      case "PAYMENT_FAILED":
+        return "#c62828";
       case "PLACED":
         return "#1565c0";
       case "CONFIRMED":

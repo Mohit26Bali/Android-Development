@@ -9,7 +9,7 @@ import { endSession } from "../services/session";
 import { useTheme, type Theme } from "../theme";
 import type { OrderStatus } from "../types/order";
 import Icon from "./Icon";
-import { formatOrderDate, statusColor } from "./orderStatus";
+import { formatOrderDate, statusColor, statusLabel } from "./orderStatus";
 import StockBadge from "./StockBadge";
 
 // A product the assistant found: picture, price, stock and an Add button
@@ -135,7 +135,9 @@ export function ChatOrderCard({
       </View>
 
       <View style={[styles.pill, { backgroundColor: color }]}>
-        <Text style={styles.pillText}>{order.status}</Text>
+        <Text style={styles.pillText}>
+          {statusLabel(order.status as OrderStatus)}
+        </Text>
       </View>
     </Pressable>
   );
