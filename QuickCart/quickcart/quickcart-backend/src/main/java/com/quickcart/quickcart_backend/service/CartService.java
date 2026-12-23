@@ -4,11 +4,13 @@ import com.quickcart.quickcart_backend.dto.CartItemResponse;
 import com.quickcart.quickcart_backend.dto.CartResponse;
 import com.quickcart.quickcart_backend.entity.Cart;
 import com.quickcart.quickcart_backend.entity.CartItem;
+import com.quickcart.quickcart_backend.entity.OrderStatus;
 import com.quickcart.quickcart_backend.entity.Role;
 import com.quickcart.quickcart_backend.entity.User;
 import com.quickcart.quickcart_backend.model.Product;
 import com.quickcart.quickcart_backend.repository.CartItemRepository;
 import com.quickcart.quickcart_backend.repository.CartRepository;
+import com.quickcart.quickcart_backend.repository.OrderRepository;
 import com.quickcart.quickcart_backend.repository.ProductRepository;
 import com.quickcart.quickcart_backend.repository.UserRepository;
 
@@ -28,17 +30,20 @@ public class CartService {
     private final CartItemRepository cartItemRepository;
     private final ProductRepository productRepository;
     private final UserRepository userRepository;
+    private final OrderRepository orderRepository;
 
     public CartService(
             CartRepository cartRepository,
             CartItemRepository cartItemRepository,
             ProductRepository productRepository,
-            UserRepository userRepository) {
+            UserRepository userRepository,
+            OrderRepository orderRepository) {
 
         this.cartRepository = cartRepository;
         this.cartItemRepository = cartItemRepository;
         this.productRepository = productRepository;
         this.userRepository = userRepository;
+        this.orderRepository = orderRepository;
     }
 
     private User getCustomer(String email) {
@@ -62,6 +67,38 @@ public class CartService {
                 .orElseGet(() -> cartRepository.save(new Cart(user)));
     }
 
+    // The order this customer still has to pay for, if any
+    private Long unpaidOrderId(Long userId) {
+        return orderRepository
+                .findFirstByUserIdAndStatusInOrderByOrderDateDesc(
+                        userId,
+                        List.of(OrderStatus.PENDING_PAYMENT, OrderStatus.PAYMENT_FAILED))
+                .map(order -> order.getId())
+                .orElse(null);
+    }
+
+    // Used by every change to the cart. Locks the cart, and refuses while an
+    // online order is waiting for payment (or for a retry): the payment must
+    // match what the customer saw, so the cart stays as it is until the
+    // customer pays, or cancels that order.
+    private Cart getCartForModification(User user) {
+
+        getOrCreateCart(user);
+
+        Cart cart = cartRepository.findByUserIdForUpdate(user.getId())
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Shopping cart not found"));
+
+        if (unpaidOrderId(user.getId()) != null) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Your cart is locked while an order is waiting for payment. "
+                            + "Pay for that order or cancel it first.");
+        }
+
+        return cart;
+    }
+
     // Mapped here, inside the transaction, while lazy relations can still load
     private CartResponse toCartResponse(Cart cart) {
 
@@ -83,7 +120,8 @@ public class CartService {
                 .mapToInt(CartItemResponse::quantity)
                 .sum();
 
-        return new CartResponse(cart.getId(), items, totalAmount, totalItems);
+        return new CartResponse(cart.getId(), items, totalAmount, totalItems,
+                unpaidOrderId(cart.getUser().getId()));
     }
 
     public CartResponse getCart(String email) {
@@ -113,7 +151,7 @@ public class CartService {
         }
 
         User user = getCustomer(email);
-        Cart cart = getOrCreateCart(user);
+        Cart cart = getCartForModification(user);
 
         Product product = productRepository.findById(productId)
                 .orElseThrow(() -> new ResponseStatusException(
@@ -152,7 +190,7 @@ public class CartService {
         }
 
         User user = getCustomer(email);
-        Cart cart = getOrCreateCart(user);
+        Cart cart = getCartForModification(user);
 
         CartItem item = cartItemRepository
                 .findByIdAndCartId(itemId, cart.getId())
@@ -169,7 +207,7 @@ public class CartService {
     public CartResponse removeItem(String email, Long itemId) {
 
         User user = getCustomer(email);
-        Cart cart = getOrCreateCart(user);
+        Cart cart = getCartForModification(user);
 
         CartItem item = cartItemRepository
                 .findByIdAndCartId(itemId, cart.getId())
@@ -184,7 +222,7 @@ public class CartService {
     public CartResponse clearCart(String email) {
 
         User user = getCustomer(email);
-        Cart cart = getOrCreateCart(user);
+        Cart cart = getCartForModification(user);
 
         cart.getItems().clear();
 

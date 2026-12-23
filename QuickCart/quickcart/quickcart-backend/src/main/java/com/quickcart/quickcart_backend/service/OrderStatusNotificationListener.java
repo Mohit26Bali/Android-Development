@@ -37,6 +37,8 @@ public class OrderStatusNotificationListener {
 
     static String titleFor(OrderStatus status) {
         return switch (status) {
+            case PENDING_PAYMENT -> "Payment pending";
+            case PAYMENT_FAILED -> "Payment failed";
             case PLACED -> "Order placed";
             case CONFIRMED -> "Order confirmed";
             case SHIPPED -> "Order shipped";
@@ -47,6 +49,8 @@ public class OrderStatusNotificationListener {
 
     static String messageFor(OrderStatus status) {
         return switch (status) {
+            case PENDING_PAYMENT -> "is waiting for your payment.";
+            case PAYMENT_FAILED -> "payment did not go through. Please try again.";
             case PLACED -> "has been placed. Thank you for shopping with QuickCart!";
             case CONFIRMED -> "has been confirmed and is being prepared.";
             case SHIPPED -> "is on its way to you.";

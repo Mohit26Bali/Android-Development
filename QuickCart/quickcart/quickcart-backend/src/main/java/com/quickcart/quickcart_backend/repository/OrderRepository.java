@@ -10,6 +10,7 @@ import org.springframework.data.repository.query.Param;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
@@ -25,6 +26,14 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
     Optional<Order> findByIdForUpdate(@Param("id") Long id);
 
     Optional<Order> findByIdAndUserId(Long orderId, Long userId);
+
+    // A customer's unpaid online orders
+    List<Order> findByUserIdAndStatusIn(Long userId, Collection<OrderStatus> statuses);
+
+    // The latest unpaid order of a customer (waiting for payment, or failed and
+    // waiting for a retry). There is normally at most one.
+    Optional<Order> findFirstByUserIdAndStatusInOrderByOrderDateDesc(
+            Long userId, Collection<OrderStatus> statuses);
 
     // ---------------- Analytics ----------------
     // These return only the date and the amount of each order, not whole orders.
@@ -44,12 +53,12 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
             select o.orderDate as orderDate, o.totalAmount as totalAmount
             from Order o
             where o.user.id = :userId
-              and o.status <> :excluded
+              and o.status not in :excluded
               and o.orderDate >= :from
               and o.orderDate < :to
             """)
     List<OrderAmountRow> findAmountsForUser(@Param("userId") Long userId,
-                                            @Param("excluded") OrderStatus excluded,
+                                            @Param("excluded") Collection<OrderStatus> excluded,
                                             @Param("from") LocalDateTime from,
                                             @Param("to") LocalDateTime to);
 
@@ -61,7 +70,7 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
               and o.orderDate >= :from
               and o.orderDate < :to
             """)
-    List<OrderAmountRow> findAmountsForAll(@Param("excluded") OrderStatus excluded,
+    List<OrderAmountRow> findAmountsForAll(@Param("excluded") Collection<OrderStatus> excluded,
                                            @Param("from") LocalDateTime from,
                                            @Param("to") LocalDateTime to);
 

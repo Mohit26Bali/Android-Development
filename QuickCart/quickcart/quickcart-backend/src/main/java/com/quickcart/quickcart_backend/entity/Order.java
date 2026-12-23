@@ -1,6 +1,8 @@
 package com.quickcart.quickcart_backend.entity;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 import org.hibernate.annotations.ColumnDefault;
 
 import java.math.BigDecimal;
@@ -27,8 +29,11 @@ public class Order {
     @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal totalAmount = BigDecimal.ZERO;
 
+    // Stored as plain text (not a MySQL ENUM), so adding a new status later
+    // never needs a column change
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
+    @JdbcTypeCode(SqlTypes.VARCHAR)
+    @Column(nullable = false, length = 20)
     private OrderStatus status;
 
     // True once this order has taken units out of stock. Orders placed before

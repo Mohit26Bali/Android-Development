@@ -45,7 +45,11 @@ import java.util.Map;
 public class AnalyticsService {
 
     // Orders with this status are left out of every number
-    private static final OrderStatus EXCLUDED = OrderStatus.CANCELLED;
+    // Cancelled orders and orders still waiting for payment are not sales
+    private static final List<OrderStatus> EXCLUDED = List.of(
+            OrderStatus.CANCELLED,
+            OrderStatus.PENDING_PAYMENT,
+            OrderStatus.PAYMENT_FAILED);
 
     private final OrderRepository orderRepository;
     private final OrderItemRepository orderItemRepository;

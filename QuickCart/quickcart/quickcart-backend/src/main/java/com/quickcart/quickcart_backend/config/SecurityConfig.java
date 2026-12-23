@@ -49,6 +49,11 @@ public class SecurityConfig {
                     "/v3/api-docs/**"
                 ).permitAll()
 
+                // The payment page opens in the phone's browser (no login there)
+                // and Razorpay calls the webhook itself. The page holds only the
+                // public key; the webhook is protected by its own signature.
+                .requestMatchers("/pay/**", "/api/payments/webhook").permitAll()
+
                 // Lets error responses (400, 409...) reach the caller
                 .requestMatchers("/error").permitAll()
 
@@ -71,6 +76,9 @@ public class SecurityConfig {
                 ).hasRole("ADMIN")
 
                 .requestMatchers("/api/cart/**").hasRole("CUSTOMER")
+
+                // Online payment: customers only
+                .requestMatchers("/api/payments/**").hasRole("CUSTOMER")
 
                 // Orders: a customer places and sees their own.
                 // Admins manage all orders through /api/admin/orders
