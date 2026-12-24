@@ -17,5 +17,5 @@ export const PICKUP_OPTIONS: PickupOption[] = [
 
 // "Now + N hours" in the backend's date format. Call it when the form is submitted,
 // so the time counts from the moment the donor taps "Create", not from when they picked a button.
-export const availableUntilFrom = (hours: number) =>
-  toLocalIso(new Date(Date.now() + hours * 60 * 60 * 1000));
+export const availableUntilFrom = (hours: number, nowMs: number = Date.now()) =>
+  toLocalIso(new Date(nowMs + hours * 60 * 60 * 1000));

@@ -5,8 +5,8 @@
 //   <TextField label="Password" value={password} onChangeText={setPassword} secureTextEntry />
 //
 // It accepts every normal TextInput property (keyboardType, maxLength, returnKeyType...).
-import { useState } from "react";
-import { Pressable, StyleProp, StyleSheet, Text, TextInput, TextInputProps, View, ViewStyle } from "react-native";
+import { Ref, useState } from "react";
+import { Pressable, StyleProp, StyleSheet, Text, TextInput, TextInputInstance, TextInputProps, View, ViewStyle } from "react-native";
 
 import { components, spacing, typography } from "../../theme";
 import {
@@ -24,6 +24,7 @@ interface TextFieldProps extends Omit<TextInputProps, "style"> {
   error?: string; // shown in red under the field; also turns the border red
   helper?: string; // small grey hint under the field (hidden while there is an error)
   containerStyle?: StyleProp<ViewStyle>;
+  inputRef?: Ref<TextInputInstance>; // lets a screen move the cursor here (e.g. from the email field)
 }
 
 export function TextField({
@@ -31,6 +32,7 @@ export function TextField({
   error,
   helper,
   containerStyle,
+  inputRef,
   secureTextEntry,
   multiline,
   editable = true,
@@ -55,6 +57,7 @@ export function TextField({
       >
         <TextInput
           {...inputProps}
+          ref={inputRef}
           style={[styles.input, multiline && styles.inputMultiline]}
           placeholderTextColor={FIELD_PLACEHOLDER}
           accessibilityLabel={label}

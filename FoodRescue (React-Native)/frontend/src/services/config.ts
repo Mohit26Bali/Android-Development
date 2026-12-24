@@ -13,3 +13,7 @@ export const API_URL: string = (process.env.EXPO_PUBLIC_API_URL ?? "http://10.0.
 
 // How long to wait for the server before giving up (milliseconds).
 export const REQUEST_TIMEOUT_MS = 15000;
+
+// Quick "demo login" buttons on the login screen. On by default for the hackathon demo.
+// Set EXPO_PUBLIC_SHOW_DEMO_LOGINS=false to hide them.
+export const SHOW_DEMO_LOGINS: boolean = process.env.EXPO_PUBLIC_SHOW_DEMO_LOGINS !== "false";

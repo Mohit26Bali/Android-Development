@@ -22,9 +22,14 @@ export function formatDateTime(iso: string): string {
   return `${date.getDate()} ${MONTHS[date.getMonth()]}, ${hour12}:${minutes} ${suffix}`;
 }
 
+/** Whole minutes until the deadline (zero or negative once it has passed). */
+export function minutesLeft(iso: string, now: number = Date.now()): number {
+  return Math.floor((parseLocal(iso).getTime() - now) / 60000);
+}
+
 /** Time remaining until the deadline: "3h 20m left", "45m left", "2d 4h left" or "Ended". */
 export function timeLeft(iso: string, now: number = Date.now()): string {
-  const minutes = Math.floor((parseLocal(iso).getTime() - now) / 60000);
+  const minutes = minutesLeft(iso, now);
   if (minutes <= 0) return "Ended";
   if (minutes < 60) return `${minutes}m left`;
   const hours = Math.floor(minutes / 60);
