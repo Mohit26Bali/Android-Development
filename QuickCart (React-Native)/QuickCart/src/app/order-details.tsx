@@ -176,8 +176,28 @@ export default function OrderDetailsScreen() {
             order.status === "PAYMENT_FAILED") && (
             <Text style={styles.unpaidNote}>
               This order is not paid yet, so nothing was charged and no stock
-              was reserved. Go to your cart to pay again, or cancel it here.
+              was reserved. Pay now to confirm it, or cancel it here.
             </Text>
+          )}
+
+          {(order.status === "PENDING_PAYMENT" ||
+            order.status === "PAYMENT_FAILED") && (
+            <Pressable
+              style={[styles.payButton, cancelling && styles.disabled]}
+              disabled={cancelling}
+              onPress={() =>
+                router.push({
+                  pathname: "/payment",
+                  params: { orderId: String(order.orderId) },
+                } as never)
+              }
+              accessibilityRole="button"
+              accessibilityLabel={`Pay ${order.totalAmount.toFixed(2)} rupees now`}
+            >
+              <Text style={styles.payText}>
+                Pay now ₹{order.totalAmount.toFixed(2)}
+              </Text>
+            </Pressable>
           )}
 
           {(order.status === "PLACED" ||
@@ -201,6 +221,14 @@ export default function OrderDetailsScreen() {
 
 const makeStyles = (t: Theme) =>
   StyleSheet.create({
+    payButton: {
+      backgroundColor: t.primary,
+      borderRadius: 10,
+      paddingVertical: 14,
+      alignItems: "center",
+      marginTop: 4,
+    },
+    payText: { color: t.onPrimary, fontSize: 16, fontWeight: "800" },
     unpaidNote: {
       color: t.textMuted,
       fontSize: 13,

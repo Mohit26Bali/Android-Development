@@ -318,10 +318,15 @@ export default function CartScreen() {
       return;
     }
 
-    // The payment screen shows the summary and does the paying
+    // The payment screen shows the summary and does the paying. If an unpaid
+    // order is already waiting, pay exactly that order.
+    const waiting = cart.unpaidOrderId;
     router.push({
       pathname: "/payment",
-      params: { addressId: String(selectedAddressId) },
+      params:
+        waiting != null
+          ? { orderId: String(waiting) }
+          : { addressId: String(selectedAddressId) },
     } as never);
   }
 

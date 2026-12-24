@@ -2,7 +2,9 @@ import * as Linking from "expo-linking";
 import * as WebBrowser from "expo-web-browser";
 
 import { API_BASE_URL, readError, SessionExpiredError } from "./api";
+import { getCustomerProfile } from "./customerService";
 import { getToken } from "./tokenService";
+import { toIndianMobile } from "../utils/phone";
 
 import type { OrderResponse } from "../types/order";
 
@@ -66,6 +68,30 @@ async function paymentRequest<T>(path: string, body: object): Promise<T> {
 // Step 1: the backend creates the unpaid order and the Razorpay payment
 export function startCheckout(addressId: number | null): Promise<Checkout> {
   return paymentRequest<Checkout>("/checkout", addressId ? { addressId } : {});
+}
+
+// Same as startCheckout, for an order that already exists and is unpaid
+// (the "Pay now" button on an order). Reuses its open payment attempt.
+type PaymentOrder = {
+  orderId: number;
+  paymentId: number;
+  razorpayOrderId: string;
+  razorpayKeyId: string;
+  amount: number; // paise
+  currency: string;
+  attemptNumber: number;
+};
+
+export async function createPaymentOrder(orderId: number): Promise<Checkout> {
+  const p = await paymentRequest<PaymentOrder>(`/orders/${orderId}`, {});
+  return {
+    orderId: p.orderId,
+    attemptNumber: p.attemptNumber,
+    razorpayOrderId: p.razorpayOrderId,
+    amountPaise: p.amount,
+    currency: p.currency,
+    keyId: p.razorpayKeyId,
+  };
 }
 
 // Step 3: the backend checks the signature and confirms the order
@@ -134,14 +160,36 @@ function loadRazorpaySdk(): RazorpaySdk | null {
   }
 }
 
-export function payWithRazorpay(checkout: Checkout): Promise<PayResult> {
+// The customer's details, so Razorpay does not ask for them again
+export type Prefill = { name?: string; email?: string; contact?: string };
+
+// Never throws: if the profile cannot be read, Razorpay simply asks.
+export async function loadPrefill(): Promise<Prefill> {
+  try {
+    const profile = await getCustomerProfile();
+    const contact = toIndianMobile(profile.phoneNumber);
+    return {
+      name: profile.name || undefined,
+      email: profile.email || undefined,
+      ...(contact ? { contact } : {}),
+    };
+  } catch {
+    return {};
+  }
+}
+
+export function payWithRazorpay(
+  checkout: Checkout,
+  prefill: Prefill = {},
+): Promise<PayResult> {
   const sdk = loadRazorpaySdk();
-  return sdk ? payWithSdk(sdk, checkout) : payWithBrowser(checkout);
+  return sdk ? payWithSdk(sdk, checkout, prefill) : payWithBrowser(checkout);
 }
 
 async function payWithSdk(
   sdk: RazorpaySdk,
   checkout: Checkout,
+  prefill: Prefill,
 ): Promise<PayResult> {
   try {
     const data = await sdk.open({
@@ -151,6 +199,7 @@ async function payWithSdk(
       order_id: checkout.razorpayOrderId,
       name: "QuickCart",
       description: `Order #${checkout.orderId}`,
+      prefill,
       theme: { color: "#2563eb" },
     });
 
