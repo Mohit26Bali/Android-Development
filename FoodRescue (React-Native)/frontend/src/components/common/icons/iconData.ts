@@ -1,7 +1,22 @@
-// Generated from assets/icons/*.svg by a script. Duotone brand colours: do not recolour.
+// Generated from assets/icons/*.svg by a script (D:\qc_tools\fr_icons.js). Do not edit by hand.
+// The duotone brand colours are part of the icons: do not recolour them.
+export type IconName =
+  | "create-donation"
+  | "discover"
+  | "donations"
+  | "history"
+  | "home"
+  | "logout"
+  | "notifications"
+  | "organisations"
+  | "profile"
+  | "reservations"
+  | "reserve"
+  | "settings";
+
 export type IconShape = { type: "path" | "circle" | "rect" } & Record<string, string>;
 
-export const iconData: Record<string, IconShape[]> = {
+export const iconData: Record<IconName, IconShape[]> = {
   "create-donation": [
     {
       "type": "rect",
@@ -234,4 +249,3 @@ export const iconData: Record<string, IconShape[]> = {
     }
   ]
 };
-

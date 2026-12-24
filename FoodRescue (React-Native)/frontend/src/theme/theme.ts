@@ -163,7 +163,9 @@ export const lightTheme = {
     secondaryHover: "#EA580C",
     secondaryPressed: "#C2410C",
     secondarySoft: brand.orangeSoft,
-    onSecondary: brand.white,
+    // Dark text, not white: white on the bright orange only reaches a contrast of 2.8 (needs 4.5).
+    // Dark text on this orange reaches 5.7. Buttons use green for the main action anyway.
+    onSecondary: neutral.gray900,
 
     // App surfaces
     background: "#F7FAF8",
