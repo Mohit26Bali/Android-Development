@@ -20,7 +20,10 @@ export function setUnauthorizedHandler(handler: (() => void) | null): void {
 }
 
 // --- Request ---------------------------------------------------------------------
-type Method = "GET" | "POST" | "PATCH";
+type Method = "GET" | "POST" | "PUT" | "PATCH";
+
+// Raw bytes (a photo upload) are sent as they are, with the type the caller names. Everything else is JSON.
+const isBytes = (body: unknown): body is Uint8Array => body instanceof Uint8Array;
 
 // The error JSON the backend always sends: { status, message, fieldErrors }.
 interface ErrorBody {
@@ -28,10 +31,10 @@ interface ErrorBody {
   fieldErrors?: Record<string, string>;
 }
 
-export async function request<T>(method: Method, path: string, body?: unknown): Promise<T> {
+export async function request<T>(method: Method, path: string, body?: unknown, timeoutMs: number = REQUEST_TIMEOUT_MS, bytesType?: string): Promise<T> {
   // AbortController lets us cancel the request if the server does not answer in time.
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
 
   try {
     const response = await fetch(`${API_URL}${path}`, {
@@ -39,10 +42,10 @@ export async function request<T>(method: Method, path: string, body?: unknown): 
       headers: {
         Accept: "application/json",
         // The backend refuses a body without this header (415), so only send it with a body.
-        ...(body !== undefined ? { "Content-Type": "application/json" } : {}),
+        ...(body !== undefined ? { "Content-Type": isBytes(body) ? (bytesType ?? "application/octet-stream") : "application/json" } : {}),
         ...(authToken ? { Authorization: `Bearer ${authToken}` } : {}),
       },
-      body: body !== undefined ? JSON.stringify(body) : undefined,
+      body: (body === undefined ? undefined : isBytes(body) ? body : JSON.stringify(body)) as BodyInit | undefined, // Expo's fetch also accepts bytes; the type lists omit it
       signal: controller.signal,
     });
 

@@ -3,10 +3,11 @@
 //   <Button title="Reserve" onPress={reserve} loading={saving} />
 //   <Button title="Cancel" variant="secondary" onPress={goBack} />
 import { ReactNode } from "react";
-import { ActivityIndicator, Pressable, StyleProp, StyleSheet, Text, View, ViewStyle } from "react-native";
+import { ActivityIndicator, StyleProp, StyleSheet, Text, View, ViewStyle } from "react-native";
 
 import { components, typography } from "../../theme";
 import { ButtonVariant, getButtonColors } from "./buttonStyles";
+import { PressableScale } from "./PressableScale";
 
 interface ButtonProps {
   title: string;
@@ -23,7 +24,7 @@ export function Button({ title, onPress, variant = "primary", size = "md", loadi
   const inactive = disabled || loading;
 
   return (
-    <Pressable
+    <PressableScale
       onPress={onPress}
       disabled={inactive}
       accessibilityRole="button"
@@ -52,7 +53,7 @@ export function Button({ title, onPress, variant = "primary", size = "md", loadi
           </View>
         );
       }}
-    </Pressable>
+    </PressableScale>
   );
 }
 

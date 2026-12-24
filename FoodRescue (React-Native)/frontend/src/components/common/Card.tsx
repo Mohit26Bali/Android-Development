@@ -4,9 +4,10 @@
 //   <Card onPress={() => open(donation.id)}> ...content... </Card>
 //   <Card> ...content, not tappable... </Card>
 import { ReactNode } from "react";
-import { Pressable, StyleProp, StyleSheet, View, ViewStyle } from "react-native";
+import { StyleProp, StyleSheet, View, ViewStyle } from "react-native";
 
 import { components, elevation, theme } from "../../theme";
+import { PressableScale } from "./PressableScale";
 
 interface CardProps {
   children: ReactNode;
@@ -21,14 +22,14 @@ export function Card({ children, onPress, accessibilityLabel, style }: CardProps
   }
 
   return (
-    <Pressable
+    <PressableScale
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
       style={({ pressed }) => [styles.card, pressed && styles.pressed, style]}
     >
       {children}
-    </Pressable>
+    </PressableScale>
   );
 }
 

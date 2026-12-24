@@ -6,6 +6,7 @@ import { StatusBar } from "expo-status-bar";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
 import { AuthProvider } from "./src/context/AuthContext";
+import { ToastHost } from "./src/components/feedback/ToastHost";
 import { RootNavigator } from "./src/navigation/RootNavigator";
 
 export default function App() {
@@ -13,6 +14,7 @@ export default function App() {
     <SafeAreaProvider>
       <AuthProvider>
         <RootNavigator />
+        <ToastHost />
         <StatusBar style="dark" />
       </AuthProvider>
     </SafeAreaProvider>

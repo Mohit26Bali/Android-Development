@@ -2,12 +2,14 @@
 //
 //   <TextField label="Email" value={email} onChangeText={setEmail}
 //              keyboardType="email-address" autoCapitalize="none" error={errors.email} />
-//   <TextField label="Password" value={password} onChangeText={setPassword} secureTextEntry />
+//   <TextField label="Notes" value={notes} onChangeText={setNotes} multiline maxLength={1000} showCount />
 //
 // It accepts every normal TextInput property (keyboardType, maxLength, returnKeyType...).
+// Change `shakeSignal` (e.g. add 1) to shake the field when a submit was rejected.
 import { Ref, useState } from "react";
-import { Pressable, StyleProp, StyleSheet, Text, TextInput, TextInputInstance, TextInputProps, View, ViewStyle } from "react-native";
+import { Animated, Pressable, StyleProp, StyleSheet, Text, TextInput, TextInputInstance, TextInputProps, View, ViewStyle } from "react-native";
 
+import { useShake } from "../../hooks/useShake";
 import { components, spacing, typography } from "../../theme";
 import {
   FIELD_BACKGROUND,
@@ -23,6 +25,8 @@ interface TextFieldProps extends Omit<TextInputProps, "style"> {
   label: string;
   error?: string; // shown in red under the field; also turns the border red
   helper?: string; // small grey hint under the field (hidden while there is an error)
+  showCount?: boolean; // "12/1000" under the field (needs maxLength)
+  shakeSignal?: number;
   containerStyle?: StyleProp<ViewStyle>;
   inputRef?: Ref<TextInputInstance>; // lets a screen move the cursor here (e.g. from the email field)
 }
@@ -31,6 +35,8 @@ export function TextField({
   label,
   error,
   helper,
+  showCount,
+  shakeSignal,
   containerStyle,
   inputRef,
   secureTextEntry,
@@ -43,9 +49,11 @@ export function TextField({
   const [focused, setFocused] = useState(false);
   const [hidden, setHidden] = useState(!!secureTextEntry); // password dots on/off
   const hasError = !!error;
+  const shake = useShake(shakeSignal, hasError);
+  const counter = showCount && inputProps.maxLength ? `${(inputProps.value ?? "").length}/${inputProps.maxLength}` : null;
 
   return (
-    <View style={containerStyle}>
+    <Animated.View style={[containerStyle, shake]}>
       <Text style={styles.label}>{label}</Text>
 
       <View
@@ -86,15 +94,22 @@ export function TextField({
         ) : null}
       </View>
 
-      {hasError ? (
-        // "polite" makes screen readers announce the message when it appears
-        <Text style={styles.error} accessibilityLiveRegion="polite">
-          {error}
-        </Text>
-      ) : helper ? (
-        <Text style={styles.helper}>{helper}</Text>
+      {hasError || helper || counter ? (
+        <View style={styles.below}>
+          {hasError ? (
+            // "polite" makes screen readers announce the message when it appears
+            <Text style={[styles.message, styles.error]} accessibilityLiveRegion="polite">
+              {error}
+            </Text>
+          ) : helper ? (
+            <Text style={[styles.message, styles.helper]}>{helper}</Text>
+          ) : (
+            <View style={styles.message} />
+          )}
+          {counter ? <Text style={styles.counter}>{counter}</Text> : null}
+        </View>
       ) : null}
-    </View>
+    </Animated.View>
   );
 }
 
@@ -134,14 +149,9 @@ const styles = StyleSheet.create({
     fontWeight: typography.fontWeight.semibold,
     color: FIELD_LABEL,
   },
-  error: {
-    marginTop: spacing.xs,
-    fontSize: typography.fontSize.sm,
-    color: FIELD_ERROR,
-  },
-  helper: {
-    marginTop: spacing.xs,
-    fontSize: typography.fontSize.sm,
-    color: FIELD_LABEL,
-  },
+  below: { flexDirection: "row", alignItems: "flex-start", gap: spacing.sm, marginTop: spacing.xs },
+  message: { flex: 1, fontSize: typography.fontSize.sm },
+  error: { color: FIELD_ERROR },
+  helper: { color: FIELD_LABEL },
+  counter: { fontSize: typography.fontSize.sm, color: FIELD_LABEL },
 });

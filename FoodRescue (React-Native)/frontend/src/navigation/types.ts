@@ -4,6 +4,7 @@ import { BottomTabScreenProps } from "@react-navigation/bottom-tabs";
 import { CompositeScreenProps, NavigatorScreenParams } from "@react-navigation/native";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 
+import { Donation } from "../models/donation";
 import { Reservation } from "../models/reservation";
 
 // Before login
@@ -17,6 +18,8 @@ export type AppStackParamList = {
   Tabs: NavigatorScreenParams<OrganisationTabsParamList> | undefined; // lets a screen open a given tab, e.g. { screen: "MyReservations" }
   DonationDetails: { donationId: number };
   ReservationConfirmation: { reservation: Reservation };
+  EditDonation: { donation: Donation };
+  Help: undefined;
 };
 
 // The bottom tabs of each role

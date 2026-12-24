@@ -4,9 +4,10 @@ import { ReactElement, ReactNode } from "react";
 import { FlatList, RefreshControl, StyleSheet, Text, View } from "react-native";
 
 import { spacing, theme, typography } from "../../theme";
+import { FadeInView } from "./FadeInView";
 import { ErrorView } from "../feedback/ErrorView";
 import { InlineMessage } from "../feedback/InlineMessage";
-import { LoadingView } from "../feedback/LoadingView";
+import { SkeletonList } from "../feedback/SkeletonList";
 
 interface LoadedListProps<T> {
   data: T[] | null;
@@ -16,14 +17,15 @@ interface LoadedListProps<T> {
   onRefresh: () => void;
   onRetry: () => void;
   keyExtractor: (item: T) => string;
-  renderItem: (item: T) => ReactNode;
+  renderItem: (item: T, index: number) => ReactNode;
   empty: ReactElement; // shown when the list is empty (an <EmptyState />)
   summary?: string; // a line above the list, e.g. "3 reservations"
+  header?: ReactNode; // shown above the summary (for example a filter switcher)
   loadingMessage?: string;
 }
 
-export function LoadedList<T>({ data, loading, refreshing, error, onRefresh, onRetry, keyExtractor, renderItem, empty, summary, loadingMessage }: LoadedListProps<T>) {
-  if (loading) return <LoadingView message={loadingMessage} />;
+export function LoadedList<T>({ data, loading, refreshing, error, onRefresh, onRetry, keyExtractor, renderItem, empty, summary, header, loadingMessage }: LoadedListProps<T>) {
+  if (loading) return <SkeletonList label={loadingMessage} />;
   if (error && !data) return <ErrorView message={error} onRetry={onRetry} />;
 
   return (
@@ -37,6 +39,7 @@ export function LoadedList<T>({ data, loading, refreshing, error, onRefresh, onR
         <View style={styles.header}>
           {/* A failed pull-to-refresh keeps the old list and says so here */}
           {error ? <InlineMessage kind="error" message={`Could not refresh. ${error}`} /> : null}
+          {header}
           {summary ? (
             <Text style={styles.summary} accessibilityLiveRegion="polite">
               {summary}
@@ -44,7 +47,7 @@ export function LoadedList<T>({ data, loading, refreshing, error, onRefresh, onR
           ) : null}
         </View>
       }
-      renderItem={({ item }) => <>{renderItem(item)}</>}
+      renderItem={({ item, index }) => <FadeInView index={index}>{renderItem(item, index)}</FadeInView>}
       ListEmptyComponent={empty}
     />
   );

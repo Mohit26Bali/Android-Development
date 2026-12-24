@@ -52,11 +52,26 @@ public class GlobalExceptionHandler {
                 .body(ErrorResponse.of(415, "Send the request body as JSON (Content-Type: application/json)"));
     }
 
+    // 413: the photo is bigger than spring.servlet.multipart.max-file-size
+    @ExceptionHandler(org.springframework.web.multipart.MaxUploadSizeExceededException.class)
+    public ResponseEntity<ErrorResponse> handleTooLarge(
+            org.springframework.web.multipart.MaxUploadSizeExceededException ex) {
+        return ResponseEntity.status(HttpStatus.CONTENT_TOO_LARGE)
+                .body(ErrorResponse.of(413, "That photo is too large. Please choose one under 5 MB."));
+    }
+
     // 400: a path or query value has the wrong type, e.g. /api/donations/abc
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
     public ResponseEntity<ErrorResponse> handleBadParameter(MethodArgumentTypeMismatchException ex) {
         return ResponseEntity.badRequest()
                 .body(ErrorResponse.of(400, "Invalid value for '" + ex.getName() + "'"));
+    }
+
+    // A problem with one field (a wrong password, an unknown email): shown under that field in the app
+    @ExceptionHandler(FieldProblemException.class)
+    public ResponseEntity<ErrorResponse> handleFieldProblem(FieldProblemException ex) {
+        return ResponseEntity.status(ex.getStatus())
+                .body(new ErrorResponse(ex.getStatus().value(), ex.getMessage(), Map.of(ex.getField(), ex.getMessage())));
     }
 
     // Errors thrown on purpose by our services (404 not found, 409 conflict, 403, ...)

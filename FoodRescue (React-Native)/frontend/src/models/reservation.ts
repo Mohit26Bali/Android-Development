@@ -1,7 +1,7 @@
 // Reservation model. It matches the backend's ReservationResponse.
 import { Donation } from "./donation";
 
-export type ReservationStatus = "RESERVED" | "COMPLETED";
+export type ReservationStatus = "RESERVED" | "COMPLETED" | "CANCELLED";
 
 export interface Reservation {
   id: number;

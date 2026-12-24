@@ -1,24 +1,26 @@
-// One donation in a list: what it is, who gives it, how much, where, and how long is left.
+// One donation in a list. The photo carries the category and the time left; below it: what, who, how much and where.
 // Tap it to open the details. Used on Discover and, with `showStatus`, in the donor's own list.
 import { StyleSheet, Text, View } from "react-native";
 
-import { StatusBadge } from "../common/StatusBadge";
-import { Card } from "../common/Card";
 import { Donation } from "../../models/donation";
-import { brand, radius, spacing, theme, typography } from "../../theme";
-import { CATEGORY_LABELS } from "../../utils/categories";
 import { useNow } from "../../hooks/useNow";
-import { displayStatus, isUrgent, quantityLabel } from "../../utils/donations";
+import { brand, components, radius, spacing, theme, typography } from "../../theme";
+import { CATEGORY_LABELS } from "../../utils/categories";
+import { displayStatus, isUrgent, isVeryUrgent, quantityLabel } from "../../utils/donations";
 import { formatDateTime, timeLeft } from "../../utils/format";
+import { Card } from "../common/Card";
+import { PhotoBanner } from "../common/PhotoBanner";
+import { Pulse } from "../common/Pulse";
+import { StatusBadge } from "../common/StatusBadge";
 
 interface DonationCardProps {
   donation: Donation;
-  onPress: () => void;
-  showStatus?: boolean; // true on lists where the status differs between items
+  onPress?: () => void; // left out for a preview that is not tappable
+  showStatus?: boolean;
 }
 
 export function DonationCard({ donation, onPress, showStatus = false }: DonationCardProps) {
-  const now = useNow(); // re-draws once a minute so "2h 10m left" and "Expired" stay true
+  const now = useNow();
   const left = timeLeft(donation.availableUntil, now);
   const urgent = isUrgent(donation.availableUntil, now);
 
@@ -26,42 +28,54 @@ export function DonationCard({ donation, onPress, showStatus = false }: Donation
     <Card
       onPress={onPress}
       accessibilityLabel={`${donation.title}, ${quantityLabel(donation)}, from ${donation.donorName}, ${left}`}
+      style={styles.card}
     >
-      <View style={styles.titleRow}>
+      <View>
+        <PhotoBanner photoUrl={donation.photoUrl} height={144} />
+        <View style={styles.topRow} pointerEvents="none">
+          <View style={styles.tag}>
+            <Text style={styles.tagText}>{CATEGORY_LABELS[donation.category]}</Text>
+          </View>
+          {showStatus ? <StatusBadge status={displayStatus(donation, now)} /> : null}
+        </View>
+        {/* Under 3 hours left: dark orange on soft orange. Under 1 hour it also pulses. */}
+        <View style={styles.timeCorner} pointerEvents="none">
+          <Pulse active={isVeryUrgent(donation.availableUntil, now)}>
+            <View style={[styles.timePill, urgent && styles.timePillUrgent]}>
+              <Text style={[styles.timeText, urgent && styles.timeTextUrgent]}>{left}</Text>
+            </View>
+          </Pulse>
+        </View>
+      </View>
+
+      <View style={styles.body}>
         <Text style={styles.title} numberOfLines={2}>
           {donation.title}
         </Text>
-        {showStatus ? <StatusBadge status={displayStatus(donation, now)} /> : null}
-      </View>
-
-      <Text style={styles.donor}>{donation.donorName}</Text>
-      <Text style={styles.line}>
-        {quantityLabel(donation)}  ·  {CATEGORY_LABELS[donation.category]}
-      </Text>
-      <Text style={styles.line} numberOfLines={1}>
-        Pickup: {donation.pickupLocation}
-      </Text>
-
-      <View style={styles.footer}>
-        {/* Urgent = under 3 hours left: highlighted with the darker orange (readable) on a soft orange */}
-        <View style={[styles.timePill, urgent && styles.timePillUrgent]}>
-          <Text style={[styles.timeText, urgent && styles.timeTextUrgent]}>{left}</Text>
-        </View>
-        <Text style={styles.until}>until {formatDateTime(donation.availableUntil)}</Text>
+        <Text style={styles.donor}>Shared by {donation.donorName}</Text>
+        <Text style={styles.line}>{quantityLabel(donation)}</Text>
+        <Text style={styles.small} numberOfLines={1}>
+          Pickup: {donation.pickupLocation}
+        </Text>
+        <Text style={styles.small}>Until {formatDateTime(donation.availableUntil)}</Text>
       </View>
     </Card>
   );
 }
 
 const styles = StyleSheet.create({
-  titleRow: { flexDirection: "row", alignItems: "flex-start", justifyContent: "space-between", gap: spacing.sm },
-  title: { flex: 1, fontSize: typography.fontSize.lg, fontWeight: typography.fontWeight.bold, color: theme.colors.textPrimary },
-  donor: { fontSize: typography.fontSize.md, color: theme.colors.textSecondary },
-  line: { fontSize: typography.fontSize.base, color: theme.colors.textPrimary },
-  footer: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginTop: spacing.xs },
-  timePill: { paddingHorizontal: spacing.sm + 2, paddingVertical: spacing.xs, borderRadius: radius.pill, backgroundColor: theme.colors.surfaceSunken },
+  card: { padding: 0, gap: 0, overflow: "hidden" },
+  topRow: { position: "absolute", top: spacing.sm + 2, left: spacing.sm + 2, right: spacing.sm + 2, flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
+  tag: { paddingHorizontal: spacing.md, paddingVertical: spacing.xs + 1, borderRadius: radius.pill, backgroundColor: brand.forestDark },
+  tagText: { fontSize: typography.fontSize.sm, fontWeight: typography.fontWeight.bold, color: "#FFFFFF" },
+  timeCorner: { position: "absolute", left: spacing.sm + 2, bottom: spacing.sm + 2 },
+  timePill: { paddingHorizontal: spacing.md, paddingVertical: spacing.xs + 1, borderRadius: radius.pill, backgroundColor: theme.colors.surface },
   timePillUrgent: { backgroundColor: brand.orangeSoft },
-  timeText: { fontSize: typography.fontSize.sm, fontWeight: typography.fontWeight.semibold, color: theme.colors.textSecondary },
+  timeText: { fontSize: typography.fontSize.sm, fontWeight: typography.fontWeight.bold, color: theme.colors.textSecondary },
   timeTextUrgent: { color: brand.orangeDark },
-  until: { fontSize: typography.fontSize.sm, color: theme.colors.textSecondary },
+  body: { padding: components.card.padding, gap: spacing.xs },
+  title: { fontSize: typography.fontSize.lg, fontWeight: typography.fontWeight.bold, color: theme.colors.textPrimary },
+  donor: { fontSize: typography.fontSize.md, color: theme.colors.textSecondary },
+  line: { fontSize: typography.fontSize.base, fontWeight: typography.fontWeight.semibold, color: theme.colors.textPrimary, marginTop: spacing.xs },
+  small: { fontSize: typography.fontSize.md, color: theme.colors.textSecondary },
 });

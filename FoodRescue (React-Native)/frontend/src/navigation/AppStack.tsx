@@ -5,6 +5,8 @@ import { ComponentType } from "react";
 
 import { Role } from "../models/auth";
 import { DonationDetailsScreen } from "../screens/DonationDetailsScreen";
+import { EditDonationScreen } from "../screens/EditDonationScreen";
+import { HelpScreen } from "../screens/HelpScreen";
 import { ReservationConfirmationScreen } from "../screens/ReservationConfirmationScreen";
 import { theme, typography } from "../theme";
 import { DonorTabs } from "./DonorTabs";
@@ -33,6 +35,8 @@ export function AppStack({ role }: { role: Role }) {
     >
       <Stack.Screen name="Tabs" component={TABS_FOR_ROLE[role]} options={{ headerShown: false }} />
       <Stack.Screen name="DonationDetails" component={DonationDetailsScreen} options={{ title: "Donation details" }} />
+      <Stack.Screen name="EditDonation" component={EditDonationScreen} options={{ title: "Edit donation" }} />
+      <Stack.Screen name="Help" component={HelpScreen} options={{ title: "Help and food safety" }} />
       <Stack.Screen
         name="ReservationConfirmation"
         component={ReservationConfirmationScreen}

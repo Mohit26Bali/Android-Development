@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import { DEMO_PASSWORD, DemoAccount } from "../components/auth/demoAccounts";
 import { useAuth } from "../context/AuthContext";
 import { describeAuthError } from "../utils/authErrors";
+import { haptics } from "../utils/haptics";
 import { validateLogin } from "../utils/validation";
 
 export function useLoginForm() {
@@ -42,6 +43,7 @@ export function useLoginForm() {
       await signIn({ email: emailValue, password: passwordValue });
       // On success the app switches to the main screens by itself.
     } catch (error) {
+      haptics.error();
       const described = describeAuthError(error);
       setFormError(described.formError);
       setErrors({ email: described.fieldErrors.email, password: described.fieldErrors.password });

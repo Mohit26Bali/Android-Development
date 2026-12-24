@@ -3,30 +3,50 @@
 //   const load = useCallback(() => getDonations(category), [category]);
 //   const { data, loading, refreshing, error, refresh, retry } = useLoad(load);
 //
-//   if (loading) return <LoadingView />;
-//   if (error && !data) return <ErrorView message={error} onRetry={retry} />;
-//   ... show `data`; give the list refreshing={refreshing} onRefresh={refresh}
-//
-// IMPORTANT: wrap the loader in useCallback with the values it uses (like `category`).
-// When the loader changes, the screen starts again from scratch.
+// Wrap the loader in useCallback with the values it uses; a new loader restarts the screen.
 import { useFocusEffect } from "@react-navigation/native";
-import { useCallback, useEffect, useMemo, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useMemo, useRef, useSyncExternalStore } from "react";
+import { LayoutAnimation, LayoutAnimationConfig } from "react-native";
 
+import { LIST_CHANGE_ANIMATION, motion, shouldAnimateListChange } from "../utils/motion";
 import { LoadController, LoadState } from "./loadController";
+import { useReducedMotion } from "./useReducedMotion";
+
+const LIST_ANIMATION: LayoutAnimationConfig = {
+  duration: motion.base + 40,
+  create: { type: LayoutAnimation.Types.easeInEaseOut, property: LayoutAnimation.Properties.opacity },
+  update: { type: LayoutAnimation.Types.easeInEaseOut },
+  delete: { type: LayoutAnimation.Types.easeInEaseOut, property: LayoutAnimation.Properties.opacity },
+};
 
 export function useLoad<T>(loader: () => Promise<T>): LoadState<T> & { refresh: () => void; retry: () => void } {
   const controller = useMemo(() => new LoadController<T>(), []);
-  const state = useSyncExternalStore(controller.subscribe, controller.getState);
+  const reduced = useReducedMotion();
+  const reducedRef = useRef(reduced);
+  reducedRef.current = reduced;
+  const previous = useRef<unknown>(null);
 
-  // Load when the screen opens and whenever the loader changes (different filter...)
+  // Items that appear or disappear in a list we were already showing slide in or fade out
+  const subscribe = useCallback(
+    (listener: () => void) =>
+      controller.subscribe(() => {
+        const next = controller.getState().data;
+        if (LIST_CHANGE_ANIMATION && !reducedRef.current && shouldAnimateListChange(previous.current, next)) {
+          LayoutAnimation.configureNext(LIST_ANIMATION);
+        }
+        previous.current = next;
+        listener();
+      }),
+    [controller]
+  );
+  const state = useSyncExternalStore(subscribe, controller.getState);
+
   useEffect(() => {
     controller.start(loader);
   }, [controller, loader]);
 
-  // Stop listening when the screen closes
   useEffect(() => controller.dispose, [controller]);
 
-  // Quiet reload each time the screen comes back into view
   useFocusEffect(
     useCallback(() => {
       controller.onFocus();

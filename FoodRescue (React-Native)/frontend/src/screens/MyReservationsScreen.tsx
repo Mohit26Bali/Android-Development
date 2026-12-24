@@ -20,7 +20,11 @@ export function MyReservationsScreen({ navigation }: OrganisationTabScreenProps<
       keyExtractor={(reservation) => String(reservation.id)}
       summary={data && data.length > 0 ? `${data.length} ${data.length === 1 ? "reservation" : "reservations"}` : undefined}
       renderItem={(reservation) => (
-        <ReservationCard reservation={reservation} onPress={() => navigation.navigate("DonationDetails", { donationId: reservation.donation.id })} />
+        <ReservationCard
+          reservation={reservation}
+          onPress={() => navigation.navigate("DonationDetails", { donationId: reservation.donation.id })}
+          onChanged={refresh}
+        />
       )}
       empty={
         <EmptyState

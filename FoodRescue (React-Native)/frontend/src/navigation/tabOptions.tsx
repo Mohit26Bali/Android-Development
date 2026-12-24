@@ -26,6 +26,7 @@ export function useTabScreenOptions(): BottomTabNavigationOptions {
     headerStyle: { backgroundColor: c.headerBackground },
     headerTitleStyle: { color: c.textPrimary, fontWeight: typography.fontWeight.bold },
     headerShadowVisible: false,
+    tabBarHideOnKeyboard: true, // more room for the form while typing
     tabBarStyle: { ...getTabBarSizing(insets.bottom), backgroundColor: c.tabBarBackground, borderTopColor: c.border },
     tabBarLabelStyle: { fontSize: components.tabBar.labelSize, fontWeight: typography.fontWeight.semibold },
     tabBarActiveTintColor: c.tabBarActive,

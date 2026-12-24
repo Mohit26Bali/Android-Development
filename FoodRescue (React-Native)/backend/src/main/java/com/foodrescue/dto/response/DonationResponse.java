@@ -19,11 +19,13 @@ public record DonationResponse(
         String pickupLocation,
         LocalDateTime availableUntil,
         DonationStatus status,
-        LocalDateTime createdAt) {
+        LocalDateTime createdAt,
+        String photoUrl) {
 
     public static DonationResponse from(Donation d) {
         return new DonationResponse(d.getId(), d.getDonor().getId(), d.getDonorName(), d.getTitle(), d.getCategory(),
                 d.getDescription(), d.getAllergenNote(), d.getQuantity(), d.getUnit(),
-                d.getPickupLocation(), d.getAvailableUntil(), d.getStatus(), d.getCreatedAt());
+                d.getPickupLocation(), d.getAvailableUntil(), d.getStatus(), d.getCreatedAt(),
+                d.isHasPhoto() ? "/api/donations/" + d.getId() + "/photo" : null);
     }
 }

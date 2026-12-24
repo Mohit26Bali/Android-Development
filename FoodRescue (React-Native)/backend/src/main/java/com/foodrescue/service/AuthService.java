@@ -9,9 +9,13 @@ import org.springframework.web.server.ResponseStatusException;
 import com.foodrescue.dto.request.LoginRequest;
 import com.foodrescue.dto.request.RegisterRequest;
 import com.foodrescue.dto.response.AuthResponse;
+import com.foodrescue.dto.response.ProfileResponse;
 import com.foodrescue.entity.AppUser;
 import com.foodrescue.entity.Role;
+import com.foodrescue.exception.FieldProblemException;
 import com.foodrescue.repository.AppUserRepository;
+import com.foodrescue.repository.OrganisationRepository;
+import com.foodrescue.validation.PhoneNumbers;
 import com.foodrescue.security.JwtService;
 
 @Service
@@ -20,8 +24,11 @@ public class AuthService {
     private final AppUserRepository users;
     private final PasswordEncoder encoder;
     private final JwtService jwt;
+    private final OrganisationRepository organisations;
 
-    public AuthService(AppUserRepository users, PasswordEncoder encoder, JwtService jwt) {
+    public AuthService(AppUserRepository users, PasswordEncoder encoder, JwtService jwt,
+                       OrganisationRepository organisations) {
+        this.organisations = organisations;
         this.users = users;
         this.encoder = encoder;
         this.jwt = jwt;
@@ -43,17 +50,31 @@ public class AuthService {
         }
         Long organisationId = request.role() == Role.ORGANISATION ? request.organisationId() : null;
         AppUser user = users.save(new AppUser(request.name().trim(), email,
-                encoder.encode(request.password()), request.role(), organisationId));
+                encoder.encode(request.password()), request.role(), organisationId,
+                PhoneNumbers.normalize(request.phone()), request.address().trim()));
         return toResponse(user);
     }
 
     @Transactional(readOnly = true)
     public AuthResponse login(LoginRequest request) {
+        // The app tells the person which of the two is wrong, and shows it under that field
         AppUser user = users.findByEmailIgnoreCase(request.email().trim())
-                .filter(u -> encoder.matches(request.password(), u.getPasswordHash()))
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.UNAUTHORIZED, "Wrong email or password"));
+                .orElseThrow(() -> new FieldProblemException(HttpStatus.UNAUTHORIZED, "email",
+                        "No account found with this email address"));
+        if (!encoder.matches(request.password(), user.getPasswordHash())) {
+            throw new FieldProblemException(HttpStatus.UNAUTHORIZED, "password", "Incorrect password. Please try again.");
+        }
         return toResponse(user);
+    }
+
+    /** The logged-in user's own details (Profile screen). */
+    @Transactional(readOnly = true)
+    public ProfileResponse profile(Long userId) {
+        AppUser user = users.findById(userId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Account not found"));
+        String organisationName = user.getOrganisationId() == null ? null
+                : organisations.findById(user.getOrganisationId()).map(o -> o.getName()).orElse(null);
+        return ProfileResponse.from(user, organisationName);
     }
 
     private AuthResponse toResponse(AppUser user) {

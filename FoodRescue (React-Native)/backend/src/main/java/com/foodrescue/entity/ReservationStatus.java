@@ -2,5 +2,6 @@ package com.foodrescue.entity;
 
 public enum ReservationStatus {
     RESERVED,
-    COMPLETED
+    COMPLETED,
+    CANCELLED
 }

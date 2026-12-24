@@ -62,10 +62,11 @@ Any logged-in user can browse donations. Demo passwords are for local testing on
 
 | Table | Purpose |
 | --- | --- |
-| `users` | logins: name, email, password hash, role, optional organisation |
+| `users` | logins: name, email, password hash, role, phone, address, optional organisation |
 | `organisations` | recipient organisations (seeded) |
 | `donations` | food donations and their status |
-| `reservations` | which organisation reserved which donation |
+| `reservations` | which organisation reserved which donation (RESERVED, COMPLETED or CANCELLED) |
+| `donation_photo_files` | which photo file belongs to which donation (the pictures themselves are files in `uploads/photos`, so this table stays small and readable) |
 
 ## ER diagram
 
@@ -125,8 +126,9 @@ All endpoints are under `/api`. Errors return JSON: `{"status": 409, "message": 
 
 | Method and path | Who | Purpose | Status |
 | --- | --- | --- | --- |
-| `POST /api/auth/register` | public | create a DONOR or ORGANISATION user | built |
-| `POST /api/auth/login` | public | log in, returns a JWT | built |
+| `POST /api/auth/register` | public | create a DONOR or ORGANISATION user. Needs a strong password (8 to 72 characters, upper and lower case, a number, a special character, not a common password), a 10-digit Indian mobile number and an address | built |
+| `POST /api/auth/login` | public | log in, returns a JWT. A wrong email or a wrong password is answered as a 401 with a field error on `email` or `password` | built |
+| `GET /api/users/me` | any user | the logged-in user's name, email, phone, address and organisation | built |
 | `GET /api/organisations` | public | active organisations (id, name, type) for the sign-up picker | built |
 | `GET /api/donations` | any user | list available donations, optional `?category=` | built |
 | `GET /api/donations/mine` | DONOR | the donor's own donations with status | built |
@@ -136,6 +138,14 @@ All endpoints are under `/api`. Errors return JSON: `{"status": 409, "message": 
 | `GET /api/reservations` | ORGANISATION | the organisation's own reservations (organisation taken from the token) | built |
 | `GET /api/donations/reserved` | OPERATOR | reserved donations waiting to be marked completed | built |
 | `PATCH /api/donations/{id}/complete` | OPERATOR | mark a RESERVED donation COMPLETED | built |
+| `PATCH /api/reservations/{id}/cancel` | ORGANISATION | give a reservation back; the donation is AVAILABLE again. 404 if it is not yours, 409 if already collected or cancelled | built |
+| `PUT /api/donations/{id}` | DONOR, OPERATOR (owner only) | correct a donation (not the category). 409 unless it is still AVAILABLE | built |
+| `PATCH /api/donations/{id}/withdraw` | DONOR, OPERATOR (owner only) | take a donation back (status WITHDRAWN). 409 unless it is still AVAILABLE | built |
+| `GET /api/stats` | any user | impact numbers: donations rescued, organisations helped, available now | built |
+| `POST /api/donations/{id}/photo` | DONOR, OPERATOR (owner only) | upload the photo: raw bytes (Content-Type image/jpeg, png or webp, used by the app) or multipart field `photo`; max 5 MB, checked by its first bytes | built |
+| `GET /api/donations/{id}/photo` | public | the photo itself (public so image views can load it without the token); 404 if none | built |
+
+Demo data: 8 open donations (7 with a photo that really shows that food), plus 3 already collected so the impact numbers are not zero. A donation's `photoUrl` in the JSON is `null` or a path like `/api/donations/7/photo`.
 
 ### Sample JSON
 

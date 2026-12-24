@@ -3,6 +3,7 @@ import { NativeStackScreenProps } from "@react-navigation/native-stack";
 
 import { AccountTypePicker } from "../components/auth/AccountTypePicker";
 import { OrganisationPicker } from "../components/auth/OrganisationPicker";
+import { PasswordStrength } from "../components/auth/PasswordStrength";
 import { Button } from "../components/common/Button";
 import { FormScreen } from "../components/common/FormScreen";
 import { TextField } from "../components/common/TextField";
@@ -28,12 +29,13 @@ export function SignUpScreen({ navigation }: Props) {
 
       <TextField label="Your name" value={values.name} onChangeText={(t) => setField("name", t)} error={errors.name} autoComplete="name" autoCapitalize="words" maxLength={100} editable={!submitting} />
       <TextField label="Email" value={values.email} onChangeText={(t) => setField("email", t)} error={errors.email} keyboardType="email-address" autoCapitalize="none" autoCorrect={false} autoComplete="email" editable={!submitting} />
+      <TextField label="Phone number" value={values.phone} onChangeText={(t) => setField("phone", t)} error={errors.phone} helper="10-digit mobile number. People you donate to or collect from may call it." keyboardType="phone-pad" autoComplete="tel" maxLength={17} editable={!submitting} />
+      <TextField label="Address" value={values.address} onChangeText={(t) => setField("address", t)} error={errors.address} helper="House or building, street, area and city." multiline autoCapitalize="words" autoComplete="street-address" maxLength={255} showCount editable={!submitting} />
       <TextField
         label="Password"
         value={values.password}
         onChangeText={(t) => setField("password", t)}
         error={errors.password}
-        helper="At least 8 characters."
         secureTextEntry
         autoCapitalize="none"
         autoComplete="new-password"
@@ -42,6 +44,7 @@ export function SignUpScreen({ navigation }: Props) {
         maxLength={72}
         editable={!submitting}
       />
+      <PasswordStrength password={values.password} />
 
       <Button title="Create account" size="lg" onPress={submit} loading={submitting} />
       <Button title="I already have an account" variant="ghost" onPress={() => navigation.goBack()} disabled={submitting} />

@@ -31,20 +31,21 @@ class UserSeed {
     }
 
     void run() {
-        seed("Demo Donor", "donor@foodrescue.com", Role.DONOR, null);
-        seed("Demo Operator", "operator@foodrescue.com", Role.OPERATOR, null);
+        seed("Demo Donor", "donor@foodrescue.com", Role.DONOR, null, "9876500001", "12 MG Road, Bengaluru 560001");
+        seed("Demo Operator", "operator@foodrescue.com", Role.OPERATOR, null, "9876500002", "FoodRescue Hub, 4 Station Road, Bengaluru 560002");
 
         List<Organisation> orgs = organisations.findAll();
         String[] emails = {"kitchen@foodrescue.com", "foodbank@foodrescue.com", "shelter@foodrescue.com"};
         for (int i = 0; i < emails.length && i < orgs.size(); i++) {
             Organisation org = orgs.get(i);
-            seed(org.getName(), emails[i], Role.ORGANISATION, org.getId());
+            seed(org.getName(), emails[i], Role.ORGANISATION, org.getId(), "98765000" + (11 + i),
+                    (10 + i) + " Community Lane, Bengaluru 56000" + (3 + i));
         }
     }
 
-    private void seed(String name, String email, Role role, Long organisationId) {
+    private void seed(String name, String email, Role role, Long organisationId, String phone, String address) {
         if (!users.existsByEmailIgnoreCase(email)) {
-            users.save(new AppUser(name, email, encoder.encode(DEMO_PASSWORD), role, organisationId));
+            users.save(new AppUser(name, email, encoder.encode(DEMO_PASSWORD), role, organisationId, phone, address));
         }
     }
 }

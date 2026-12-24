@@ -27,4 +27,6 @@ export interface RegisterInput {
   password: string;
   role: "DONOR" | "ORGANISATION";
   organisationId?: number; // required by the backend when role is ORGANISATION
+  phone: string; // 10-digit Indian mobile number (spaces, +91 and a leading 0 are accepted)
+  address: string;
 }

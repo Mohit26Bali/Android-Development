@@ -39,9 +39,16 @@ public class SecurityConfig {
                 // Organisation list for the sign-up picker
                 .requestMatchers(HttpMethod.GET, "/api/organisations").permitAll()
 
+                // Photos are shown in the app's image views, which cannot send the login token
+                .requestMatchers(HttpMethod.GET, "/api/donations/*/photo").permitAll()
+
                 // Donors (and the operator) publish donations
-                .requestMatchers(HttpMethod.POST, "/api/donations")
+                .requestMatchers(HttpMethod.POST, "/api/donations", "/api/donations/*/photo")
                     .hasAnyRole("DONOR", "OPERATOR")
+
+                // Only the donor who made it (checked in the service) corrects or withdraws a donation
+                .requestMatchers(HttpMethod.PUT, "/api/donations/*").hasAnyRole("DONOR", "OPERATOR")
+                .requestMatchers(HttpMethod.PATCH, "/api/donations/*/withdraw").hasAnyRole("DONOR", "OPERATOR")
 
                 // A donor sees their own donations and their status
                 .requestMatchers(HttpMethod.GET, "/api/donations/mine").hasRole("DONOR")

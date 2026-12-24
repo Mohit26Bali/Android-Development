@@ -65,6 +65,10 @@ public class Donation {
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
+    // True once the donor has added a photo of the food (the picture itself is in donation_photos)
+    @Column(nullable = false, columnDefinition = "boolean default false")
+    private boolean hasPhoto;
+
     protected Donation() {
     }
 
@@ -102,5 +106,20 @@ public class Donation {
     public DonationStatus getStatus() { return status; }
     public LocalDateTime getCreatedAt() { return createdAt; }
 
+    /** The donor's corrections. Category, donor and status are not changed here. */
+    public void update(String title, String description, String allergenNote, int quantity, String unit,
+                       String pickupLocation, LocalDateTime availableUntil) {
+        this.title = title;
+        this.description = description;
+        this.allergenNote = allergenNote;
+        this.quantity = quantity;
+        this.unit = unit;
+        this.pickupLocation = pickupLocation;
+        this.availableUntil = availableUntil;
+    }
+
+    public boolean isHasPhoto() { return hasPhoto; }
+
     public void setStatus(DonationStatus status) { this.status = status; }
+    public void setHasPhoto(boolean hasPhoto) { this.hasPhoto = hasPhoto; }
 }

@@ -14,6 +14,7 @@ import com.foodrescue.entity.Donation;
 import com.foodrescue.entity.DonationStatus;
 import com.foodrescue.entity.Organisation;
 import com.foodrescue.entity.Reservation;
+import com.foodrescue.entity.ReservationStatus;
 import com.foodrescue.repository.DonationRepository;
 import com.foodrescue.repository.OrganisationRepository;
 import com.foodrescue.repository.ReservationRepository;
@@ -58,9 +59,39 @@ public class ReservationService {
         return ReservationResponse.from(reservation);
     }
 
+    /**
+     * The organisation gives a reservation back (it cannot collect after all). The donation goes back
+     * to AVAILABLE so another organisation can reserve it. Only the organisation that holds the
+     * reservation can cancel it, and only until the food has been collected.
+     */
+    @Transactional
+    public ReservationResponse cancel(Long reservationId, Long organisationId) {
+        activeOrganisation(organisationId);
+        Reservation reservation = reservations.findById(reservationId)
+                .filter(r -> r.getOrganisation().getId().equals(organisationId))
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Reservation not found"));
+        // Lock the donation like reserve and complete do, so the three actions never overlap
+        Donation donation = donations.findByIdForUpdate(reservation.getDonation().getId())
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Donation not found"));
+        if (reservation.getStatus() == ReservationStatus.COMPLETED) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "This food has already been collected, so the reservation cannot be cancelled.");
+        }
+        if (reservation.getStatus() == ReservationStatus.CANCELLED) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "This reservation has already been cancelled.");
+        }
+        reservation.setStatus(ReservationStatus.CANCELLED);
+        donation.setStatus(DonationStatus.AVAILABLE);
+        return ReservationResponse.from(reservation);
+    }
+
     // Plain words for the person who lost the race, never the internal status name
     private static String whyTaken(DonationStatus status) {
-        return status == DonationStatus.COMPLETED ? "it has already been collected." : "it has already been reserved.";
+        return switch (status) {
+            case COMPLETED -> "it has already been collected.";
+            case WITHDRAWN -> "the donor has withdrawn it.";
+            default -> "it has already been reserved.";
+        };
     }
 
     /** My reservations screen: this organisation's reservations, newest first. */

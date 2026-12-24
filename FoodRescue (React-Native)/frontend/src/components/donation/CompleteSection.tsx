@@ -15,6 +15,7 @@ export function CompleteSection({ donation, onFinished }: CompleteSectionProps) 
   const { submitting, error, complete } = useCompleteDonation(donation.id, onFinished);
 
   if (donation.status === "AVAILABLE") return <InlineMessage kind="info" message="Nobody has reserved this donation yet." />;
+  if (donation.status === "WITHDRAWN") return <InlineMessage kind="info" message="The donor withdrew this donation." />;
   if (donation.status === "COMPLETED") return <InlineMessage kind="success" message="This donation has been collected." />;
 
   // Ask first: it cannot be undone

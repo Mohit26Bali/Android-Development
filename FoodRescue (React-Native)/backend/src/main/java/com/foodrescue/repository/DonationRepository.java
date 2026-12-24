@@ -36,6 +36,12 @@ public interface DonationRepository extends JpaRepository<Donation, Long> {
     // Operator screen: donations with the given status (RESERVED = waiting for pickup), soonest deadline first
     List<Donation> findByStatusOrderByAvailableUntilAsc(DonationStatus status);
 
+    // Impact numbers
+    long countByStatus(DonationStatus status);
+
+    @Query("select count(d) from Donation d where d.status = :status and d.availableUntil > :now")
+    long countOpen(@Param("status") DonationStatus status, @Param("now") LocalDateTime now);
+
     // Row lock: a second reservation waits here, then sees RESERVED and gets a 409
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select d from Donation d where d.id = :id")

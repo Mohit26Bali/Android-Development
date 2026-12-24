@@ -14,24 +14,24 @@ React Native (Expo) + TypeScript app for FoodRescue. Donors publish surplus food
 ```powershell
 cd frontend
 npm install
-copy .env.example .env.local      # then edit .env.local (see below)
-npx expo start --port 8083        # any free port; 8081 is the default
+powershell -File scripts\start-phone.ps1      # real phone with Expo Go: finds this PC's Wi-Fi address itself
+powershell -File scripts\start-emulator.ps1   # Android emulator: uses 10.0.2.2
 ```
 
-Scan the QR code with Expo Go. For the emulator press `a` in the terminal.
+The scripts set the backend address for you. To do it by hand instead: `copy .env.example .env.local`, edit it, then `npx expo start --port 8083` (any free port; 8081 is the default). Scan the QR code with Expo Go, or press `a` for the emulator.
 
 ### Backend address (`.env.local`)
 
 | Variable | Meaning | Default |
 | --- | --- | --- |
 | `EXPO_PUBLIC_API_URL` | Backend address. Real phone: `http://<PC Wi-Fi IP>:8080` (find the IP with `ipconfig`). Android emulator: `http://10.0.2.2:8080` | `http://10.0.2.2:8080` |
-| `EXPO_PUBLIC_SHOW_DEMO_LOGINS` | `false` hides the quick demo login buttons | `true` |
+| `EXPO_PUBLIC_SHOW_DEMO_LOGINS` | `true` shows the quick demo login buttons on the login screen | `false` (hidden) |
 
 Restart Expo after changing `.env.local`. The profile screen shows the address the app is using ("Server: ...").
 
 ## Demo accounts
 
-Created by the backend on first start. Password for all: `Demo@1234`. The login screen has one-tap buttons for them.
+Created by the backend on first start. Password for all: `Demo@1234`. Type them in on the login screen. (One-tap buttons exist but are hidden; set `EXPO_PUBLIC_SHOW_DEMO_LOGINS=true` in `.env.local` to show them.)
 
 | Role | Email | What they can do |
 | --- | --- | --- |
@@ -111,6 +111,19 @@ npx expo export --platform android --output-dir ../dist-check   # bundles the ap
 | Changes to `.env.local` ignored | Stop Expo and start it again. |
 | Tabs hidden under the Android buttons | Already handled (the bar adds the phone's bottom space). Report it if you still see it. |
 
-## Stock photos and credits
+## Photos
 
-`assets/stock/pexels/` holds free photos from Pexels, downloaded with `../fetch_pexels.py` (needs a Pexels API key in a local file, never committed). `credits.json` lists the photographers; Pexels asks that they are credited if the photos are shown in the app.
+Donors add a real photo of their food when they create a donation (camera or gallery, optional). It is uploaded to the backend after the donation is created and shown on the card and the details screen. There are **no stock pictures**: a donation without a photo shows a plain "No photo added" placeholder, so a photo is always the food it says it is. The seeded demo donations carry matching photos from Pexels (stored in the backend, `src/main/resources/seed-photos/`).
+
+Needs `expo-image-picker`: run `npx expo install expo-image-picker` once, inside `frontend`.
+
+## Extras for the demo
+
+- **Impact strip** on Discover: donations rescued, organisations helped, available now (counts up).
+- **Cancel reservation** in My reservations, for an organisation that cannot collect after all.
+- **Edit and Withdraw** on a donor's own donation while it is still available (open it from My donations).
+- **Help and food safety**: Profile tab, then "Help and food safety".
+
+## Feel
+
+Press feedback on every touchable, staggered list entrance, skeleton loading, a toast for "published", the animated reservation confirmation, a pulse on donations with under an hour left, and light haptics (choices, success, "someone else got it first"). Everything animated is switched off when the phone's reduce-motion setting is on. The motion settings are in `src/utils/motion.ts`.

@@ -16,6 +16,11 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
             + "where r.organisation.id = :organisationId order by r.reservedAt desc")
     List<Reservation> findByOrganisation(@Param("organisationId") Long organisationId);
 
+    // Impact numbers: how many different organisations have collected food
+    @Query("select count(distinct r.organisation.id) from Reservation r "
+            + "where r.status = com.foodrescue.entity.ReservationStatus.COMPLETED")
+    long countOrganisationsHelped();
+
     // Used when completing a donation: the active reservation of that donation
     @Query("select r from Reservation r join fetch r.donation "
             + "where r.donation.id = :donationId and r.status = com.foodrescue.entity.ReservationStatus.RESERVED")

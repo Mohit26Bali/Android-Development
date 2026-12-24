@@ -1,8 +1,10 @@
 // One option in a "choose one" list (radio-style): a title, an optional second line, and a selected look.
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 
 import { components, spacing, theme, typography } from "../../theme";
+import { haptics } from "../../utils/haptics";
 import { FIELD_BORDER } from "./fieldStyles";
+import { PressableScale } from "./PressableScale";
 
 interface ChoiceRowProps {
   title: string;
@@ -13,8 +15,11 @@ interface ChoiceRowProps {
 
 export function ChoiceRow({ title, subtitle, selected, onPress }: ChoiceRowProps) {
   return (
-    <Pressable
-      onPress={onPress}
+    <PressableScale
+      onPress={() => {
+        if (!selected) haptics.selection();
+        onPress();
+      }}
       accessibilityRole="radio"
       accessibilityState={{ selected }}
       accessibilityLabel={subtitle ? `${title}, ${subtitle}` : title}
@@ -26,7 +31,7 @@ export function ChoiceRow({ title, subtitle, selected, onPress }: ChoiceRowProps
         <Text style={styles.title}>{title}</Text>
         {subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}
       </View>
-    </Pressable>
+    </PressableScale>
   );
 }
 

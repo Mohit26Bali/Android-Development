@@ -1,11 +1,10 @@
-// Reserving a donation: the optional pickup note, the call, and what to do when it works or is refused.
+// Reserving a donation from the sheet: the optional pickup note, the call, and the outcome.
 import { useRef, useState } from "react";
 
 import { Reservation } from "../models/reservation";
-import { reserveDonation } from "../services/donationService";
-import { ApiError, errorMessage } from "../services/ApiError";
+import { runReserve } from "../utils/reserveFlow";
 
-export function useReserve(donationId: number, onReserved: (reservation: Reservation) => void, onRefused: () => void) {
+export function useReserve(donationId: number, onReserved: (reservation: Reservation) => void, onRefused: (message: string) => void) {
   const [note, setNote] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -16,17 +15,13 @@ export function useReserve(donationId: number, onReserved: (reservation: Reserva
     busy.current = true;
     setSubmitting(true);
     setError(null);
-    try {
-      const reservation = await reserveDonation(donationId, note.trim() || undefined);
-      onReserved(reservation);
-    } catch (e) {
-      setError(errorMessage(e));
-      // 409 = someone else got it first, 404 = it is gone: reload the screen so it shows the real status
-      if (e instanceof ApiError && (e.status === 409 || e.status === 404)) onRefused();
-    } finally {
-      busy.current = false;
-      setSubmitting(false);
-    }
+    await runReserve(donationId, note, {
+      onReserved,
+      onRefused,
+      onFailed: setError, // stays in the sheet so the person can try again
+    });
+    busy.current = false;
+    setSubmitting(false);
   }
 
   return { note, setNote, submitting, error, reserve };

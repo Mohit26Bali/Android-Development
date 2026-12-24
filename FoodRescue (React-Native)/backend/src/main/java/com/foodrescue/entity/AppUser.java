@@ -30,13 +30,23 @@ public class AppUser {
     @Column(nullable = false, length = 20)
     private Role role;
 
+    // Contact details, shown on the Profile screen. The phone is stored as 10 digits.
+    @Column(nullable = false, length = 15)
+    private String phone;
+
+    @Column(nullable = false, length = 255)
+    private String address;
+
     // Only for ORGANISATION users: which organisation they reserve for
     private Long organisationId;
 
     protected AppUser() {
     }
 
-    public AppUser(String name, String email, String passwordHash, Role role, Long organisationId) {
+    public AppUser(String name, String email, String passwordHash, Role role, Long organisationId,
+                   String phone, String address) {
+        this.phone = phone;
+        this.address = address;
         this.name = name;
         this.email = email;
         this.passwordHash = passwordHash;
@@ -50,4 +60,6 @@ public class AppUser {
     public String getPasswordHash() { return passwordHash; }
     public Role getRole() { return role; }
     public Long getOrganisationId() { return organisationId; }
+    public String getPhone() { return phone; }
+    public String getAddress() { return address; }
 }

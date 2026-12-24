@@ -11,4 +11,5 @@ export const register = (input: RegisterInput) =>
     ...input,
     name: input.name.trim(),
     email: input.email.trim(),
+    address: input.address.trim(),
   });

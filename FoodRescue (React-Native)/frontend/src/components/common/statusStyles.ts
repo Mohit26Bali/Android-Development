@@ -4,7 +4,7 @@
 import { theme } from "../../theme";
 
 // The same words are used for donations and for reservations. EXPIRED is worked out by the app (see displayStatus).
-export type StatusKey = "AVAILABLE" | "RESERVED" | "COMPLETED" | "EXPIRED";
+export type StatusKey = "AVAILABLE" | "RESERVED" | "COMPLETED" | "EXPIRED" | "CANCELLED" | "WITHDRAWN";
 
 export interface StatusStyle {
   label: string; // text shown on the badge
@@ -21,6 +21,8 @@ const STYLES: Record<StatusKey, StatusStyle> = {
   RESERVED: { label: "Reserved", ...s.reserved },
   COMPLETED: { label: "Completed", ...s.completed },
   EXPIRED: { label: "Expired", ...s.expired },
+  CANCELLED: { label: "Cancelled", ...s.expired },
+  WITHDRAWN: { label: "Withdrawn", ...s.expired },
 };
 
 export function getStatusStyle(status: StatusKey): StatusStyle {
