@@ -8,7 +8,8 @@
 //   Real phone       -> http://<PC Wi-Fi IP>:8080 (phone and PC must be on the same Wi-Fi)
 //
 // If the variable is not set, the emulator address is used.
-export const API_URL: string = process.env.EXPO_PUBLIC_API_URL ?? "http://10.0.2.2:8080";
+// A trailing "/" is removed so that paths like "/api/donations" never get a double slash.
+export const API_URL: string = (process.env.EXPO_PUBLIC_API_URL ?? "http://10.0.2.2:8080").replace(/\/+$/, "");
 
 // How long to wait for the server before giving up (milliseconds).
 export const REQUEST_TIMEOUT_MS = 15000;
