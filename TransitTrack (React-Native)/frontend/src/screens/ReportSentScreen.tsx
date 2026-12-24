@@ -7,6 +7,7 @@ import { Icon } from "../components/common/Icon";
 import { Txt } from "../components/common/Txt";
 import { CertaintyPanel } from "../components/panel/CertaintyPanel";
 import type { ScreenProps } from "../navigation/types";
+import { INK } from "../theme/color";
 import { space } from "../theme/tokens";
 import { createStyles } from "../theme/useTheme";
 
@@ -19,7 +20,7 @@ export function ReportSentScreen({ navigation, route: { params } }: ScreenProps<
     <View style={s.screen}>
       <CertaintyPanel color={params.color} confidence={saved ? "SCHEDULED" : "LIVE"} style={[s.panel, { paddingTop: insets.top + space.xxl }]}>
         <Animated.View entering={ZoomIn.duration(260)} style={s.icon}>
-          <Icon name={saved ? "cloud-upload-outline" : "check-bold"} size={56} color={saved ? "#1D2A24" : params.color} />
+          <Icon name={saved ? "cloud-upload-outline" : "check-bold"} size={56} color={saved ? INK : params.color} />
         </Animated.View>
         <Animated.View entering={FadeInDown.delay(120).duration(260)} style={s.text} accessibilityLiveRegion="polite">
           <Txt variant="number" tone="onRoute" accessibilityRole="header">{saved ? "Saved on this phone" : `Report ${params.id} sent`}</Txt>

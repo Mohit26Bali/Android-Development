@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="390" viewBox="0 0 360 390">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6D4AFF"/><stop offset="1" stop-color="#F05AA6"/></linearGradient></defs>
+<g transform="translate(104 30)">
+<path d="M72 8c-35 0-62 27-62 62 0 35 27 62 62 62 24 0 44-13 55-32" fill="none" stroke="url(#g)" stroke-width="12" stroke-linecap="round"/>
+<path d="M119 33l9 29-29-7" fill="none" stroke="#FF8066" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="72" cy="70" r="35" fill="#F1EDFF"/><path d="M47 72l25-20 25 20v24H47z" fill="url(#g)"/>
+<path d="M58 96V78h28v18" fill="none" stroke="white" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="72" cy="42" r="5" fill="#FF8066"/><circle cx="42" cy="45" r="4" fill="#F05AA6"/><circle cx="102" cy="43" r="4" fill="#6D4AFF"/>
+</g>
+<text x="180" y="260" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="46" font-weight="800" fill="#211B4A">Event<tspan fill="#6D4AFF">Hive</tspan></text>
+<text x="180" y="294" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="12" letter-spacing="2" font-weight="600" fill="#716B85">DISCOVER · CONNECT · PARTICIPATE</text>
+</svg>

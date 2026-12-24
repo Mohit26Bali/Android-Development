@@ -16,12 +16,14 @@ import { useOutboxSender } from "./src/hooks/useOutboxSender";
 import { useSavedTimetable } from "./src/hooks/useSavedTimetable";
 import { RootNavigator } from "./src/navigation/RootNavigator";
 import { persistOptions, queryClient } from "./src/services/queryClient";
+import { useSession } from "./src/state/sessionStore";
 
 void SplashScreen.preventAutoHideAsync();
 
 export default function App() {
   const [loaded, error] = useFonts({ AnekLatin_400Regular, AnekLatin_600SemiBold, AnekLatin_700Bold, ...MaterialCommunityIcons.font });
-  const ready = loaded || error !== null; // without the font the app still works in the phone's own
+  const session = useSession((s) => s.ready);
+  const ready = (loaded || error !== null) && session; // without the font the app still works in the phone's own
 
   useEffect(() => {
     if (ready) void SplashScreen.hideAsync();

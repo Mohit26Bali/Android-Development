@@ -3,7 +3,7 @@ import { View } from "react-native";
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withTiming } from "react-native-reanimated";
 
 import type { Confidence } from "../../models/live";
-import { space } from "../../theme/tokens";
+import { space, light } from "../../theme/tokens";
 import { createStyles } from "../../theme/useTheme";
 import { confidenceLabel } from "../arrival/arrivalText";
 import { ConfidenceMark } from "../arrival/ConfidenceMark";
@@ -37,6 +37,6 @@ function Pulse() {
 
 const useStyles = createStyles(() => ({
   pill: { flexDirection: "row", alignItems: "center", alignSelf: "flex-start", gap: space.s, backgroundColor: "#FFFFFF", borderRadius: 999, paddingHorizontal: space.m, paddingVertical: 5 },
-  text: { color: "#15211C" },
-  ring: { position: "absolute", width: 12, height: 12, borderRadius: 6, backgroundColor: "#0B7A4B" },
+  text: { color: light.text },
+  ring: { position: "absolute", width: 12, height: 12, borderRadius: 6, backgroundColor: light.live },
 }));

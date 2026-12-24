@@ -18,12 +18,13 @@ export function SignUpScreen({ navigation }: ScreenProps<"SignUp">) {
       password: passwordProblem(v.password),
     }),
     (v) => signUp(v.name.trim(), v.email.trim(), v.password),
-    navigation.goBack,
+    // From the welcome screen into the app, otherwise back to what the person was doing
+    () => (navigation.getState().routes[0]?.name === "Welcome" ? navigation.reset({ routes: [{ name: "Tabs" }] }) : navigation.goBack()),
   );
   return (
     <AuthScreenBody
       title="Join in"
-      text="With an account you can show others the bus you are on. Looking up buses always works without one."
+      text="With an account you can show others the bus you are on."
       problem={form.problem}
       action="Create account"
       busy={form.busy}

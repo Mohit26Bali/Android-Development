@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="180" viewBox="0 0 720 180">
+<g transform="translate(18 18)" fill="none" stroke="#171717" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+<path d="M72 8c-35 0-62 27-62 62 0 35 27 62 62 62 24 0 44-13 55-32"/><path d="M119 33l9 29-29-7"/>
+<path d="M47 72l25-20 25 20v24H47z" fill="#171717"/><path d="M58 96V78h28v18" stroke="white" stroke-width="5"/>
+</g>
+<text x="166" y="91" font-family="Arial,sans-serif" font-size="62" font-weight="800" fill="#171717">EventHive</text>
+<text x="169" y="128" font-family="Arial,sans-serif" font-size="17" letter-spacing="3" font-weight="600" fill="#555">DISCOVER · CONNECT · PARTICIPATE</text>
+</svg>

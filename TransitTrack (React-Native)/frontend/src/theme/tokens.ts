@@ -15,34 +15,39 @@ export interface Colors {
 }
 
 export const light: Colors = {
-  background: "#F5F6F1",
+  background: "#F8FAFC",
   surface: "#FFFFFF",
-  text: "#15211C",
-  muted: "#52605A",
-  border: "#D5DAD3",
-  action: "#2356C4",
+  text: "#172554",
+  muted: "#475569",
+  border: "#CBD5E1",
+  action: "#1D4ED8",
   onAction: "#FFFFFF",
-  live: "#0B7A4B",
-  ageing: "#8F5A00",
-  alert: "#B8371B",
+  live: "#0F766E",
+  ageing: "#B45309",
+  alert: "#C81E1E",
   onRoute: "#FFFFFF",
-  onRouteMuted: "#DDE5E0",
+  onRouteMuted: "#DBE4F3",
 };
 
 export const dark: Colors = {
-  background: "#101814",
-  surface: "#1A2520",
-  text: "#EEF2EC",
-  muted: "#A3B0A9",
-  border: "#33413A",
-  action: "#8FB1FF",
-  onAction: "#101814",
-  live: "#4CC98C",
-  ageing: "#E5AE4A",
-  alert: "#FF8F73",
+  background: "#0A1020",
+  surface: "#172138",
+  text: "#EEF3FC",
+  muted: "#A6B3CB",
+  border: "#33415F",
+  action: "#93B4FF",
+  onAction: "#0A1020",
+  live: "#2DD4BF",
+  ageing: "#F5B544",
+  alert: "#FF9489",
   onRoute: "#FFFFFF",
-  onRouteMuted: "#DDE5E0",
+  onRouteMuted: "#DBE4F3",
 };
+
+/** The app's own blue, where a route's colour would otherwise be: the welcome screen and the account. */
+export const BRAND = "#1D4ED8";
+/** A route whose colour is not known. */
+export const NO_ROUTE = "#475569";
 
 export const space = { xs: 4, s: 8, m: 12, l: 16, xl: 24, xxl: 32, screen: 20 } as const;
 export const radius = { control: 8, card: 16 } as const;

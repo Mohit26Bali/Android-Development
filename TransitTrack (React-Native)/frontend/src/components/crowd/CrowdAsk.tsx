@@ -24,7 +24,7 @@ export function CrowdAsk({ routeId }: { routeId: number }) {
           return (
             <Press key={level} onPress={() => answer.mutate(level)} disabled={answer.isPending} accessibilityRole="radio" accessibilityState={{ checked: chosen }} accessibilityLabel={crowdLabel[level]} style={[s.choice, chosen && s.chosen]}>
               <People level={level} tone={chosen ? "background" : "text"} size={24} />
-              <Txt variant="label" tone={chosen ? "background" : "text"} maxFontSizeMultiplier={1.3} numberOfLines={1}>{crowdLabel[level]}</Txt>
+              <Txt variant="label" tone={chosen ? "background" : "text"} maxFontSizeMultiplier={1.3} numberOfLines={2} style={s.label}>{crowdLabel[level]}</Txt>
             </Press>
           );
         })}
@@ -39,5 +39,6 @@ const useStyles = createStyles((c) => ({
   box: { gap: space.m },
   row: { flexDirection: "row", gap: space.s },
   choice: { flex: 1, minHeight: TOUCH + 28, alignItems: "center", justifyContent: "center", gap: space.xs, borderRadius: radius.card, backgroundColor: c.surface, borderWidth: 1, borderColor: c.border, overflow: "hidden", paddingHorizontal: space.xs },
+  label: { textAlign: "center" },
   chosen: { backgroundColor: c.text, borderColor: c.text },
 }));

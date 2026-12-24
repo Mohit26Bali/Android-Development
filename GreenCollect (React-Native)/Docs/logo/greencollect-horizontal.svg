@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 300 100" role="img" aria-labelledby="title desc">
+<title id="title">GreenCollect</title>
+<desc id="desc">GreenCollect sustainability identity with circular collection arrows and a leaf.</desc>
+<g transform="translate(0 0) scale(.78)">
+<g stroke-linecap="round" stroke-linejoin="round">
+  <path d="M48 15 A34 34 0 0 1 79 35" fill="none" stroke="#0D9488" stroke-width="8"/>
+  <path d="M75 22 L82 37 L66 38" fill="none" stroke="#0D9488" stroke-width="8"/>
+  <path d="M82 51 A34 34 0 0 1 51 82" fill="none" stroke="#15803D" stroke-width="8"/>
+  <path d="M61 82 L47 84 L51 68" fill="none" stroke="#15803D" stroke-width="8"/>
+  <path d="M35 78 A34 34 0 0 1 17 47" fill="none" stroke="#A3E635" stroke-width="8"/>
+  <path d="M14 61 L16 45 L31 52" fill="none" stroke="#A3E635" stroke-width="8"/>
+  <path d="M50 64 C34 58 31 43 39 31 C53 31 66 39 64 51 C62 59 56 63 50 64Z" fill="#166534"/>
+  <path d="M42 47 C48 49 53 54 55 60" fill="none" stroke="#DCFCE7" stroke-width="3"/>
+</g>
+</g>
+<text x="91" y="48" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" fill="#14532D">Green<tspan fill="#0D9488">Collect</tspan></text>
+<text x="92" y="64" font-family="Inter, Arial, sans-serif" font-size="5.2" font-weight="600" letter-spacing="1.05" fill="#4B6355">SORT SMART. LIVE GREEN.</text>
+</svg>

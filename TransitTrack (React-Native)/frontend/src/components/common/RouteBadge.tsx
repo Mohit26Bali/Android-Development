@@ -1,6 +1,6 @@
 import { View } from "react-native";
 
-import { radius, space } from "../../theme/tokens";
+import { radius, space, NO_ROUTE } from "../../theme/tokens";
 import { createStyles } from "../../theme/useTheme";
 import { Txt } from "./Txt";
 
@@ -12,7 +12,7 @@ interface Props {
 }
 
 /** The route number as it looks on the front of a bus, in the route's colour. */
-export function RouteBadge({ number, color = "#4B5A53", inverted = false }: Props) {
+export function RouteBadge({ number, color = NO_ROUTE, inverted = false }: Props) {
   const s = useStyles();
   return (
     <View style={[s.badge, { backgroundColor: inverted ? "#FFFFFF" : color }]} accessibilityLabel={`Route ${number}`}>

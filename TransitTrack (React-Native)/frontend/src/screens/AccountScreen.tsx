@@ -13,10 +13,9 @@ import type { ScreenProps } from "../navigation/types";
 import { getMe } from "../services/account";
 import { useSession } from "../state/sessionStore";
 import { useSettings } from "../state/settingsStore";
-import { space, TOUCH } from "../theme/tokens";
+import { space, TOUCH, BRAND } from "../theme/tokens";
 import { createStyles, useColors } from "../theme/useTheme";
 
-const COLOR = "#0A6F7D";
 
 export function AccountScreen({ navigation }: ScreenProps<"Account">) {
   const s = useStyles();
@@ -33,7 +32,7 @@ export function AccountScreen({ navigation }: ScreenProps<"Account">) {
   const helped = user?.ridesHelped ?? 0;
   return (
     <View style={s.screen}>
-      <CertaintyPanel color={COLOR} confidence={user ? "LIVE" : "SCHEDULED"} style={[s.panel, { paddingTop: insets.top + TOUCH + space.s }]}>
+      <CertaintyPanel color={BRAND} confidence={user ? "LIVE" : "SCHEDULED"} style={[s.panel, { paddingTop: insets.top + TOUCH + space.s }]}>
         <Txt variant="number" tone="onRoute" numberOfLines={1} accessibilityRole="header">{user ? user.name : "You are a guest"}</Txt>
         <Txt tone="onRouteMuted">{user ? user.email : "Buses, reports and alerts all work without an account."}</Txt>
         {user ? (

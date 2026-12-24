@@ -97,6 +97,11 @@ Paths are relative to `frontend/src/`.
 | 56 | Phones forget the saved stop, sign-in and timetable of the old network, because the same numbers now mean other places. Raise `NETWORK_VERSION` when the network changes again | `state/storage.ts` |
 | 57 | "Stops near me" asks for the location only when tapped (this replaces the second half of 22). The place never leaves the phone | `hooks/useNearby.ts`, `utils/nearby.ts` |
 | 58 | Distances are straight lines. Beyond 30 km the app says that there are no stops near you | `components/map/NearbyCard.tsx` |
+| 59 | The app opens with a welcome screen: sign in or create an account. The app cannot be used without one (the user's choice). The backend still accepts guests, as in the brief, and the app's guest code is still there but unused | `screens/WelcomeScreen.tsx` |
+| 60 | The *Modern Transit* palette and the pin logo are the user's. Route colours stay as they were | `theme/tokens.ts`, `components/common/Logo.tsx`, `Docs/logo/` |
+| 61 | Changed from the palette: amber text is `#B45309` and red `#C81E1E`, because the lighter ones are hard to read. The palette has no night colours; those are our own | `theme/tokens.ts` |
+| 62 | A panel without any certainty is `#141D33`, not the brand navy, which is too close to route N1 | `theme/color.ts` |
+| 63 | The supplied favicon is left out: it is navy on navy, so nothing can be seen | `Docs/logo/` |
 
 ## Left for later
 

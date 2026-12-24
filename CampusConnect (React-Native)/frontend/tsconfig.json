@@ -1,0 +1,9 @@
+{
+  // Start from Expo's recommended TypeScript settings (JSX, module resolution, etc.)
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    // Strict mode: catches missing values (null/undefined) and wrong types early.
+    // Keep it on: it is how the app avoids "undefined is not an object" crashes.
+    "strict": true
+  }
+}

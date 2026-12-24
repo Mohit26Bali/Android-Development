@@ -6,6 +6,7 @@ Plan for the app, made with the `mobile-taste` skill.
 
 A **field utility** for shuttle riders: used standing up, one-handed, in sunlight, for a few seconds at a time.
 Look: transit signage. Large, high contrast, and built from the route colours.
+The app's own colours are the *Modern Transit* palette: navy, route blue, teal and amber on a near-white background.
 
 - Platforms: Android first (your phone), iOS should work. **Expo Go only, no native build.**
 - Posture: one brand on both, with native navigation.
@@ -50,7 +51,7 @@ max taps to any core screen: 2
 
 ## Colour means certainty
 
-Every route has its own colour. The panel behind the answer shows it in full when the bus is live, and it **drains to dark**
+Every route has its own colour. The panel behind the answer shows it in full when the bus is live, and it **drains to dark** (`#141D33`, darker than the brand navy, so it is not taken for route N1)
 as we know less: live 100%, less sure 60%, estimated 28%, timetable 0% (`src/theme/color.ts`).
 A report that is sent uses the full colour; one still waiting on the phone is dark. The word and the shape always say the same.
 
@@ -62,6 +63,12 @@ A report that is sent uses the full colour; one still waiting on the phone is da
 | S4 | `#8A4B14` | 6.8:1 |
 | N1 | `#2B4170` | 10.0:1 |
 
+## Logo
+
+The files are in `Docs/logo`. It is the app icon and the splash screen, and stands on the welcome screen. It is not on the Now screen:
+there the time comes first. Where there is no route, the panel is the logo's blue (`#1D4ED8`): the welcome screen and the account.
+The logo's bright amber is not used in the app, because amber means "getting old" there.
+
 ## Signature element: The Line
 
 A vertical strip of the route with the bus on it. The marker is drawn from `vehicle.metres` to `vehicle.reachMetres`,
@@ -70,18 +77,18 @@ On the Now screen it lies flat inside the panel; on the route screen it stands u
 
 ## Tokens
 
-Contrast was calculated against both background and surface. The lowest is 5.0:1 (4.5:1 is the usual minimum for text).
+Contrast was calculated against both background and surface. The lowest is 4.8:1 (4.5:1 is the usual minimum for text).
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| background | `#F5F6F1` | `#101814` | |
-| surface | `#FFFFFF` | `#1A2520` | |
-| text | `#15211C` | `#EEF2EC` | |
-| muted | `#52605A` | `#A3B0A9` | |
-| action | `#2356C4` | `#8FB1FF` | Small accents such as the chosen stop. Buttons use the text colour, so they do not fight the routes |
-| live | `#0B7A4B` | `#4CC98C` | Live data only |
-| ageing | `#8F5A00` | `#E5AE4A` | Data getting old |
-| alert | `#B8371B` | `#FF8F73` | Disruptions only |
+| background | `#F8FAFC` | `#0A1020` | |
+| surface | `#FFFFFF` | `#172138` | |
+| text | `#172554` | `#EEF3FC` | Navy. Also the fill of buttons and chosen things, so they do not fight the routes |
+| muted | `#475569` | `#A6B3CB` | |
+| action | `#1D4ED8` | `#93B4FF` | Small accents such as the chosen stop |
+| live | `#0F766E` | `#2DD4BF` | Live data only |
+| ageing | `#B45309` | `#F5B544` | Data getting old |
+| alert | `#C81E1E` | `#FF9489` | Disruptions only |
 
 - Every level also has its own word and shape, never colour alone.
 - Spacing 4, 8, 12, 16, 24, 32. Screen padding 20. Radius 8 (controls), 16 (cards) and 28 (panels). Touch targets at least 48.

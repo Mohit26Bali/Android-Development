@@ -6,11 +6,11 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
-    "backgroundColor": "#F5F6F1",
+    "backgroundColor": "#F8FAFC",
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-foreground.png",
-        "backgroundColor": "#0A6F7D"
+        "backgroundColor": "#F8FAFC"
       }
     },
     "plugins": [
@@ -21,7 +21,7 @@
         {
           "image": "./assets/splash.png",
           "imageWidth": 180,
-          "backgroundColor": "#0A6F7D"
+          "backgroundColor": "#F8FAFC"
         }
       ],
       "expo-secure-store"

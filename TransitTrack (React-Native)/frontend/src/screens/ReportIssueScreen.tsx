@@ -17,7 +17,7 @@ import { useLeaveReport } from "../hooks/useLeaveReport";
 import { useReportForm, type SentReport } from "../hooks/useReportForm";
 import { DESCRIPTION_MAX } from "../models/report";
 import type { ScreenProps } from "../navigation/types";
-import { space } from "../theme/tokens";
+import { space, NO_ROUTE } from "../theme/tokens";
 import { createStyles } from "../theme/useTheme";
 
 const DELAYS = [5, 10, 15, 20, 30];
@@ -82,7 +82,7 @@ export function ReportIssueScreen({ route: { params } }: ScreenProps<"ReportIssu
         <Button
           label="Send report"
           busy={form.sending}
-          onPress={() => form.submit({ routeNumber: route.data?.routeNumber ?? "", routeColor: route.data?.color ?? "#4B5A53", stopName: stop?.name ?? "" })}
+          onPress={() => form.submit({ routeNumber: route.data?.routeNumber ?? "", routeColor: route.data?.color ?? NO_ROUTE, stopName: stop?.name ?? "" })}
         />
       </View>
     </KeyboardAvoidingView>

@@ -3,7 +3,7 @@ import Animated, { FadeInDown } from "react-native-reanimated";
 
 import { useRouteStops } from "../../hooks/queries";
 import type { Route } from "../../models/route";
-import { radius, space } from "../../theme/tokens";
+import { radius, space, light } from "../../theme/tokens";
 import { createStyles } from "../../theme/useTheme";
 import { MiniLine } from "../line/MiniLine";
 import { Icon } from "./Icon";
@@ -39,7 +39,7 @@ export function RouteCard({ route, index, myStopId, onPress }: Props) {
           </View>
           {route.currentAlerts > 0 ? (
             <View style={s.alert}>
-              <Icon name="alert-circle" size={16} color="#B8371B" />
+              <Icon name="alert-circle" size={16} color={light.alert} />
               <Txt variant="label" style={s.alertText}>{alerts}</Txt>
             </View>
           ) : null}
@@ -57,5 +57,5 @@ const useStyles = createStyles(() => ({
   names: { flex: 1 },
   linePlace: { height: 40 },
   alert: { flexDirection: "row", alignItems: "center", gap: 4, backgroundColor: "#FFFFFF", borderRadius: 999, paddingHorizontal: space.s, paddingVertical: 4 },
-  alertText: { color: "#B8371B" },
+  alertText: { color: light.alert },
 }));

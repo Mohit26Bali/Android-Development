@@ -17,6 +17,8 @@ const safeStorage = createJSONStorage<{ token: string | null; user: User | null 
 interface SessionState {
   token: string | null;
   user: User | null;
+  /** False until the saved sign-in has been read, so the welcome screen never flashes by. */
+  ready: boolean;
   signIn: (session: Session) => void;
   setUser: (user: User) => void;
   signOut: () => void;
@@ -27,6 +29,7 @@ export const useSession = create<SessionState>()(
     (set) => ({
       token: null,
       user: null,
+      ready: false,
       signIn: ({ token, user }) => set({ token, user }),
       setUser: (user) => set({ user }),
       signOut: () => set({ token: null, user: null }),
@@ -37,6 +40,7 @@ export const useSession = create<SessionState>()(
       version: NETWORK_VERSION,
       migrate: () => ({ token: null, user: null }), // an account of another database
       partialize: ({ token, user }) => ({ token, user }),
+      onRehydrateStorage: () => () => useSession.setState({ ready: true }),
     },
   ),
 );

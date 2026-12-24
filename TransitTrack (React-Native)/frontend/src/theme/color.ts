@@ -1,6 +1,7 @@
 import type { Confidence } from "../models/live";
 
-const INK = "#1D2A24";
+/** No certainty left. Darker than the navy of the brand, so it cannot be taken for route N1. */
+export const INK = "#141D33";
 
 const parts = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 

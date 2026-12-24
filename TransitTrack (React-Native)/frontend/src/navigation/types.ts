@@ -6,6 +6,8 @@ import type { SentReport } from "../hooks/useReportForm";
 export type TabParams = { Now: undefined; Map: { routeId?: number } | undefined; Routes: undefined; Alerts: undefined };
 
 export type RootParams = {
+  Welcome: undefined;
+  Connection: undefined;
   Tabs: NavigatorScreenParams<TabParams> | undefined;
   RouteDetails: { routeId: number };
   ReportDetails: { reportId: number };

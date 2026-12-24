@@ -12,7 +12,8 @@ export function SignInScreen({ navigation, route }: ScreenProps<"SignIn">) {
       password: v.password ? undefined : "Enter your password",
     }),
     (v) => signIn(v.email.trim(), v.password),
-    navigation.goBack,
+    // From the welcome screen into the app, otherwise back to what the person was doing
+    () => (navigation.getState().routes[0]?.name === "Welcome" ? navigation.reset({ routes: [{ name: "Tabs" }] }) : navigation.goBack()),
   );
   return (
     <AuthScreenBody
