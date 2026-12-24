@@ -1,4 +1,4 @@
-// PHASE 1: app configuration.
+// App configuration.
 //
 // The address of the Spring Boot backend. It is read from the environment variable
 // EXPO_PUBLIC_API_URL (put it in a file named .env.local, see .env.example).

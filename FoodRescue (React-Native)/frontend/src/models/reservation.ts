@@ -1,4 +1,4 @@
-// PHASE 2: reservation model. It matches the backend's ReservationResponse.
+// Reservation model. It matches the backend's ReservationResponse.
 import { Donation } from "./donation";
 
 export type ReservationStatus = "RESERVED" | "COMPLETED";

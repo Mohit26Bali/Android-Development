@@ -1,4 +1,4 @@
-// PHASE 2: models = the shapes of the data the app sends to and receives from the backend.
+// Models = the shapes of the data the app sends to and receives from the backend.
 // They match the backend's Java classes (AuthResponse, LoginRequest, RegisterRequest).
 // TypeScript uses them to warn us when we misspell a field or forget one.
 

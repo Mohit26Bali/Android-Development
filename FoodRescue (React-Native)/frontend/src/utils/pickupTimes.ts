@@ -1,4 +1,4 @@
-// PHASE 2: choices for "Available until" on the create form.
+// Choices for "Available until" on the create form.
 // Four buttons ("2 hours", "4 hours"...) are quicker on a phone than a date picker
 // and need no extra package.
 import { toLocalIso } from "./format";

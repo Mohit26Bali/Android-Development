@@ -1,4 +1,4 @@
-// PHASE 2: donation models. They match the backend's DonationResponse and CreateDonationRequest.
+// Donation models. They match the backend's DonationResponse and CreateDonationRequest.
 
 // Must be written exactly like the backend's DonationCategory enum.
 export type DonationCategory =

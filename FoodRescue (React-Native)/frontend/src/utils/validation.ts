@@ -1,4 +1,4 @@
-// PHASE 2: simple form checks, run before sending a request.
+// Simple form checks, run before sending a request.
 // The backend checks everything again, so these are only for fast, friendly messages.
 
 // Looks like name@domain.tld (not a full email standard, just a sensible check).

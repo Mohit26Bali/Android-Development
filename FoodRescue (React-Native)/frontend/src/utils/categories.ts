@@ -1,4 +1,4 @@
-// PHASE 2: names shown to the user for each category.
+// Names shown to the user for each category.
 // The backend uses codes like COOKED_MEALS; people should read "Cooked meals".
 import { DonationCategory } from "../models/donation";
 

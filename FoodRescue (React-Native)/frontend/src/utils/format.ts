@@ -1,4 +1,4 @@
-// PHASE 2: small helpers that turn backend dates into text for the screens.
+// Small helpers that turn backend dates into text for the screens.
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 

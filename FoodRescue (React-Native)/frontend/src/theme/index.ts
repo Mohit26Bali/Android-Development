@@ -1,4 +1,4 @@
-// PHASE 1: one import point for the design tokens.
+// One import point for the design tokens.
 //
 // theme.ts (from the brand assets) holds the colours, spacing, radius and so on.
 // Screens import from "../theme" and use `theme.colors.primary` for the light theme.
