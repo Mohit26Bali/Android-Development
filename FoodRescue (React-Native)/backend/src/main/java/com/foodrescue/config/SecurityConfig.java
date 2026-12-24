@@ -11,10 +11,17 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
 import org.springframework.security.oauth2.server.resource.authentication.JwtGrantedAuthoritiesConverter;
+import com.foodrescue.security.JsonErrorHandlers;
 import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
 public class SecurityConfig {
+
+    private final JsonErrorHandlers errorHandlers;
+
+    public SecurityConfig(JsonErrorHandlers errorHandlers) {
+        this.errorHandlers = errorHandlers;
+    }
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
@@ -50,7 +57,14 @@ public class SecurityConfig {
 
                 // Everything else (browse, details): any logged-in user
                 .anyRequest().authenticated())
-            .oauth2ResourceServer(o -> o.jwt(j -> j.jwtAuthenticationConverter(roleConverter())));
+            // 401 and 403 answered as JSON, also for bad or expired tokens
+            .exceptionHandling(e -> e
+                .authenticationEntryPoint(errorHandlers)
+                .accessDeniedHandler(errorHandlers))
+            .oauth2ResourceServer(o -> o
+                .authenticationEntryPoint(errorHandlers)
+                .accessDeniedHandler(errorHandlers)
+                .jwt(j -> j.jwtAuthenticationConverter(roleConverter())));
         return http.build();
     }
 

@@ -244,4 +244,10 @@ Validation error (400):
 { "status": 400, "message": "Validation failed", "fieldErrors": { "quantity": "must be greater than 0", "availableUntil": "must be a future date" } }
 ```
 
+Every error uses the same shape, including 401 (not logged in or login expired), 403 (wrong role), 404 (also for unknown addresses), 405 and 500. A 500 never contains Java details.
+
+```json
+{ "status": 403, "message": "You are not allowed to do that.", "fieldErrors": {} }
+```
+
 Send the token on every other request: `Authorization: Bearer <jwt>`.
