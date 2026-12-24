@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" role="img" aria-labelledby="title desc">
+<title id="title">FoodRescue</title><desc id="desc">A box of rescued food held by two hands inside a circular arrow, with the FoodRescue wordmark.</desc>
+<defs>
+ <linearGradient id="box" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FDBA54"/><stop offset="1" stop-color="#F97316"/></linearGradient>
+</defs>
+<g transform="translate(450 150)">
+ <path d="M-150 -112 A190 190 0 0 1 142 -132" fill="none" stroke="#0F6B4B" stroke-width="17" stroke-linecap="round"/>
+ <path d="M122 -157 L157 -130 L119 -111" fill="none" stroke="#0F6B4B" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M151 86 A190 190 0 0 1 -143 122" fill="none" stroke="#0F6B4B" stroke-width="17" stroke-linecap="round"/>
+ <path d="M-117 145 L-158 124 L-120 101" fill="none" stroke="#0F6B4B" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+ <!-- produce -->
+ <path d="M-85 -95 Q-108 -160 -57 -177 Q-15 -161 -30 -98Z" fill="#FBBF24" stroke="#084C37" stroke-width="8"/>
+ <path d="M-48 -159 Q-26 -193 -1 -174" fill="none" stroke="#0F6B4B" stroke-width="8" stroke-linecap="round"/>
+ <path d="M-10 -85 Q-24 -145 24 -157 Q70 -143 56 -85Z" fill="#65A30D" stroke="#084C37" stroke-width="8"/>
+ <path d="M22 -148 Q30 -178 58 -180" fill="none" stroke="#0F6B4B" stroke-width="8" stroke-linecap="round"/>
+ <circle cx="76" cy="-82" r="37" fill="#EF4444" stroke="#084C37" stroke-width="8"/>
+ <path d="M74 -119 Q77 -143 99 -148" fill="none" stroke="#0F6B4B" stroke-width="8" stroke-linecap="round"/>
+ <!-- food box -->
+ <path d="M-150 -75 L0 -104 L150 -75 L128 64 L-128 64Z" fill="url(#box)" stroke="#084C37" stroke-width="9" stroke-linejoin="round"/>
+ <path d="M-150 -75 L-105 -35 L0 -9 L105 -35 L150 -75" fill="#FDBA54" stroke="#084C37" stroke-width="8" stroke-linejoin="round"/>
+ <path d="M0 -9 L0 64" stroke="#C65A0A" stroke-width="7"/>
+ <path d="M-27 16 Q0 -17 27 16 Q0 48 -27 16Z" fill="#FFF7ED"/>
+ <path d="M0 11 Q-1 -7 -15 -15 M0 11 Q5 -8 17 -17" fill="none" stroke="#0F6B4B" stroke-width="5" stroke-linecap="round"/>
+ <!-- supporting hands -->
+ <path d="M-168 81 Q-121 112 -67 104 Q-35 100 -22 122 Q-14 142 -42 150 Q-105 151 -157 123" fill="none" stroke="#0F6B4B" stroke-width="24" stroke-linecap="round"/>
+ <path d="M168 81 Q121 112 67 104 Q35 100 22 122 Q14 142 42 150 Q105 151 157 123" fill="none" stroke="#F97316" stroke-width="24" stroke-linecap="round"/>
+</g>
+<text x="450" y="335" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="76" font-weight="800" letter-spacing="-3">
+ <tspan fill="#084C37">Food</tspan><tspan fill="#F97316">Rescue</tspan>
+</text>
+<text x="450" y="382" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="700" letter-spacing="4" fill="#16352B">DONATE  •  RESERVE  •  REDUCE WASTE</text>
+</svg>
