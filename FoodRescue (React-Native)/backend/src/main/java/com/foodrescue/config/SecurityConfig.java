@@ -1,0 +1,71 @@
+package com.foodrescue.config;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
+import org.springframework.security.config.Customizer;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
+import org.springframework.security.oauth2.server.resource.authentication.JwtGrantedAuthoritiesConverter;
+import org.springframework.security.web.SecurityFilterChain;
+
+@Configuration
+public class SecurityConfig {
+
+    @Bean
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+        http
+            .cors(Customizer.withDefaults())          // uses CorsConfig
+            .csrf(AbstractHttpConfigurer::disable)    // token API, no cookies
+            .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+            .formLogin(AbstractHttpConfigurer::disable)
+            .httpBasic(AbstractHttpConfigurer::disable)
+            .authorizeHttpRequests(auth -> auth
+                // Public: login, register, Swagger, error responses
+                .requestMatchers("/api/auth/**").permitAll()
+                .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
+                .requestMatchers("/error").permitAll()
+                // Organisation list for the sign-up picker
+                .requestMatchers(HttpMethod.GET, "/api/organisations").permitAll()
+
+                // Donors (and the operator) publish donations
+                .requestMatchers(HttpMethod.POST, "/api/donations")
+                    .hasAnyRole("DONOR", "OPERATOR")
+
+                // A donor sees their own donations and their status
+                .requestMatchers(HttpMethod.GET, "/api/donations/mine").hasRole("DONOR")
+
+                // Only organisations reserve and see their reservations
+                .requestMatchers(HttpMethod.POST, "/api/donations/*/reserve")
+                    .hasRole("ORGANISATION")
+                .requestMatchers("/api/reservations/**").hasRole("ORGANISATION")
+
+                // Only the demo operator marks a donation completed
+                .requestMatchers(HttpMethod.PATCH, "/api/donations/*/complete")
+                    .hasRole("OPERATOR")
+
+                // Everything else (browse, details): any logged-in user
+                .anyRequest().authenticated())
+            .oauth2ResourceServer(o -> o.jwt(j -> j.jwtAuthenticationConverter(roleConverter())));
+        return http.build();
+    }
+
+    // Turns the token's "role" claim into ROLE_DONOR / ROLE_ORGANISATION / ROLE_OPERATOR
+    private JwtAuthenticationConverter roleConverter() {
+        JwtGrantedAuthoritiesConverter authorities = new JwtGrantedAuthoritiesConverter();
+        authorities.setAuthoritiesClaimName("role");
+        authorities.setAuthorityPrefix("ROLE_");
+        JwtAuthenticationConverter converter = new JwtAuthenticationConverter();
+        converter.setJwtGrantedAuthoritiesConverter(authorities);
+        return converter;
+    }
+
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
+    }
+}

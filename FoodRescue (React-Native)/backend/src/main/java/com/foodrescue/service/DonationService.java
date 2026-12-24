@@ -1,0 +1,101 @@
+package com.foodrescue.service;
+
+import java.time.LocalDateTime;
+import java.util.List;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+
+import com.foodrescue.dto.request.CreateDonationRequest;
+import com.foodrescue.dto.response.DonationResponse;
+import com.foodrescue.entity.AppUser;
+import com.foodrescue.entity.Donation;
+import com.foodrescue.entity.DonationCategory;
+import com.foodrescue.entity.DonationStatus;
+import com.foodrescue.entity.Reservation;
+import com.foodrescue.entity.ReservationStatus;
+import com.foodrescue.repository.AppUserRepository;
+import com.foodrescue.repository.DonationRepository;
+import com.foodrescue.repository.ReservationRepository;
+import com.foodrescue.security.CurrentUser;
+
+@Service
+public class DonationService {
+
+    private final DonationRepository donations;
+    private final ReservationRepository reservations;
+    private final AppUserRepository users;
+
+    public DonationService(DonationRepository donations, ReservationRepository reservations,
+                           AppUserRepository users) {
+        this.donations = donations;
+        this.reservations = reservations;
+        this.users = users;
+    }
+
+    /** Discover screen: open donations, optionally for one category. */
+    @Transactional(readOnly = true)
+    public List<DonationResponse> listAvailable(DonationCategory category) {
+        LocalDateTime now = LocalDateTime.now();
+        List<Donation> found = category == null
+                ? donations.findOpen(DonationStatus.AVAILABLE, now)
+                : donations.findOpenByCategory(DonationStatus.AVAILABLE, now, category);
+        return found.stream().map(DonationResponse::from).toList();
+    }
+
+    /** Every donation the given donor created, any status, newest first. */
+    @Transactional(readOnly = true)
+    public List<DonationResponse> listMine(Long donorId) {
+        return donations.findByDonorIdOrderByCreatedAtDesc(donorId).stream()
+                .map(DonationResponse::from)
+                .toList();
+    }
+
+    @Transactional(readOnly = true)
+    public DonationResponse get(Long id) {
+        return DonationResponse.from(find(id));
+    }
+
+    /** The backend sets AVAILABLE; the donor name comes from the logged-in user. */
+    @Transactional
+    public DonationResponse create(CurrentUser current, CreateDonationRequest request) {
+        AppUser donor = users.getReferenceById(current.id());
+        Donation donation = donations.save(new Donation(donor, current.name(),
+                request.title().trim(), request.category(), clean(request.description()),
+                clean(request.allergenNote()), request.quantity(), request.unit().trim(),
+                request.pickupLocation().trim(), request.availableUntil()));
+        return DonationResponse.from(donation);
+    }
+
+    /**
+     * Operator marks a reserved donation as picked up. Donation and reservation
+     * change together in one transaction.
+     */
+    @Transactional
+    public DonationResponse complete(Long id) {
+        Donation donation = donations.findByIdForUpdate(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Donation not found"));
+        if (donation.getStatus() != DonationStatus.RESERVED) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "Only RESERVED donations can be completed (this one is " + donation.getStatus() + ")");
+        }
+        Reservation active = reservations.findActiveByDonation(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.CONFLICT,
+                        "This donation has no active reservation"));
+        active.setStatus(ReservationStatus.COMPLETED);
+        donation.setStatus(DonationStatus.COMPLETED);
+        return DonationResponse.from(donation);
+    }
+
+    private Donation find(Long id) {
+        return donations.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Donation not found"));
+    }
+
+    // Blank optional text is stored as null
+    private String clean(String text) {
+        return text == null || text.isBlank() ? null : text.trim();
+    }
+}
