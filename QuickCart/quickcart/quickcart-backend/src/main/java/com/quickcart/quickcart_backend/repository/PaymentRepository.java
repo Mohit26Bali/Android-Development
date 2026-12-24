@@ -19,6 +19,8 @@ public interface PaymentRepository extends JpaRepository<Payment, Long> {
 
     Optional<Payment> findByRazorpayOrderId(String razorpayOrderId);
 
+    boolean existsByRazorpayPaymentId(String razorpayPaymentId);
+
     // How many payment attempts this order has had so far
     long countByOrderId(Long orderId);
 

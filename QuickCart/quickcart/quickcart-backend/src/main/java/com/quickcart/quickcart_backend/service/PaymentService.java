@@ -1,5 +1,6 @@
 package com.quickcart.quickcart_backend.service;
 
+import com.quickcart.quickcart_backend.dto.AdminReconcileResponse;
 import com.quickcart.quickcart_backend.dto.CheckoutResponse;
 import com.quickcart.quickcart_backend.dto.OrderResponse;
 import com.quickcart.quickcart_backend.dto.PaymentFailedRequest;
@@ -196,6 +197,69 @@ public class PaymentService {
         }
 
         return new ReconcileResponse(false, null);
+    }
+
+    // ADMIN: a payment is in Razorpay's dashboard but QuickCart never recorded
+    // it (the app died, the phone was off, no webhook reached us). The admin
+    // names OUR payment record and Razorpay's payment id. Nothing the admin
+    // types is trusted: Razorpay is asked, and only a payment that is captured,
+    // for this order, of the exact amount, in INR, settles the order. Safe to
+    // repeat: an already settled payment changes nothing.
+    public AdminReconcileResponse adminReconcile(Long paymentId, String razorpayPaymentId) {
+
+        Payment found = paymentRepository.findById(paymentId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Payment record not found"));
+
+        if (found.getRazorpayOrderId() == null) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "This payment attempt never got a Razorpay order");
+        }
+
+        // Lock it, so this cannot race with the app or the webhook
+        Payment payment = paymentRepository
+                .findByRazorpayOrderIdForUpdate(found.getRazorpayOrderId())
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Payment record not found"));
+
+        if (payment.getStatus() == PaymentStatus.VERIFIED) {
+            return new AdminReconcileResponse(payment.getOrder().getId(),
+                    payment.getId(), payment.getStatus().name(),
+                    payment.getOrder().getStatus().name(),
+                    "Already reconciled. Nothing changed.");
+        }
+
+        // The same Razorpay payment must never settle two records
+        if (paymentRepository.existsByRazorpayPaymentId(razorpayPaymentId)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "This Razorpay payment is already recorded on another payment");
+        }
+
+        long expectedPaise = payment.getAmount().movePointRight(2)
+                .setScale(0, java.math.RoundingMode.HALF_UP).longValue();
+
+        RazorpayGateway.GatewayPayment real = gateway
+                .fetchOrderPayments(payment.getRazorpayOrderId()).stream()
+                .filter(p -> p.id().equals(razorpayPaymentId))
+                .findFirst()
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.CONFLICT,
+                        "Razorpay has no such payment for this order"));
+
+        if (!"captured".equals(real.status())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "Razorpay payment has not been captured");
+        }
+        if (real.amountPaise() != expectedPaise || !"INR".equals(real.currency())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "Razorpay payment amount or currency does not match this order");
+        }
+
+        markPaid(payment, razorpayPaymentId);
+
+        return new AdminReconcileResponse(payment.getOrder().getId(),
+                payment.getId(), payment.getStatus().name(),
+                payment.getOrder().getStatus().name(),
+                "Captured Razorpay payment reconciled");
     }
 
     // The customer closed the payment screen, or the payment failed

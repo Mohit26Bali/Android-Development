@@ -77,6 +77,9 @@ public class SecurityConfig {
 
                 .requestMatchers("/api/cart/**").hasRole("CUSTOMER")
 
+                // Settling a payment by hand: admins only (must come first)
+                .requestMatchers("/api/payments/admin/**").hasRole("ADMIN")
+
                 // Online payment: customers only
                 .requestMatchers("/api/payments/**").hasRole("CUSTOMER")
 

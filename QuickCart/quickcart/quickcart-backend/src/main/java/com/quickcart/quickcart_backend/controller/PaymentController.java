@@ -1,5 +1,7 @@
 package com.quickcart.quickcart_backend.controller;
 
+import com.quickcart.quickcart_backend.dto.AdminReconcileRequest;
+import com.quickcart.quickcart_backend.dto.AdminReconcileResponse;
 import com.quickcart.quickcart_backend.dto.CheckoutResponse;
 import com.quickcart.quickcart_backend.dto.OrderResponse;
 import com.quickcart.quickcart_backend.dto.PaymentFailedRequest;
@@ -86,6 +88,15 @@ public class PaymentController {
                     HttpStatus.BAD_REQUEST, result.message());
         }
         return result.order();
+    }
+
+    // ADMIN ONLY (see SecurityConfig): settle a payment that Razorpay captured
+    // but QuickCart never recorded. Razorpay itself is asked, see PaymentService.
+    @PostMapping("/admin/reconcile")
+    public AdminReconcileResponse adminReconcile(
+            @Valid @RequestBody AdminReconcileRequest request) {
+        return paymentService.adminReconcile(
+                request.paymentId(), request.razorpayPaymentId());
     }
 
     // "Did my payment go through?" Asks Razorpay and settles the order if so
