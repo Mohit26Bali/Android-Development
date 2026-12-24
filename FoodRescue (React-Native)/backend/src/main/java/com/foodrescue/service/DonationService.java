@@ -53,6 +53,14 @@ public class DonationService {
                 .toList();
     }
 
+    /** Operator: reserved donations waiting to be marked as picked up. */
+    @Transactional(readOnly = true)
+    public List<DonationResponse> listReserved() {
+        return donations.findByStatusOrderByAvailableUntilAsc(DonationStatus.RESERVED).stream()
+                .map(DonationResponse::from)
+                .toList();
+    }
+
     @Transactional(readOnly = true)
     public DonationResponse get(Long id) {
         return DonationResponse.from(find(id));

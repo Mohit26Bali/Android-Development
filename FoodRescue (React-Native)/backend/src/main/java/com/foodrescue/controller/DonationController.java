@@ -50,6 +50,12 @@ public class DonationController {
         return donations.listMine(CurrentUser.from(jwt).id());
     }
 
+    /** Operator only: reserved donations that still need to be completed. */
+    @GetMapping("/reserved")
+    public List<DonationResponse> reserved() {
+        return donations.listReserved();
+    }
+
     @GetMapping("/{id}")
     public DonationResponse get(@PathVariable Long id) {
         return donations.get(id);

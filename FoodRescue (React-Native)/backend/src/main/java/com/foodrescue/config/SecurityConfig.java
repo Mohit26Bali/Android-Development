@@ -46,6 +46,9 @@ public class SecurityConfig {
                 // A donor sees their own donations and their status
                 .requestMatchers(HttpMethod.GET, "/api/donations/mine").hasRole("DONOR")
 
+                // The operator sees reserved donations waiting for pickup
+                .requestMatchers(HttpMethod.GET, "/api/donations/reserved").hasRole("OPERATOR")
+
                 // Only organisations reserve and see their reservations
                 .requestMatchers(HttpMethod.POST, "/api/donations/*/reserve")
                     .hasRole("ORGANISATION")

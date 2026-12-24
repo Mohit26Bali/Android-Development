@@ -134,6 +134,7 @@ All endpoints are under `/api`. Errors return JSON: `{"status": 409, "message": 
 | `POST /api/donations` | DONOR, OPERATOR | create a donation (status AVAILABLE) | built |
 | `POST /api/donations/{id}/reserve` | ORGANISATION | reserve; 409 if not AVAILABLE | built |
 | `GET /api/reservations` | ORGANISATION | the organisation's own reservations (organisation taken from the token) | built |
+| `GET /api/donations/reserved` | OPERATOR | reserved donations waiting to be marked completed | built |
 | `PATCH /api/donations/{id}/complete` | OPERATOR | mark a RESERVED donation COMPLETED | built |
 
 ### Sample JSON
