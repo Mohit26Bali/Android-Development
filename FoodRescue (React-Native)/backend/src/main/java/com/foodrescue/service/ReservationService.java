@@ -45,7 +45,7 @@ public class ReservationService {
 
         if (donation.getStatus() != DonationStatus.AVAILABLE) {
             throw new ResponseStatusException(HttpStatus.CONFLICT,
-                    "This donation is no longer available (" + donation.getStatus() + ")");
+                    "This donation is no longer available: " + whyTaken(donation.getStatus()));
         }
         if (!donation.getAvailableUntil().isAfter(LocalDateTime.now())) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "The pickup window for this donation has ended");
@@ -56,6 +56,11 @@ public class ReservationService {
         Reservation reservation = reservations.save(new Reservation(donation, organisation, note));
         donation.setStatus(DonationStatus.RESERVED);
         return ReservationResponse.from(reservation);
+    }
+
+    // Plain words for the person who lost the race, never the internal status name
+    private static String whyTaken(DonationStatus status) {
+        return status == DonationStatus.COMPLETED ? "it has already been collected." : "it has already been reserved.";
     }
 
     /** My reservations screen: this organisation's reservations, newest first. */

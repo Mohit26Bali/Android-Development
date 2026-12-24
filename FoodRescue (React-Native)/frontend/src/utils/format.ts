@@ -42,3 +42,6 @@ export function toLocalIso(date: Date): string {
   const p = (n: number) => String(n).padStart(2, "0");
   return `${date.getFullYear()}-${p(date.getMonth() + 1)}-${p(date.getDate())}T${p(date.getHours())}:${p(date.getMinutes())}:00`;
 }
+
+/** The given time cut back to the start of its minute (used so the screens re-draw once a minute, not every second). */
+export const startOfMinute = (ms: number): number => Math.floor(ms / 60000) * 60000;

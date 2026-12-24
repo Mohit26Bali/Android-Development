@@ -29,7 +29,7 @@ export function useTabScreenOptions(): BottomTabNavigationOptions {
     tabBarStyle: { ...getTabBarSizing(insets.bottom), backgroundColor: c.tabBarBackground, borderTopColor: c.border },
     tabBarLabelStyle: { fontSize: components.tabBar.labelSize, fontWeight: typography.fontWeight.semibold },
     tabBarActiveTintColor: c.tabBarActive,
-    tabBarInactiveTintColor: "#5C6B62", // darker than the theme's pale grey so tab names are easy to read
+    tabBarInactiveTintColor: c.tabBarInactive,
   };
 }
 

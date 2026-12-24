@@ -33,7 +33,7 @@ export function CreateDonationForm({ form }: { form: FormState }) {
 
       <TextField label="Notes (optional)" value={values.description} onChangeText={(t) => setField("description", t)} error={errors.description} multiline maxLength={1000} placeholder="Anything the organisation should know" editable={!submitting} />
 
-      <TextField label="Allergen note (optional)" value={values.allergenNote} onChangeText={(t) => setField("allergenNote", t)} error={errors.allergenNote} placeholder="For example: contains nuts and milk" helper="Shown to organisations in a highlighted box." maxLength={255} editable={!submitting} />
+      <TextField label="Allergen note (optional)" value={values.allergenNote} onChangeText={(t) => setField("allergenNote", t)} error={errors.allergenNote} placeholder="For example: contains nuts and milk" helper={"Shown to organisations in a highlighted box. If you leave it empty they see 'not stated by the donor'."} maxLength={255} editable={!submitting} />
 
       <Button title="Create donation" size="lg" onPress={submit} loading={submitting} />
     </View>

@@ -32,7 +32,7 @@ export function Chip({ label, selected, onPress }: ChipProps) {
 
 const styles = StyleSheet.create({
   chip: {
-    minHeight: components.chip.height + 6, // 36
+    minHeight: components.chip.height + 10, // 40; with the 4 px tap extension above and below the tap area is 48
     paddingHorizontal: components.chip.horizontalPadding + spacing.xs,
     borderRadius: components.chip.radius,
     borderWidth: 1,

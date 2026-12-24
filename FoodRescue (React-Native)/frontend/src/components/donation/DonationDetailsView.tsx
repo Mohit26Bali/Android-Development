@@ -8,13 +8,17 @@ import { StyleSheet, Text, View } from "react-native";
 
 import { Donation } from "../../models/donation";
 import { spacing, theme, typography } from "../../theme";
-import { buildAboutRows, buildPickupRows } from "../../utils/donations";
+import { useNow } from "../../hooks/useNow";
+import { allergenMessage, buildAboutRows, buildPickupRows, displayStatus } from "../../utils/donations";
 import { Card } from "../common/Card";
 import { InfoRow } from "../common/InfoRow";
 import { StatusBadge } from "../common/StatusBadge";
 import { InlineMessage } from "../feedback/InlineMessage";
 
 export function DonationDetailsView({ donation }: { donation: Donation }) {
+  const now = useNow();
+  const allergens = allergenMessage(donation);
+
   return (
     <View style={styles.container}>
       <View style={styles.header}>
@@ -22,11 +26,11 @@ export function DonationDetailsView({ donation }: { donation: Donation }) {
           {donation.title}
         </Text>
         <Text style={styles.donor}>Shared by {donation.donorName}</Text>
-        <StatusBadge status={donation.status} />
+        <StatusBadge status={displayStatus(donation, now)} />
       </View>
 
-      {/* Allergens matter for health, so they get their own highlighted box at the top */}
-      {donation.allergenNote ? <InlineMessage kind="warning" message={`Allergens: ${donation.allergenNote}`} /> : null}
+      {/* Allergens matter for health: always shown. A warning box when the donor wrote one, an explicit "not stated" otherwise (a blank space could be read as "no allergens") */}
+      <InlineMessage kind={allergens.kind} message={allergens.message} />
 
       <Card>
         <Text style={styles.sectionTitle}>About this donation</Text>
@@ -37,7 +41,7 @@ export function DonationDetailsView({ donation }: { donation: Donation }) {
 
       <Card>
         <Text style={styles.sectionTitle}>Pickup</Text>
-        {buildPickupRows(donation).map((row) => (
+        {buildPickupRows(donation, now).map((row) => (
           <InfoRow key={row.label} label={row.label} value={row.value} />
         ))}
       </Card>

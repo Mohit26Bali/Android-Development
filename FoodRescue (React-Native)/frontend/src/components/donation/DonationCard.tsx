@@ -7,7 +7,8 @@ import { Card } from "../common/Card";
 import { Donation } from "../../models/donation";
 import { brand, radius, spacing, theme, typography } from "../../theme";
 import { CATEGORY_LABELS } from "../../utils/categories";
-import { isUrgent, quantityLabel } from "../../utils/donations";
+import { useNow } from "../../hooks/useNow";
+import { displayStatus, isUrgent, quantityLabel } from "../../utils/donations";
 import { formatDateTime, timeLeft } from "../../utils/format";
 
 interface DonationCardProps {
@@ -17,8 +18,9 @@ interface DonationCardProps {
 }
 
 export function DonationCard({ donation, onPress, showStatus = false }: DonationCardProps) {
-  const left = timeLeft(donation.availableUntil);
-  const urgent = isUrgent(donation.availableUntil);
+  const now = useNow(); // re-draws once a minute so "2h 10m left" and "Expired" stay true
+  const left = timeLeft(donation.availableUntil, now);
+  const urgent = isUrgent(donation.availableUntil, now);
 
   return (
     <Card
@@ -29,7 +31,7 @@ export function DonationCard({ donation, onPress, showStatus = false }: Donation
         <Text style={styles.title} numberOfLines={2}>
           {donation.title}
         </Text>
-        {showStatus ? <StatusBadge status={donation.status} /> : null}
+        {showStatus ? <StatusBadge status={displayStatus(donation, now)} /> : null}
       </View>
 
       <Text style={styles.donor}>{donation.donorName}</Text>

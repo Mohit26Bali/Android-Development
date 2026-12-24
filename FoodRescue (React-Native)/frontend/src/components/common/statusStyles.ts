@@ -3,8 +3,8 @@
 // enough for people who cannot tell the colours apart (the theme notes say the same).
 import { theme } from "../../theme";
 
-// The same three words are used for donations and for reservations.
-export type StatusKey = "AVAILABLE" | "RESERVED" | "COMPLETED";
+// The same words are used for donations and for reservations. EXPIRED is worked out by the app (see displayStatus).
+export type StatusKey = "AVAILABLE" | "RESERVED" | "COMPLETED" | "EXPIRED";
 
 export interface StatusStyle {
   label: string; // text shown on the badge
@@ -20,6 +20,7 @@ const STYLES: Record<StatusKey, StatusStyle> = {
   AVAILABLE: { label: "Available", ...s.available },
   RESERVED: { label: "Reserved", ...s.reserved },
   COMPLETED: { label: "Completed", ...s.completed },
+  EXPIRED: { label: "Expired", ...s.expired },
 };
 
 export function getStatusStyle(status: StatusKey): StatusStyle {

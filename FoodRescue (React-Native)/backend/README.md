@@ -21,7 +21,7 @@ $env:DB_PASSWORD = "<your MySQL root password>"
 ```
 
 | Setting | Environment variable | Default |
-|---|---|---|
+| --- | --- | --- |
 | Port | `SERVER_PORT` | `8080` |
 | Database URL | `DB_URL` | `jdbc:mysql://localhost:3306/foodrescue` |
 | Database user | `DB_USERNAME` | `root` |
@@ -35,7 +35,7 @@ Swagger UI: `http://localhost:8080/swagger-ui.html` (log in, copy the token, cli
 
 ## Project structure
 
-```
+```text
 com.foodrescue
   config/       security, JWT, CORS, Swagger, demo data
   controller/   REST endpoints
@@ -51,7 +51,7 @@ com.foodrescue
 ## Users and roles
 
 | Role | Can do | Demo login (password `Demo@1234`) |
-|---|---|---|
+| --- | --- | --- |
 | DONOR | create donations | `donor@foodrescue.com` |
 | ORGANISATION | reserve donations, see own reservations | `kitchen@foodrescue.com` (Hope Community Kitchen), `foodbank@foodrescue.com` (City Food Bank), `shelter@foodrescue.com` (Sunrise Shelter); more via `/api/auth/register` |
 | OPERATOR | mark a donation completed | `operator@foodrescue.com` |
@@ -61,7 +61,7 @@ Any logged-in user can browse donations. Demo passwords are for local testing on
 ## Tables
 
 | Table | Purpose |
-|---|---|
+| --- | --- |
 | `users` | logins: name, email, password hash, role, optional organisation |
 | `organisations` | recipient organisations (seeded) |
 | `donations` | food donations and their status |
@@ -124,7 +124,7 @@ erDiagram
 All endpoints are under `/api`. Errors return JSON: `{"status": 409, "message": "...", "fieldErrors": {}}`.
 
 | Method and path | Who | Purpose | Status |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `POST /api/auth/register` | public | create a DONOR or ORGANISATION user | built |
 | `POST /api/auth/login` | public | log in, returns a JWT | built |
 | `GET /api/organisations` | public | active organisations (id, name, type) for the sign-up picker | built |
@@ -236,7 +236,7 @@ Reserve response (201), also the shape of items in `GET /api/reservations`:
 Second reservation of the same donation (409):
 
 ```json
-{ "status": 409, "message": "This donation is no longer available (RESERVED)", "fieldErrors": {} }
+{ "status": 409, "message": "This donation is no longer available: it has already been reserved.", "fieldErrors": {} }
 ```
 
 Validation error (400):

@@ -7,6 +7,22 @@ import { formatDateTime, minutesLeft, timeLeft } from "./format";
 export const quantityLabel = (donation: Pick<Donation, "quantity" | "unit">): string =>
   `${donation.quantity} ${donation.unit}`;
 
+// What a viewer should SEE as the status. The backend keeps an unreserved donation as AVAILABLE even after its
+// pickup time has passed, so the app shows it as EXPIRED (nobody should travel for it).
+export type DisplayStatus = Donation["status"] | "EXPIRED";
+
+export function displayStatus(donation: Donation, now: number = Date.now()): DisplayStatus {
+  if (donation.status === "AVAILABLE" && minutesLeft(donation.availableUntil, now) <= 0) return "EXPIRED";
+  return donation.status;
+}
+
+/** The allergen line: a highlighted warning when the donor wrote one, otherwise an explicit "not stated" (never blank). */
+export function allergenMessage(donation: Pick<Donation, "allergenNote">): { kind: "warning" | "info"; message: string } {
+  return donation.allergenNote
+    ? { kind: "warning", message: `Allergens: ${donation.allergenNote}` }
+    : { kind: "info", message: "Allergens: not stated by the donor. Ask before you collect." };
+}
+
 /** True when the pickup time is close (under 3 hours) but not over: the card then highlights it. */
 export function isUrgent(availableUntil: string, now: number = Date.now()): boolean {
   const minutes = minutesLeft(availableUntil, now);
@@ -48,11 +64,11 @@ export function reserveBlockReason(donation: Donation, now: number = Date.now())
   return null;
 }
 
-/** "5 donations: 3 available, 1 reserved, 1 completed" (parts with zero are left out). */
-export function summarizeStatuses(donations: Donation[]): string {
+/** "5 donations: 3 available, 1 reserved, 1 completed" (parts with zero are left out). An ended, unreserved donation counts as expired. */
+export function summarizeStatuses(donations: Donation[], now: number = Date.now()): string {
   if (donations.length === 0) return "No donations yet";
-  const count = (status: Donation["status"]) => donations.filter((d) => d.status === status).length;
-  const parts = ([["available", "AVAILABLE"], ["reserved", "RESERVED"], ["completed", "COMPLETED"]] as const)
+  const count = (status: DisplayStatus) => donations.filter((d) => displayStatus(d, now) === status).length;
+  const parts = ([["available", "AVAILABLE"], ["reserved", "RESERVED"], ["completed", "COMPLETED"], ["expired", "EXPIRED"]] as const)
     .map(([word, status]) => ({ word, n: count(status) }))
     .filter((p) => p.n > 0)
     .map((p) => `${p.n} ${p.word}`);

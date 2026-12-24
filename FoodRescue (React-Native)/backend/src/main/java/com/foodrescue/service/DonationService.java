@@ -86,8 +86,9 @@ public class DonationService {
         Donation donation = donations.findByIdForUpdate(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Donation not found"));
         if (donation.getStatus() != DonationStatus.RESERVED) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT,
-                    "Only RESERVED donations can be completed (this one is " + donation.getStatus() + ")");
+            throw new ResponseStatusException(HttpStatus.CONFLICT, donation.getStatus() == DonationStatus.AVAILABLE
+                    ? "Nobody has reserved this donation yet, so it cannot be marked as collected."
+                    : "This donation has already been marked as collected.");
         }
         Reservation active = reservations.findActiveByDonation(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.CONFLICT,

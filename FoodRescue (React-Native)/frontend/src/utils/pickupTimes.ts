@@ -1,7 +1,7 @@
 // Choices for "Available until" on the create form.
 // Four buttons ("2 hours", "4 hours"...) are quicker on a phone than a date picker
 // and need no extra package.
-import { toLocalIso } from "./format";
+import { formatDateTime, toLocalIso } from "./format";
 
 export interface PickupOption {
   label: string; // text on the button
@@ -19,3 +19,9 @@ export const PICKUP_OPTIONS: PickupOption[] = [
 // so the time counts from the moment the donor taps "Create", not from when they picked a button.
 export const availableUntilFrom = (hours: number, nowMs: number = Date.now()) =>
   toLocalIso(new Date(nowMs + hours * 60 * 60 * 1000));
+
+/** "4 hours · until 24 Dec, 7:10 PM": what the donor is really choosing. */
+export function describePickupDeadline(hours: number, nowMs: number = Date.now()): string {
+  const label = PICKUP_OPTIONS.find((o) => o.hours === hours)?.label ?? `${hours} hours`;
+  return `${label} · until ${formatDateTime(availableUntilFrom(hours, nowMs))}`;
+}

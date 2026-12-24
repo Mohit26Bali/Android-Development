@@ -75,7 +75,7 @@ export const neutral = {
 
 export const semantic = {
   success: {
-    main: "#16834A",
+    main: "#15783F",
     dark: "#116338",
     surface: "#EAF7EF",
     border: "#B9E2C8",
@@ -179,7 +179,7 @@ export const lightTheme = {
     // Text
     textPrimary: "#17251D",
     textSecondary: "#526158",
-    textTertiary: "#718078",
+    textTertiary: "#607068",
     textDisabled: "#9AA8A0",
     textOnBrand: brand.white,
     textLink: brand.forest,
@@ -193,22 +193,22 @@ export const lightTheme = {
     // Icons
     iconPrimary: brand.forest,
     iconSecondary: "#6B7A72",
-    iconMuted: "#9AA8A0",
+    iconMuted: "#7C8B82",
     iconOnBrand: brand.white,
     iconAccent: brand.orange,
 
     // Inputs
     inputBackground: brand.white,
-    inputBorder: "#CBD5CF",
+    inputBorder: "#7C8B82",
     inputBorderFocused: brand.forest,
-    inputPlaceholder: "#718078",
+    inputPlaceholder: "#607068",
     inputText: "#17251D",
     inputDisabled: "#F1F5F3",
 
     // Navigation
     tabBarBackground: brand.white,
     tabBarActive: brand.forest,
-    tabBarInactive: "#718078",
+    tabBarInactive: "#607068",
     headerBackground: brand.white,
 
     // Feedback
@@ -281,7 +281,7 @@ export const darkTheme = {
 
     // Inputs
     inputBackground: "#14221A",
-    inputBorder: "#405448",
+    inputBorder: "#6B8073",
     inputBorderFocused: "#75D6A5",
     inputPlaceholder: "#91A397",
     inputText: "#F2F7F3",
@@ -533,7 +533,7 @@ export const components = {
   tabBar: {
     height: 64,
     iconSize: 22,
-    labelSize: 11,
+    labelSize: 12,
   },
 } as const;
 

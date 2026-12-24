@@ -3,6 +3,7 @@
 import { Reservation } from "../../models/reservation";
 import { Donation } from "../../models/donation";
 import { useReserve } from "../../hooks/useReserve";
+import { useNow } from "../../hooks/useNow";
 import { reserveBlockReason } from "../../utils/donations";
 import { Button } from "../common/Button";
 import { TextField } from "../common/TextField";
@@ -16,7 +17,7 @@ interface ReserveSectionProps {
 
 export function ReserveSection({ donation, onReserved, onRefused }: ReserveSectionProps) {
   const { note, setNote, submitting, error, reserve } = useReserve(donation.id, onReserved, onRefused);
-  const blocked = reserveBlockReason(donation);
+  const blocked = reserveBlockReason(donation, useNow()); // switches to "ended" by itself if the time runs out while the screen is open
 
   if (blocked) return <InlineMessage kind="info" message={blocked} />;
 

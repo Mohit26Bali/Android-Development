@@ -3,11 +3,11 @@ import { semantic, theme } from "../../theme";
 
 const c = theme.colors;
 
-// Chosen on purpose, because the theme's own greys are a little too pale for an input:
-//  - BORDER:      3.4 contrast against the screen background (the minimum for a visible control is 3)
-//  - PLACEHOLDER: 4.85 contrast against white (the minimum for text is 4.5)
-export const FIELD_BORDER = "#7F8E85";
-export const FIELD_PLACEHOLDER = "#66756D";
+// Both come from the theme now (its pale greys were darkened after the design audit):
+//  - BORDER:      3.4 or more against white and the screen background (a visible control needs 3)
+//  - PLACEHOLDER: 4.9 or more against white (text needs 4.5)
+export const FIELD_BORDER = c.inputBorder;
+export const FIELD_PLACEHOLDER = c.inputPlaceholder;
 
 export const FIELD_BACKGROUND = c.inputBackground; // white
 export const FIELD_DISABLED_BACKGROUND = c.inputDisabled;
