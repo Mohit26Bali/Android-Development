@@ -1,0 +1,89 @@
+// Tests for the app's pure functions: the password and phone rules, the form checks and the token reader.
+// Run:  npm test      (no phone and no backend needed)
+//
+// The password examples are the same ones the backend's API checks use, so the app and the backend agree.
+const test = require("node:test");
+const assert = require("node:assert/strict");
+
+const { passwordProblem, passwordStrength, isCommonPassword } = require("../src/utils/password.ts");
+const { normalizePhone, phoneProblem, formatPhone } = require("../src/utils/phone.ts");
+const { validateLogin, validateSignUp, validateContact, pickFields } = require("../src/utils/validators.ts");
+const { isTokenExpired } = require("../src/utils/token.ts");
+
+test("password: the common ones are refused, including look-alike swaps", () => {
+  for (const common of ["Password@123", "P@ssw0rd", "Passw0rd!", "Qwerty@2024", "Welcome1!", "Admin@123"]) {
+    assert.equal(isCommonPassword(common), true, common);
+    assert.match(passwordProblem(common) ?? "", /too common|Add a/, common);
+  }
+});
+
+test("password: each broken rule is named in the backend's words", () => {
+  assert.equal(passwordProblem("Ab1!"), "Password must be 8 to 72 characters");
+  assert.equal(passwordProblem("Abcd 123!"), "Password cannot contain spaces");
+  assert.equal(passwordProblem("ABCDEFG1!"), "Add a lowercase letter");
+  assert.equal(passwordProblem("abcdefg1!"), "Add an uppercase letter");
+  assert.equal(passwordProblem("Abcdefgh!"), "Add a number");
+  assert.equal(passwordProblem("Abcdefg12"), "Add a special character such as ! @ # $ %");
+});
+
+test("password: a good one passes", () => {
+  assert.equal(passwordProblem("Court#Booking42"), null);
+  assert.equal(passwordProblem("Demo@1234"), null);
+});
+
+test("password: strength labels", () => {
+  assert.equal(passwordStrength(""), null);
+  assert.equal(passwordStrength("abc").label, "Weak");
+  assert.equal(passwordStrength("Abcdefg12").label, "Fair"); // missing only the special character
+  assert.equal(passwordStrength("Court#Boo42").label, "Good"); // all rules, 11 characters
+  assert.equal(passwordStrength("Court#Booking42").label, "Strong"); // all rules, 12 or more
+  assert.equal(passwordStrength("Court#Booking42").accepted, true);
+});
+
+test("phone: accepted formats become 10 digits", () => {
+  for (const ok of ["9876543210", "98765 43210", "+91 98765-43210", "919876543210", "09876543210", "(98765) 43210"]) {
+    assert.equal(normalizePhone(ok), "9876543210", ok);
+  }
+});
+
+test("phone: bad numbers are refused with a message", () => {
+  for (const bad of ["12345", "5876543210", "98765432", "abcdefghij", "+1 9876543210"]) assert.equal(normalizePhone(bad), null, bad);
+  assert.equal(phoneProblem(""), "Enter your phone number");
+  assert.match(phoneProblem("12345"), /valid 10-digit mobile number/);
+  assert.equal(phoneProblem("98765 43210"), null);
+  assert.equal(formatPhone("9876543210"), "+91 98765 43210");
+});
+
+test("validateLogin", () => {
+  assert.deepEqual(validateLogin({ email: "", password: "" }), { email: "Email is required", password: "Password is required" });
+  assert.deepEqual(validateLogin({ email: "nope", password: "x" }), { email: "Enter a valid email address" });
+  assert.deepEqual(validateLogin({ email: "a@b.co", password: "x" }), {});
+});
+
+test("validateSignUp", () => {
+  assert.deepEqual(validateSignUp({ name: "", email: "", password: "" }), { name: "Name is required", email: "Email is required", password: "Password is required" });
+  assert.equal(validateSignUp({ name: "A", email: "a@b.co", password: "Court#Booking42" }).name, "Name must be between 2 and 100 characters");
+  assert.equal(validateSignUp({ name: "Priya", email: "a@b.co", password: "Password@123" }).password, "That password is too common. Choose something harder to guess.");
+  assert.deepEqual(validateSignUp({ name: "Priya Nair", email: "priya@example.com", password: "Court#Booking42" }), {});
+});
+
+test("validateContact", () => {
+  assert.deepEqual(validateContact({ phone: "", address: "" }), { phone: "Enter your phone number", address: "Address is required" });
+  assert.equal(validateContact({ phone: "98765 43210", address: "Home" }).address, "Address must be between 10 and 255 characters");
+  assert.deepEqual(validateContact({ phone: "98765 43210", address: "22 Garden Road, Bengaluru" }), {});
+});
+
+test("pickFields keeps only the wanted backend field errors", () => {
+  assert.deepEqual(pickFields({ email: "taken", other: "x" }, ["email", "password"]), { email: "taken" });
+});
+
+// A token the way the backend makes one: header.payload.signature, payload = base64url JSON with "exp" in seconds.
+const tokenExpiringAt = (exp) => `h.${Buffer.from(JSON.stringify({ exp })).toString("base64url")}.s`;
+
+test("token: expiry is read from the payload, with a safety margin", () => {
+  const now = Date.now();
+  assert.equal(isTokenExpired(tokenExpiringAt(Math.floor(now / 1000) + 3600), now), false);
+  assert.equal(isTokenExpired(tokenExpiringAt(Math.floor(now / 1000) + 10), now), true); // inside the 30 second margin
+  assert.equal(isTokenExpired(tokenExpiringAt(Math.floor(now / 1000) - 1), now), true);
+  assert.equal(isTokenExpired("not-a-token", now), true);
+});

@@ -21,6 +21,13 @@ export interface AuthResponse {
   onboardingDone: boolean;
 }
 
+/** Sign-up step 1: what the person types (backend: RegisterRequest). */
+export interface RegisterInput {
+  name: string;
+  email: string;
+  password: string;
+}
+
 /** What the person types on the sign-in screen (backend: LoginRequest). */
 export interface LoginInput {
   email: string;

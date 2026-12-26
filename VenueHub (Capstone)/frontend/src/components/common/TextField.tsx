@@ -23,6 +23,8 @@ interface TextFieldProps {
   error?: string;
   /** A password box: hides the text, with a Show/Hide switch. */
   secure?: boolean;
+  /** A taller box for longer text, such as an address. */
+  multiline?: boolean;
   keyboardType?: TextInputProps["keyboardType"];
   autoCapitalize?: TextInputProps["autoCapitalize"];
   autoComplete?: TextInputProps["autoComplete"];
@@ -30,7 +32,7 @@ interface TextFieldProps {
   onSubmitEditing?: () => void;
 }
 
-export function TextField({ label, value, onChangeText, error, secure = false, ...inputProps }: TextFieldProps) {
+export function TextField({ label, value, onChangeText, error, secure = false, multiline = false, ...inputProps }: TextFieldProps) {
   const [focused, setFocused] = useState(false);
   const [hidden, setHidden] = useState(secure);
 
@@ -44,7 +46,8 @@ export function TextField({ label, value, onChangeText, error, secure = false, .
       <View style={[styles.box, { borderColor, borderWidth }]}>
         <TextInput
           {...inputProps}
-          style={styles.input}
+          style={[styles.input, multiline && styles.multiline]}
+          multiline={multiline}
           value={value}
           onChangeText={onChangeText}
           secureTextEntry={hidden}
@@ -82,6 +85,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: space[3],
   },
   input: { flex: 1, ...type.body, color: colors.text, paddingVertical: space[2] },
+  multiline: { minHeight: 88, textAlignVertical: "top" },
   toggle: { minHeight: TOUCH_MIN, justifyContent: "center", paddingLeft: space[3] },
   toggleText: { ...type.label, color: colors.primary },
   errorRow: { flexDirection: "row", alignItems: "center", gap: space[2] },

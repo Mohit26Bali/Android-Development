@@ -2,7 +2,7 @@
 
 The mobile app for VenueHub: browse facilities, see free slots and book one, with the promise that **a confirmed slot belongs to one member**. Built with Expo (React Native), TypeScript and Expo Router. It talks to the [backend](../backend/README.md) over JSON and a login token.
 
-**Status:** the skeleton and the sign-in flow are built. The sign-up steps, facility list, booking screens and admin screens come next.
+**Status:** the skeleton, sign-in and the three-step sign-up are built. The facility list, booking screens and admin screens come next.
 
 ## Run it
 
@@ -33,6 +33,7 @@ Useful commands:
 
 | Command | What it does |
 |---|---|
+| `npm test` | Unit tests for the pure functions: password and phone rules, form checks, token reading (no phone or backend needed) |
 | `npm run check` | Checks the layer rules, file sizes and header comments (needs only Node) |
 | `npm run typecheck` | TypeScript, strict mode |
 | `npm run icons` | Rebuilds the icon file from the design system's SVGs |
@@ -86,27 +87,51 @@ Every file starts with a comment that says what it is and how it fits in:
 5. `AuthContext` (store) keeps the token in memory for `api.ts`, saves the session with `sessionStorage` (secure storage on the phone) and updates the state.
 6. `AppStack` (navigation) sees the state change and unlocks the `(app)` screens, so the person lands on `HomeScreen`. On the next start, `AuthContext` restores the saved session, unless the token has expired.
 
+## How sign-up flows through the layers
+
+Three short steps, each saved on its own, so a person who stops halfway carries on at their next sign-in.
+
+| Step | Screen (route) | Hook | Service call | Saved |
+|---|---|---|---|---|
+| 1. Account | `SignUpScreen` (`/sign-up`) | `useSignUp` | `authService.register` | name, email, password. The password is checked as it is typed (bar and checklist, the same rules as the backend). The answer carries a token, so the person is signed in at once |
+| 2. Contact | `ContactScreen` (`/contact`) | `useContactStep` | `profileService.saveContact` | phone and address (pre-filled if already saved) |
+| 3. Interests | `InterestsScreen` (`/interests`) | `useInterestsStep` | `profileService.saveInterests` | any of six choices, or none with "Skip for now" |
+
+Navigation has three states (`navigation/AppStack.tsx`), and only one group of screens exists at a time:
+
+| State | Screens available |
+|---|---|
+| Signed out | `(auth)`: sign in, sign-up step 1 |
+| Signed in, sign-up unfinished (`onboardingDone` false) | `(onboarding)`: steps 2 and 3 |
+| Signed in, sign-up finished | `(app)`: the real app |
+
+Step 3 sets `onboardingDone` in the saved session, and the router opens the app by itself.
+
 ## Folder map
 
 ```
 frontend/
   app/                      route files, one line each
     _layout.tsx               -> navigation/RootLayout
-    (auth)/login.tsx          -> screens/LoginScreen     (signed out)
-    (app)/index.tsx           -> screens/HomeScreen      (signed in)
+    (auth)/login.tsx          -> screens/LoginScreen      (signed out)
+    (auth)/sign-up.tsx        -> screens/SignUpScreen     (step 1)
+    (onboarding)/contact.tsx  -> screens/ContactScreen    (step 2)
+    (onboarding)/interests.tsx-> screens/InterestsScreen  (step 3)
+    (app)/index.tsx           -> screens/HomeScreen       (signed in and finished)
   src/
     theme/        colors, spacing, typography, fonts
-    models/       auth, health (types)
-    utils/        validators, token, demoAccounts
-    services/     config, ApiError, api, authService, healthService, sessionStorage
+    models/       auth, profile, health (types)
+    utils/        validators, password, phone, token, usageOptions, demoAccounts
+    services/     config, ApiError, api, authService, profileService, healthService, sessionStorage
     store/        AuthContext
-    hooks/        useLogin, useServerStatus
+    hooks/        useLogin, useSignUp, useContactStep, useInterestsStep, useServerStatus
     components/
-      common/     Button, TextField, ScreenContainer, Logo, Icon, StatusBanner
-      auth/       DemoLogins
-    screens/      LoginScreen, HomeScreen
+      common/     Button, TextField, TextLink, StepIndicator, ScreenContainer, Logo, Icon, StatusBanner
+      auth/       DemoLogins, PasswordStrength, OptionCard
+    screens/      LoginScreen, SignUpScreen, ContactScreen, InterestsScreen, HomeScreen
     navigation/   RootLayout, AppStack
   assets/         fonts and images from the design system
+  tests/          unit tests for the pure functions
   scripts/        start-phone.ps1, start-emulator.ps1, check-structure.js, make-icons.js
 ```
 
