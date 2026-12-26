@@ -14,7 +14,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.venuehub.dto.request.RescheduleRequest;
 import com.venuehub.dto.request.ReserveRequest;
+import com.venuehub.dto.request.UpdateReservationRequest;
 import com.venuehub.dto.response.ReservationResponse;
 import com.venuehub.security.CurrentUser;
 import com.venuehub.service.ReservationService;
@@ -41,6 +43,20 @@ public class ReservationController {
     @GetMapping("/me")
     public List<ReservationResponse> mine(@AuthenticationPrincipal Jwt jwt) {
         return reservations.mine(CurrentUser.from(jwt).id());
+    }
+
+    /** Change attendees and note of my booking. */
+    @PatchMapping("/{id}")
+    public ReservationResponse update(@AuthenticationPrincipal Jwt jwt, @PathVariable Long id,
+                                      @Valid @RequestBody UpdateReservationRequest request) {
+        return reservations.update(id, CurrentUser.from(jwt).id(), request);
+    }
+
+    /** Move my booking to another slot at the same facility. */
+    @PatchMapping("/{id}/reschedule")
+    public ReservationResponse reschedule(@AuthenticationPrincipal Jwt jwt, @PathVariable Long id,
+                                          @Valid @RequestBody RescheduleRequest request) {
+        return reservations.reschedule(id, CurrentUser.from(jwt).id(), request);
     }
 
     @PatchMapping("/{id}/cancel")

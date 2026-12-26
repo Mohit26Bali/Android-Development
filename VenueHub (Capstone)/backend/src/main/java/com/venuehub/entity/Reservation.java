@@ -80,6 +80,18 @@ public class Reservation {
         this.activeSlotId = null;
     }
 
+    /** Changes how many people are coming and the note (the slot stays). */
+    public void updateDetails(int attendees, String note) {
+        this.attendees = attendees;
+        this.note = note;
+    }
+
+    /** Moves the booking to another slot. The unique active_slot_id moves with it. */
+    public void moveTo(FacilitySlot newSlot) {
+        this.slot = newSlot;
+        this.activeSlotId = newSlot.getId();
+    }
+
     public Long getId() { return id; }
     public FacilitySlot getSlot() { return slot; }
     public Facility getFacility() { return facility; }

@@ -6,7 +6,7 @@ import com.venuehub.entity.AppUser;
 import com.venuehub.entity.Role;
 import com.venuehub.entity.UsageType;
 
-/** Phone is shown as "+91 98765 10001". phone and address are null until sign-up step 2. */
+/** Phone is shown as "+91 98765 10002". phone and address are null until sign-up step 2. */
 public record ProfileResponse(Long id, String name, String email, Role role, String phone, String address,
                               List<UsageType> interests, boolean onboardingDone) {
 

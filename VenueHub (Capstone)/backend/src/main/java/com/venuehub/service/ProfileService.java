@@ -12,6 +12,7 @@ import org.springframework.web.server.ResponseStatusException;
 import com.venuehub.dto.request.ChangePasswordRequest;
 import com.venuehub.dto.request.InterestsRequest;
 import com.venuehub.dto.request.UpdateContactRequest;
+import com.venuehub.dto.request.UpdateNameRequest;
 import com.venuehub.dto.response.ProfileResponse;
 import com.venuehub.entity.AppUser;
 import com.venuehub.entity.UsageType;
@@ -33,6 +34,13 @@ public class ProfileService {
     @Transactional(readOnly = true)
     public ProfileResponse get(Long userId) {
         return ProfileResponse.from(find(userId));
+    }
+
+    @Transactional
+    public ProfileResponse rename(Long userId, UpdateNameRequest request) {
+        AppUser user = find(userId);
+        user.rename(request.name().trim());
+        return ProfileResponse.from(user);
     }
 
     /** Sign-up step 2, and Profile later. The phone is stored as 10 digits. */

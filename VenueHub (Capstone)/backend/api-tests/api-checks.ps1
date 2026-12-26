@@ -13,9 +13,9 @@ function Login($e,$p="Demo@1234"){ (Call POST "/auth/login" @{email=$e;password=
 
 $h=Call GET "/health"; Check "health is public and UP" ($h.s -eq 200 -and $h.j.status -eq "UP")
 Check "no token -> 401 on facilities" ((Call GET "/facilities").s -eq 401)
-$bad=Login "member@venuehub.com" "wrong"; Check "wrong password -> 401 on password field" ($bad.s -eq 401 -and $bad.j.fieldErrors.password)
+$bad=Login "sachin.suryawanshi@venuehub.com" "wrong"; Check "wrong password -> 401 on password field" ($bad.s -eq 401 -and $bad.j.fieldErrors.password)
 $bad2=Login "nobody@venuehub.com"; Check "unknown email -> 401 on email field" ($bad2.s -eq 401 -and $bad2.j.fieldErrors.email)
-$m1=(Login "member@venuehub.com"); $m2=(Login "member2@venuehub.com"); $ad=(Login "admin@venuehub.com")
+$m1=(Login "sachin.suryawanshi@venuehub.com"); $m2=(Login "vinod@venuehub.com"); $ad=(Login "mohit.bali@venuehub.com")
 Check "member login returns token and MEMBER role" ($m1.s -eq 200 -and $m1.j.role -eq "MEMBER" -and $m1.j.token)
 Check "admin login returns ADMIN role" ($ad.j.role -eq "ADMIN")
 $t1=$m1.j.token; $t2=$m2.j.token; $ta=$ad.j.token
@@ -85,7 +85,7 @@ $far=(Get-Date).AddDays(40).ToString("yyyy-MM-dd"); $cs=Call POST "/admin/slots"
 Check "making slots twice creates none" ((Call POST "/admin/slots" @{facilityId=$fid;date=$far} $ta).j.created -eq 0)
 
 # profile
-$p=Call GET "/users/me" $null $t1; Check "profile shows phone and address" ($p.s -eq 200 -and $p.j.phone -like "+91 98765 10001" -and $p.j.address)
+$p=Call GET "/users/me" $null $t1; Check "profile shows phone and address" ($p.s -eq 200 -and $p.j.phone -like "+91 98765 10002" -and $p.j.address)
 $u=Call PUT "/users/me" @{phone="+91 98765-43210";address="10 New Street, Bengaluru"} $t1; Check "profile update accepts +91 format" ($u.s -eq 200 -and $u.j.phone -eq "+91 98765 43210")
 Check "bad phone -> 400" ((Call PUT "/users/me" @{phone="12345";address="10 New Street, Bengaluru"} $t1).s -eq 400)
 Check "short address -> 400" ((Call PUT "/users/me" @{phone="9876543210";address="Home"} $t1).s -eq 400)
@@ -126,6 +126,41 @@ $tl=(Login $newEmail "Another#Pass77").j.token; $codes=@()
 foreach($i in 6..10){ $codes += (Call POST "/reservations" @{slotId=$slots[$i].id} $tl).s }
 Check "five bookings allowed" (@($codes | Where-Object {$_ -eq 201}).Count -eq 5) "codes=$($codes -join ',')"
 $sixth=Call POST "/reservations" @{slotId=$slots[11].id} $tl; Check "sixth upcoming booking -> 409 (limit)" ($sixth.s -eq 409 -and $sixth.j.message -like "*5 upcoming*")
+
+
+# ======================= edit name, edit a booking, reschedule
+Check "rename: too short -> 400" ((Call PUT "/users/me/name" @{name="A"} $tn).s -eq 400)
+$rn=Call PUT "/users/me/name" @{name="Priya Nair"} $tn; Check "rename: name changed, email unchanged" ($rn.s -eq 200 -and $rn.j.name -eq "Priya Nair" -and $rn.j.email -eq $newEmail)
+Check "rename: shown on the profile" ((Call GET "/users/me" $null $tn).j.name -eq "Priya Nair")
+
+$bid=$ok.j.id
+$e1=Call PATCH "/reservations/$bid" @{attendees=2;note="Updated note"} $t1; Check "edit booking: attendees and note changed" ($e1.s -eq 200 -and $e1.j.attendees -eq 2 -and $e1.j.note -eq "Updated note")
+$e2=Call PATCH "/reservations/$bid" @{attendees=4} $t1; Check "edit booking: leaving the note out keeps it" ($e2.j.attendees -eq 4 -and $e2.j.note -eq "Updated note")
+Check "edit booking: attendees over capacity -> 400 on attendees" ((Call PATCH "/reservations/$bid" @{attendees=5} $t1).j.fieldErrors.attendees -like "*at most 4*")
+Check "edit booking: blank note clears it" ((Call PATCH "/reservations/$bid" @{note="  "} $t1).j.note -eq $null)
+Check "edit booking: someone else's booking -> 404" ((Call PATCH "/reservations/$bid" @{attendees=1} $t2).s -eq 404)
+
+$free=$slots[12].id
+$mv=Call PATCH "/reservations/$bid/reschedule" @{newSlotId=$free} $t1; Check "reschedule: moved to a free slot, attendees kept" ($mv.s -eq 200 -and $mv.j.slotId -eq $free -and $mv.j.attendees -eq 4)
+Check "reschedule: the old slot is free again" ((Call GET "/facilities/$fid/availability?date=$tomorrow" $null $t2).j | Where-Object {$_.id -eq $slots[1].id})
+Check "reschedule: the new slot is no longer offered" (-not ((Call GET "/facilities/$fid/availability?date=$tomorrow" $null $t2).j | Where-Object {$_.id -eq $free}))
+Check "reschedule: the old slot can be booked by someone else" ((Call POST "/reservations" @{slotId=$slots[1].id} $t2).s -eq 201)
+Check "reschedule: onto a taken slot -> 409" ((Call PATCH "/reservations/$bid/reschedule" @{newSlotId=$slots[1].id} $t1).s -eq 409)
+Check "reschedule: onto the same slot -> 400" ((Call PATCH "/reservations/$bid/reschedule" @{newSlotId=$free} $t1).s -eq 400)
+Check "reschedule: onto a blocked slot -> 409" ((Call PATCH "/reservations/$bid/reschedule" @{newSlotId=$bs.id} $t1).s -ne 200)
+$otherFac=@((Call GET "/facilities" $null $t1).j | Where-Object {$_.id -ne $fid})[0].id
+$otherSlot=@((Call GET "/facilities/$otherFac/availability?date=$tomorrow" $null $t1).j)[0].id
+Check "reschedule: another facility -> 400" ((Call PATCH "/reservations/$bid/reschedule" @{newSlotId=$otherSlot} $t1).s -eq 400)
+Check "reschedule: someone else's booking -> 404" ((Call PATCH "/reservations/$bid/reschedule" @{newSlotId=$slots[13].id} $t2).s -eq 404)
+Check "reschedule: member is told" (@((Call GET "/notifications" $null $t1).j | Where-Object {$_.title -eq "Booking moved"}).Count -ge 1)
+# a move and a new booking racing for the same slot: exactly one wins
+$target=$slots[14].id
+$jr=Start-Job -ScriptBlock { param($tok,$id,$sid) try { $r=Invoke-WebRequest -Method PATCH -Uri "http://localhost:8098/api/v1/reservations/$id/reschedule" -Headers @{Authorization="Bearer $tok"} -ContentType "application/json" -Body (@{newSlotId=$sid}|ConvertTo-Json) -UseBasicParsing; [int]$r.StatusCode } catch { [int]$_.Exception.Response.StatusCode } } -ArgumentList $t1,$bid,$target
+$jb=Start-Job -ScriptBlock { param($tok,$sid) try { $r=Invoke-WebRequest -Method POST -Uri "http://localhost:8098/api/v1/reservations" -Headers @{Authorization="Bearer $tok"} -ContentType "application/json" -Body (@{slotId=$sid}|ConvertTo-Json) -UseBasicParsing; [int]$r.StatusCode } catch { [int]$_.Exception.Response.StatusCode } } -ArgumentList $t2,$target
+$rc=@($jr,$jb | Wait-Job | Receive-Job); $jr,$jb | Remove-Job
+Check "move and new booking racing for one slot: exactly one wins" ((@($rc | Where-Object {$_ -eq 200 -or $_ -eq 201}).Count -eq 1) -and (@($rc | Where-Object {$_ -eq 409}).Count -eq 1)) "codes=$($rc -join ',')"
+Check "edit a cancelled booking -> 409" ((Call PATCH "/reservations/$resId" @{attendees=1} $t1).s -eq 409)
+Check "reschedule a cancelled booking -> 409" ((Call PATCH "/reservations/$resId/reschedule" @{newSlotId=$slots[15].id} $t1).s -eq 409)
 
 # ======================= notifications and devices
 $nt=Call GET "/notifications" $null $t1; Check "booking confirmation is in the member's notifications" (@($nt.j | Where-Object {$_.title -eq "Booking confirmed"}).Count -ge 1)

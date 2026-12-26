@@ -31,7 +31,7 @@ The REST API behind VenueHub, an app for booking shared rooms, courts and halls 
 | Sign-up and login | Three-step sign-up (account, contact, interests) with a password strength checker. Login with JWT. Change password |
 | Facilities | List and details, opening hours, rules, type (court, room, hall), optional photo |
 | Availability | The slots a member can book on a date: inside opening hours, not started, not blocked, not booked |
-| Booking | Book a slot with attendees and an optional note, see my bookings, cancel before a cutoff |
+| Booking | Book a slot with attendees and an optional note, see my bookings, change a booking, move it to another time, cancel before a cutoff |
 | Administration | Create, edit and switch off facilities, add photos, block periods, make slots, list reservations, cancel any booking |
 | Notifications | A message list per member, push token registration, push through Expo after a booking is confirmed or cancelled |
 
@@ -106,14 +106,18 @@ Everything is set through environment variables or `src/main/resources/applicati
 
 With `SEED_DEMO_DATA=true` (the default):
 
-- **Once:** three accounts and three facilities are created. All accounts use the demo password `Demo@1234`.
+- **Once:** four accounts and three facilities are created. All accounts use the demo password `Demo@1234`.
 - **At every start:** slots are topped up for the next 14 days, so the demo never runs out of future slots.
 
-| Role | Email | Notes |
-| --- | --- | --- |
-| Member | `member@venuehub.com` | interests: sports and meetings |
-| Member | `member2@venuehub.com` | interests: events and parties |
-| Administrator | `admin@venuehub.com` | |
+| Name | Role | Email | Interests |
+| --- | --- | --- | --- |
+| Mohit Bali | Administrator | `mohit.bali@venuehub.com` | none |
+| Sachin Suryawanshi | Member | `sachin.suryawanshi@venuehub.com` | sports and fitness, meetings |
+| Vinod | Member | `vinod@venuehub.com` | events and parties |
+| Sai Vivek | Member | `sai.vivek@venuehub.com` | study or practice, classes and workshops |
+
+The accounts are the project team. Phone numbers and addresses are made up.
+
 
 | Facility | Type | Capacity | Hours |
 | --- | --- | --- | --- |
@@ -128,7 +132,7 @@ With `SEED_DEMO_DATA=true` (the default):
 ### In Swagger UI
 
 1. Open <http://localhost:8090/swagger-ui.html>.
-2. Run `POST /api/v1/auth/login` with `{"email": "member@venuehub.com", "password": "Demo@1234"}` and copy the `token` from the answer.
+2. Run `POST /api/v1/auth/login` with `{"email": "sachin.suryawanshi@venuehub.com", "password": "Demo@1234"}` and copy the `token` from the answer.
 3. Click **Authorize**, paste the token, and call any endpoint.
 
 ### From PowerShell
@@ -136,7 +140,7 @@ With `SEED_DEMO_DATA=true` (the default):
 ```powershell
 $base = "http://localhost:8090/api/v1"
 $login = Invoke-RestMethod -Method Post -Uri "$base/auth/login" -ContentType "application/json" `
-         -Body (@{ email = "member@venuehub.com"; password = "Demo@1234" } | ConvertTo-Json)
+         -Body (@{ email = "sachin.suryawanshi@venuehub.com"; password = "Demo@1234" } | ConvertTo-Json)
 $h = @{ Authorization = "Bearer $($login.token)" }
 
 $facilities = Invoke-RestMethod -Uri "$base/facilities" -Headers $h
@@ -160,6 +164,7 @@ All paths start with `/api/v1`. Full request and response examples are in [../do
 | `POST /auth/login` | Anyone | Sign in |
 | `GET /users/me` | Signed in | My profile |
 | `PUT /users/me` | Signed in | Sign-up step 2 / Profile: phone and address |
+| `PUT /users/me/name` | Signed in | Change my name |
 | `PUT /users/me/interests` | Signed in | Sign-up step 3 (empty list skips) |
 | `PUT /users/me/password` | Signed in | Change password |
 | `GET /facilities`, `/facilities/{id}` | Signed in | Facilities and details |
@@ -167,6 +172,8 @@ All paths start with `/api/v1`. Full request and response examples are in [../do
 | `GET /facilities/{id}/availability?date=` | Signed in | Bookable slots for a date |
 | `POST /reservations` | Member | Book a slot |
 | `GET /reservations/me` | Member | My reservations |
+| `PATCH /reservations/{id}` | Member (owner) | Change attendees and note |
+| `PATCH /reservations/{id}/reschedule` | Member (owner) | Move to another slot at the same facility |
 | `PATCH /reservations/{id}/cancel` | Member (owner) | Cancel before the cutoff |
 | `POST /devices`, `DELETE /devices` | Signed in | Register or remove this phone for push |
 | `GET /notifications`, `/notifications/unread-count`, `PATCH /notifications/{id}/read` | Signed in | My messages |
@@ -286,7 +293,7 @@ cd backend\api-tests
 .\run-checks.ps1 -Test cutoff-check -Cutoff 100    # the cancellation cutoff
 ```
 
-Last result: 93 of 93 checks pass, plus the cutoff check. The checks and their limits are described in [../docs/TESTING.md](../docs/TESTING.md).
+Last result: 114 of 114 checks pass, plus the cutoff check. The checks and their limits are described in [../docs/TESTING.md](../docs/TESTING.md).
 
 ## Troubleshooting
 

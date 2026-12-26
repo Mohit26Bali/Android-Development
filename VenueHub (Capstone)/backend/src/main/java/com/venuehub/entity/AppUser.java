@@ -102,6 +102,10 @@ public class AppUser {
         this.onboardingDone = true;
     }
 
+    public void rename(String newName) {
+        this.name = newName;
+    }
+
     public void changePassword(String newHash) {
         this.passwordHash = newHash;
     }

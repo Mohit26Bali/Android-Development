@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.venuehub.dto.request.ChangePasswordRequest;
 import com.venuehub.dto.request.InterestsRequest;
 import com.venuehub.dto.request.UpdateContactRequest;
+import com.venuehub.dto.request.UpdateNameRequest;
 import com.venuehub.dto.response.ProfileResponse;
 import com.venuehub.security.CurrentUser;
 import com.venuehub.service.ProfileService;
@@ -39,6 +40,12 @@ public class UserController {
     @PutMapping("/me")
     public ProfileResponse update(@AuthenticationPrincipal Jwt jwt, @Valid @RequestBody UpdateContactRequest request) {
         return profile.updateContact(CurrentUser.from(jwt).id(), request);
+    }
+
+    /** Change my name (the email stays fixed). */
+    @PutMapping("/me/name")
+    public ProfileResponse rename(@AuthenticationPrincipal Jwt jwt, @Valid @RequestBody UpdateNameRequest request) {
+        return profile.rename(CurrentUser.from(jwt).id(), request);
     }
 
     /** Sign-up step 3: what the member will use VenueHub for. An empty list skips it. */
