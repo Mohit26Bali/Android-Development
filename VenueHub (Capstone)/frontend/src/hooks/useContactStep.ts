@@ -4,7 +4,8 @@
  * Layer:   hook
  * Uses:    utils/validators, services/profileService (load what is already saved, save the details), services/ApiError
  * Used by: screens/ContactScreen
- * Why:     a person may stop after step 1 and come back later, or have saved step 2 already. The fields are
+ * Why:     the address is asked in three parts (house number and street, city, PIN code) so each can be checked.
+ *          A person may stop after step 1 and come back later, or have saved step 2 already. The fields are
  *          pre-filled from the profile so nothing is typed twice. `onDone` is given by the screen, which
  *          knows where step 3 is; the hook only knows that the details were saved.
  */
@@ -12,10 +13,13 @@ import { useEffect, useRef, useState } from "react";
 
 import { getProfile, saveContact } from "../services/profileService";
 import { ApiError, errorMessage } from "../services/ApiError";
+import { phoneForInput } from "../utils/phone";
 import { ContactValues, FieldErrors, contactFieldErrors, validateContact } from "../utils/validators";
 
+const EMPTY: ContactValues = { phone: "", addressLine: "", city: "", pinCode: "" };
+
 export function useContactStep(onDone: () => void) {
-  const [values, setValues] = useState<ContactValues>({ phone: "", address: "" });
+  const [values, setValues] = useState<ContactValues>(EMPTY);
   const [errors, setErrors] = useState<FieldErrors<keyof ContactValues>>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -28,8 +32,10 @@ export function useContactStep(onDone: () => void) {
       .then((profile) => {
         if (!active) return;
         setValues((current) => ({
-          phone: current.phone || profile.phone || "",
-          address: current.address || profile.address || "",
+          phone: current.phone || (profile.phone ? phoneForInput(profile.phone) : ""),
+          addressLine: current.addressLine || profile.addressLine || "",
+          city: current.city || profile.city || "",
+          pinCode: current.pinCode || profile.pinCode || "",
         }));
       })
       .catch(() => undefined); // not being able to pre-fill is not a problem
@@ -39,7 +45,9 @@ export function useContactStep(onDone: () => void) {
   }, []);
 
   function setField(key: keyof ContactValues, value: string) {
-    setValues((current) => ({ ...current, [key]: value }));
+    // The PIN code is digits only, at most six, so letters never get into the box.
+    const cleaned = key === "pinCode" ? value.replace(/\D/g, "").slice(0, 6) : value;
+    setValues((current) => ({ ...current, [key]: cleaned }));
     setErrors((current) => ({ ...current, [key]: undefined }));
     setFormError(null);
   }

@@ -41,6 +41,17 @@ public class AppUser {
     @Column(length = 15)
     private String phone;
 
+    // The address is kept in parts (so each can be checked) and as one line for showing.
+    @Column(length = 150)
+    private String addressLine;
+
+    @Column(length = 60)
+    private String city;
+
+    @Column(length = 6)
+    private String pinCode;
+
+    // "12 Lake View Road, Bengaluru - 560001": built from the parts above whenever they change.
     @Column(length = 255)
     private String address;
 
@@ -70,10 +81,10 @@ public class AppUser {
     }
 
     /** A complete account (demo data). */
-    public AppUser(String name, String email, String passwordHash, Role role, String phone, String address) {
+    public AppUser(String name, String email, String passwordHash, Role role, String phone,
+                   String addressLine, String city, String pinCode) {
         this(name, email, passwordHash, role);
-        this.phone = phone;
-        this.address = address;
+        updateContact(phone, addressLine, city, pinCode);
         this.onboardingDone = true;
     }
 
@@ -88,11 +99,18 @@ public class AppUser {
     public boolean isOnboardingDone() { return onboardingDone; }
     public boolean isActive() { return active; }
 
-    public boolean hasContact() { return phone != null && address != null; }
+    public String getAddressLine() { return addressLine; }
+    public String getCity() { return city; }
+    public String getPinCode() { return pinCode; }
 
-    public void updateContact(String phone, String address) {
+    public boolean hasContact() { return phone != null && addressLine != null && city != null && pinCode != null; }
+
+    public void updateContact(String phone, String addressLine, String city, String pinCode) {
         this.phone = phone;
-        this.address = address;
+        this.addressLine = addressLine;
+        this.city = city;
+        this.pinCode = pinCode;
+        this.address = addressLine + ", " + city + " - " + pinCode;
     }
 
     /** Saves the choices and finishes sign-up. An empty set means the person skipped the question. */

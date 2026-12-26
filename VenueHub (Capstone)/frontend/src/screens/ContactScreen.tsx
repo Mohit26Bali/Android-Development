@@ -30,11 +30,12 @@ export function ContactScreen() {
       <View style={styles.header}>
         <StepIndicator current={2} />
         <Text style={styles.title}>How can we reach you?</Text>
-        <Text style={styles.subtitle}>Your phone number and address stay on your profile.</Text>
+        <Text style={styles.subtitle}>Your phone number and address stay on your profile. Indian mobile numbers only for now.</Text>
       </View>
 
       <TextField
         label="Phone number"
+        prefix="+91"
         value={form.values.phone}
         onChangeText={(text) => form.setField("phone", text)}
         error={form.errors.phone}
@@ -43,13 +44,32 @@ export function ContactScreen() {
         returnKeyType="next"
       />
       <TextField
-        label="Address"
-        value={form.values.address}
-        onChangeText={(text) => form.setField("address", text)}
-        error={form.errors.address}
-        multiline
-        autoCapitalize="sentences"
+        label="House number and street"
+        value={form.values.addressLine}
+        onChangeText={(text) => form.setField("addressLine", text)}
+        error={form.errors.addressLine}
+        autoCapitalize="words"
         autoComplete="street-address"
+        returnKeyType="next"
+      />
+      <TextField
+        label="City"
+        value={form.values.city}
+        onChangeText={(text) => form.setField("city", text)}
+        error={form.errors.city}
+        autoCapitalize="words"
+        returnKeyType="next"
+      />
+      <TextField
+        label="PIN code"
+        value={form.values.pinCode}
+        onChangeText={(text) => form.setField("pinCode", text)}
+        error={form.errors.pinCode}
+        keyboardType="number-pad"
+        maxLength={6}
+        autoComplete="postal-code"
+        returnKeyType="done"
+        onSubmitEditing={form.submit}
       />
 
       {form.formError ? <StatusBanner tone="danger" message={form.formError} /> : null}

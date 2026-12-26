@@ -28,6 +28,7 @@ The mobile app for VenueHub: browse facilities, see free slots and book one, wit
 |---|---|
 | `mohit.bali@venuehub.com` | Admin |
 | `sachin.suryawanshi@venuehub.com`, `vinod@venuehub.com`, `sai.vivek@venuehub.com` | Member |
+| `guest@venuehub.com` | Member with no bookings or notifications, for showing empty screens |
 
 Useful commands:
 
@@ -94,7 +95,7 @@ Three short steps, each saved on its own, so a person who stops halfway carries 
 | Step | Screen (route) | Hook | Service call | Saved |
 |---|---|---|---|---|
 | 1. Account | `SignUpScreen` (`/sign-up`) | `useSignUp` | `authService.register` | name, email, password. The password is checked as it is typed (bar and checklist, the same rules as the backend). The answer carries a token, so the person is signed in at once |
-| 2. Contact | `ContactScreen` (`/contact`) | `useContactStep` | `profileService.saveContact` | phone and address (pre-filled if already saved) |
+| 2. Contact | `ContactScreen` (`/contact`) | `useContactStep` | `profileService.saveContact` | phone (a fixed "+91" is shown in front, so only 10 digits are typed) and the address in three parts: house number and street, city, 6-digit PIN code (pre-filled if already saved) |
 | 3. Interests | `InterestsScreen` (`/interests`) | `useInterestsStep` | `profileService.saveInterests` | any of six choices, or none with "Skip for now" |
 
 Navigation has three states (`navigation/AppStack.tsx`), and only one group of screens exists at a time:

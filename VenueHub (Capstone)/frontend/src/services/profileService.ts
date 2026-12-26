@@ -15,9 +15,14 @@ export function getProfile(): Promise<Profile> {
   return request<Profile>("GET", "/users/me");
 }
 
-/** PUT /users/me: step 2. The backend normalises the phone to 10 digits. */
+/** PUT /users/me: step 2. The backend normalises the phone to 10 digits and checks every part of the address. */
 export function saveContact(input: ContactInput): Promise<Profile> {
-  return request<Profile>("PUT", "/users/me", { phone: input.phone.trim(), address: input.address.trim() });
+  return request<Profile>("PUT", "/users/me", {
+    phone: input.phone.trim(),
+    addressLine: input.addressLine.trim(),
+    city: input.city.trim(),
+    pinCode: input.pinCode.trim(),
+  });
 }
 
 /** PUT /users/me/interests: step 3. An empty list means "skip", and it also finishes sign-up. */

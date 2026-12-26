@@ -17,6 +17,8 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
 
     boolean existsBySlotIdAndStatus(Long slotId, ReservationStatus status);
 
+    boolean existsByMemberId(Long memberId);
+
     @Query("select r.slot.id from Reservation r where r.facility.id = :facilityId and r.status = 'CONFIRMED' "
             + "and r.slot.startAt >= :from and r.slot.startAt < :to")
     Set<Long> bookedSlotIds(@Param("facilityId") Long facilityId, @Param("from") Instant from, @Param("to") Instant to);

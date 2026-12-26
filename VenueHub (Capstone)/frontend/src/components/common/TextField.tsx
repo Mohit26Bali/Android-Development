@@ -3,6 +3,8 @@
  *
  * Layer:   component (reusable, no business logic)
  * Uses:    theme, Icon (the warning icon beside an error)
+ *          An optional fixed prefix (for example "+91" before a phone number) is shown inside the box, so people
+ *          know what not to type.
  * Used by: LoginScreen, and later every form
  * Why:     the design system's rules: the label sits ABOVE (a placeholder is never the label); the box is 48
  *          high with a border strong enough to see; an error is a 2px red border plus a sentence (never colour
@@ -25,6 +27,9 @@ interface TextFieldProps {
   secure?: boolean;
   /** A taller box for longer text, such as an address. */
   multiline?: boolean;
+  /** Fixed text before the typed text, such as "+91" for a phone number. It is shown, not typed. */
+  prefix?: string;
+  maxLength?: number;
   keyboardType?: TextInputProps["keyboardType"];
   autoCapitalize?: TextInputProps["autoCapitalize"];
   autoComplete?: TextInputProps["autoComplete"];
@@ -32,7 +37,7 @@ interface TextFieldProps {
   onSubmitEditing?: () => void;
 }
 
-export function TextField({ label, value, onChangeText, error, secure = false, multiline = false, ...inputProps }: TextFieldProps) {
+export function TextField({ label, value, onChangeText, error, secure = false, multiline = false, prefix, ...inputProps }: TextFieldProps) {
   const [focused, setFocused] = useState(false);
   const [hidden, setHidden] = useState(secure);
 
@@ -44,6 +49,7 @@ export function TextField({ label, value, onChangeText, error, secure = false, m
     <View style={styles.wrapper}>
       <Text style={styles.label}>{label}</Text>
       <View style={[styles.box, { borderColor, borderWidth }]}>
+        {prefix ? <Text style={styles.prefix}>{prefix}</Text> : null}
         <TextInput
           {...inputProps}
           style={[styles.input, multiline && styles.multiline]}
@@ -86,6 +92,7 @@ const styles = StyleSheet.create({
   },
   input: { flex: 1, ...type.body, color: colors.text, paddingVertical: space[2] },
   multiline: { minHeight: 88, textAlignVertical: "top" },
+  prefix: { ...type.body, color: colors.textMuted, paddingRight: space[2], marginRight: space[2], borderRightWidth: 1, borderRightColor: colors.border },
   toggle: { minHeight: TOUCH_MIN, justifyContent: "center", paddingLeft: space[3] },
   toggleText: { ...type.label, color: colors.primary },
   errorRow: { flexDirection: "row", alignItems: "center", gap: space[2] },

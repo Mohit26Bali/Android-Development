@@ -19,8 +19,8 @@ import com.venuehub.service.SlotGenerator;
 public class DemoDataSeeder {
 
     @Bean
-    ApplicationRunner seedDemoData(UserSeed users, FacilitySeed facilitySeed, FacilityRepository facilities,
-                                   SlotGenerator slots, BookingProperties rules,
+    ApplicationRunner seedDemoData(UserSeed users, FacilitySeed facilitySeed, ReservationSeed bookings,
+                                   FacilityRepository facilities, SlotGenerator slots, BookingProperties rules,
                                    @Value("${app.seed.demo-data:true}") boolean demoData) {
         return args -> {
             if (!demoData) return;
@@ -32,6 +32,7 @@ public class DemoDataSeeder {
                     slots.generate(f, today.plusDays(day));
                 }
             });
+            bookings.run();
         };
     }
 }

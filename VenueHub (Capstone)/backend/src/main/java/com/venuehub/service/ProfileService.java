@@ -18,6 +18,7 @@ import com.venuehub.entity.AppUser;
 import com.venuehub.entity.UsageType;
 import com.venuehub.exception.FieldProblemException;
 import com.venuehub.repository.AppUserRepository;
+import com.venuehub.validation.AddressRules;
 import com.venuehub.validation.PhoneNumbers;
 
 @Service
@@ -47,7 +48,12 @@ public class ProfileService {
     @Transactional
     public ProfileResponse updateContact(Long userId, UpdateContactRequest request) {
         AppUser user = find(userId);
-        user.updateContact(PhoneNumbers.normalize(request.phone()), request.address().trim());
+        if (!AddressRules.looksReal(request.addressLine())) {
+            throw new FieldProblemException(HttpStatus.BAD_REQUEST, "addressLine",
+                    "Enter your house number and street, for example 12 Lake View Road");
+        }
+        user.updateContact(PhoneNumbers.normalize(request.phone()), request.addressLine().trim(),
+                request.city().trim(), request.pinCode());
         return ProfileResponse.from(user);
     }
 

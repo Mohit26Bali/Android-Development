@@ -14,4 +14,6 @@ export const DEMO_ACCOUNTS = [
   { name: "Sachin Suryawanshi", role: "Member", email: "sachin.suryawanshi@venuehub.com" },
   { name: "Vinod", role: "Member", email: "vinod@venuehub.com" },
   { name: "Sai Vivek", role: "Member", email: "sai.vivek@venuehub.com" },
+  // Always has no bookings and no notifications: use it to show the empty screens.
+  { name: "Demo Guest", role: "Member", email: "guest@venuehub.com" },
 ] as const;

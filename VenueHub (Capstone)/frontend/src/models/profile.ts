@@ -18,13 +18,21 @@ export interface Profile {
   role: Role;
   /** Shown as "+91 98765 43210". */
   phone: string | null;
+  /** The whole address on one line, for showing: "12 Lake View Road, Bengaluru - 560001". */
   address: string | null;
+  /** The address in parts, for the edit form. */
+  addressLine: string | null;
+  city: string | null;
+  pinCode: string | null;
   interests: UsageType[];
   onboardingDone: boolean;
 }
 
 /** Sign-up step 2: what the person types (backend: UpdateContactRequest). */
 export interface ContactInput {
+  /** The 10 digits, as typed (the "+91" is shown in front by the form). */
   phone: string;
-  address: string;
+  addressLine: string;
+  city: string;
+  pinCode: string;
 }

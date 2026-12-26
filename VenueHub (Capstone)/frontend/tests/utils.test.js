@@ -6,7 +6,8 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 
 const { passwordProblem, passwordStrength, isCommonPassword } = require("../src/utils/password.ts");
-const { normalizePhone, phoneProblem, formatPhone } = require("../src/utils/phone.ts");
+const { normalizePhone, phoneProblem, formatPhone, phoneForInput } = require("../src/utils/phone.ts");
+const { addressLineProblem, cityProblem, pinCodeProblem } = require("../src/utils/address.ts");
 const { validateLogin, validateSignUp, validateContact, pickFields } = require("../src/utils/validators.ts");
 const { isTokenExpired } = require("../src/utils/token.ts");
 
@@ -52,6 +53,23 @@ test("phone: bad numbers are refused with a message", () => {
   assert.match(phoneProblem("12345"), /valid 10-digit mobile number/);
   assert.equal(phoneProblem("98765 43210"), null);
   assert.equal(formatPhone("9876543210"), "+91 98765 43210");
+  assert.equal(phoneForInput("+91 98765 43210"), "98765 43210"); // the box already shows +91 in front
+});
+
+test("address line: junk is refused, real-looking addresses pass", () => {
+  for (const junk of ["aaaaaaaaaa", "12345678", "Residence", "abababab", "    "]) assert.notEqual(addressLineProblem(junk), null, junk);
+  assert.equal(addressLineProblem("Home"), "House number and street must be between 5 and 150 characters");
+  assert.equal(addressLineProblem(""), "Enter your house number and street");
+  for (const ok of ["12 Lake View Road", "Flat 4B, Green Park", "Gandhi Nagar", "Sector 5"]) assert.equal(addressLineProblem(ok), null, ok);
+});
+
+test("city and PIN code", () => {
+  assert.equal(cityProblem(""), "Enter your city");
+  assert.equal(cityProblem("123"), "City can only have letters, spaces, dots and dashes");
+  assert.equal(cityProblem("Bengaluru"), null);
+  assert.equal(cityProblem("St. John's-Town"), null);
+  for (const bad of ["012345", "12345", "5600011", "56000A", ""]) assert.notEqual(pinCodeProblem(bad), null, bad);
+  assert.equal(pinCodeProblem("560001"), null);
 });
 
 test("validateLogin", () => {
@@ -68,9 +86,15 @@ test("validateSignUp", () => {
 });
 
 test("validateContact", () => {
-  assert.deepEqual(validateContact({ phone: "", address: "" }), { phone: "Enter your phone number", address: "Address is required" });
-  assert.equal(validateContact({ phone: "98765 43210", address: "Home" }).address, "Address must be between 10 and 255 characters");
-  assert.deepEqual(validateContact({ phone: "98765 43210", address: "22 Garden Road, Bengaluru" }), {});
+  assert.deepEqual(validateContact({ phone: "", addressLine: "", city: "", pinCode: "" }), {
+    phone: "Enter your phone number",
+    addressLine: "Enter your house number and street",
+    city: "Enter your city",
+    pinCode: "Enter your PIN code",
+  });
+  assert.equal(validateContact({ phone: "98765 43210", addressLine: "Home", city: "Bengaluru", pinCode: "560001" }).addressLine, "House number and street must be between 5 and 150 characters");
+  assert.equal(validateContact({ phone: "98765 43210", addressLine: "22 Garden Road", city: "Bengaluru", pinCode: "12345" }).pinCode, "Enter a valid 6-digit PIN code");
+  assert.deepEqual(validateContact({ phone: "98765 43210", addressLine: "22 Garden Road", city: "Bengaluru", pinCode: "560001" }), {});
 });
 
 test("pickFields keeps only the wanted backend field errors", () => {

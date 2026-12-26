@@ -105,7 +105,7 @@ Everything is set through environment variables or `src/main/resources/applicati
 
 With `SEED_DEMO_DATA=true` (the default):
 
-- **Once:** four accounts and three facilities are created. All accounts use the demo password `Demo@1234`.
+- **Once:** five accounts and three facilities are created. All accounts use the demo password `Demo@1234`.
 - **At every start:** slots are topped up for the next 14 days, so the demo never runs out of future slots.
 
 | Name | Role | Email | Interests |
@@ -113,9 +113,10 @@ With `SEED_DEMO_DATA=true` (the default):
 | Mohit Bali | Administrator | `mohit.bali@venuehub.com` | none |
 | Sachin Suryawanshi | Member | `sachin.suryawanshi@venuehub.com` | sports and fitness, meetings |
 | Vinod | Member | `vinod@venuehub.com` | events and parties |
-| Sai Vivek | Member | `sai.vivek@venuehub.com` | study or practice, classes and workshops |
+| Sai Vivek | Member | `sai.vivek@venuehub.com` | study or practice, classes and workshops (has two sample bookings) |
+| Demo Guest | Member | `guest@venuehub.com` | none. Never books, so the empty screens can always be shown |
 
-The accounts are the project team. Phone numbers and addresses are made up.
+The accounts are the project team, plus a clean guest. Phone numbers and addresses are made up. Sai Vivek gets two sample bookings so the administrator's list is not empty; no other account has any.
 
 | Facility | Type | Capacity | Hours |
 | --- | --- | --- | --- |
@@ -161,7 +162,7 @@ All paths start with `/api/v1`. Every endpoint, with request and response exampl
 | `POST /auth/register` | Anyone | Sign-up step 1 (always a Member) |
 | `POST /auth/login` | Anyone | Sign in |
 | `GET /users/me` | Signed in | My profile |
-| `PUT /users/me` | Signed in | Sign-up step 2 / Profile: phone and address |
+| `PUT /users/me` | Signed in | Sign-up step 2 / Profile: phone, and the address in parts (house number and street, city, 6-digit PIN) |
 | `PUT /users/me/name` | Signed in | Change my name |
 | `PUT /users/me/interests` | Signed in | Sign-up step 3 (empty list skips) |
 | `PUT /users/me/password` | Signed in | Change password |
@@ -291,7 +292,7 @@ cd backend\api-tests
 .\run-checks.ps1 -Test cutoff-check -Cutoff 100    # the cancellation cutoff
 ```
 
-Last result: 114 of 114 checks pass, plus the cutoff check. The checks cover sign-up, booking, concurrency, cancelling, rescheduling, photos, notifications and the admin tools.
+Last result: 129 of 129 checks pass, plus the cutoff check. The checks cover sign-up, booking, concurrency, cancelling, rescheduling, photos, notifications and the admin tools.
 
 ## Troubleshooting
 

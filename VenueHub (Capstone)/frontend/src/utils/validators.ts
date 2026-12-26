@@ -2,12 +2,13 @@
  * validators.ts: checks for form fields, as plain functions.
  *
  * Layer:   util (pure functions: no React, no network, so each one is easy to test)
- * Uses:    password.ts and phone.ts (the rules for those fields)
+ * Uses:    password.ts, phone.ts and address.ts (the rules for those fields)
  * Used by: useLogin, useSignUp, useContactStep
  * Why:     the app checks fields BEFORE sending, so people see a problem straight away. The backend checks
  *          everything again and is the one that really enforces the rules. The sentences here match the
  *          backend's, so a message looks the same whichever side finds the problem.
  */
+import { addressLineProblem, cityProblem, pinCodeProblem } from "./address";
 import { passwordProblem } from "./password";
 import { phoneProblem } from "./phone";
 
@@ -77,17 +78,22 @@ export const signUpFieldErrors = (fieldErrors: Record<string, string>) => pickFi
 // --- Sign-up step 2: contact details -------------------------------------------------------
 export interface ContactValues {
   phone: string;
-  address: string;
+  addressLine: string;
+  city: string;
+  pinCode: string;
 }
 
 export function validateContact(values: ContactValues): FieldErrors<keyof ContactValues> {
   const errors: FieldErrors<keyof ContactValues> = {};
   const phone = phoneProblem(values.phone);
   if (phone) errors.phone = phone;
-  const address = values.address.trim();
-  if (!address) errors.address = "Address is required";
-  else if (address.length < 10 || address.length > 255) errors.address = "Address must be between 10 and 255 characters";
+  const addressLine = addressLineProblem(values.addressLine);
+  if (addressLine) errors.addressLine = addressLine;
+  const city = cityProblem(values.city);
+  if (city) errors.city = city;
+  const pinCode = pinCodeProblem(values.pinCode);
+  if (pinCode) errors.pinCode = pinCode;
   return errors;
 }
 
-export const contactFieldErrors = (fieldErrors: Record<string, string>) => pickFields(fieldErrors, ["phone", "address"] as const);
+export const contactFieldErrors = (fieldErrors: Record<string, string>) => pickFields(fieldErrors, ["phone", "addressLine", "city", "pinCode"] as const);

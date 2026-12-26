@@ -85,10 +85,26 @@ $far=(Get-Date).AddDays(40).ToString("yyyy-MM-dd"); $cs=Call POST "/admin/slots"
 Check "making slots twice creates none" ((Call POST "/admin/slots" @{facilityId=$fid;date=$far} $ta).j.created -eq 0)
 
 # profile
-$p=Call GET "/users/me" $null $t1; Check "profile shows phone and address" ($p.s -eq 200 -and $p.j.phone -like "+91 98765 10002" -and $p.j.address)
-$u=Call PUT "/users/me" @{phone="+91 98765-43210";address="10 New Street, Bengaluru"} $t1; Check "profile update accepts +91 format" ($u.s -eq 200 -and $u.j.phone -eq "+91 98765 43210")
-Check "bad phone -> 400" ((Call PUT "/users/me" @{phone="12345";address="10 New Street, Bengaluru"} $t1).s -eq 400)
-Check "short address -> 400" ((Call PUT "/users/me" @{phone="9876543210";address="Home"} $t1).s -eq 400)
+$p=Call GET "/users/me" $null $t1; Check "profile shows phone and the address in parts and as one line" ($p.s -eq 200 -and $p.j.phone -like "+91 98765 10002" -and $p.j.addressLine -eq "12 Lake View Road" -and $p.j.city -eq "Bengaluru" -and $p.j.pinCode -eq "560001" -and $p.j.address -eq "12 Lake View Road, Bengaluru - 560001")
+$u=Call PUT "/users/me" @{phone="+91 98765-43210";addressLine="10 New Street";city="Bengaluru";pinCode="560001"} $t1; Check "profile update accepts +91 format" ($u.s -eq 200 -and $u.j.phone -eq "+91 98765 43210")
+Check "profile update accepts +91 format and builds the one-line address" ($u.j.address -eq "10 New Street, Bengaluru - 560001")
+$good=@{phone="9876543210";addressLine="10 New Street";city="Bengaluru";pinCode="560001"}
+foreach($bad in @(@{addressLine="aaaaaaaaaa"},@{addressLine="12345678"},@{addressLine="Residence"},@{city="123"},@{city=""},@{pinCode="012345"},@{pinCode="12345"},@{pinCode="56000A"})){
+  $body=$good.Clone(); foreach($k in $bad.Keys){$body[$k]=$bad[$k]}
+  $name=($bad.Keys | Select-Object -First 1); $val=$bad[$name]
+  $r=Call PUT "/users/me" $body $t1; Check "address check: $name '$val' -> 400 on $name" ($r.s -eq 400 -and $r.j.fieldErrors.$name) "got $($r.s)"
+}
+Check "address check: a real-looking address is accepted" ((Call PUT "/users/me" @{phone="9876510002";addressLine="Flat 4B, Green Park";city="Bengaluru";pinCode="560001"} $t1).s -eq 200)
+# restore the demo address for the checks that follow
+Call PUT "/users/me" @{phone="9876510002";addressLine="12 Lake View Road";city="Bengaluru";pinCode="560001"} $t1 | Out-Null
+# demo accounts: a clean guest, and sample bookings on one team account
+$gst=Login "guest@venuehub.com"; Check "guest can sign in with a finished profile" ($gst.s -eq 200 -and $gst.j.onboardingDone -eq $true -and $gst.j.role -eq "MEMBER")
+Check "guest has no bookings" (@((Call GET "/reservations/me" $null $gst.j.token).j).Count -eq 0)
+Check "guest has no notifications" (@((Call GET "/notifications" $null $gst.j.token).j).Count -eq 0)
+$sai=Login "sai.vivek@venuehub.com"; Check "Sai Vivek has the two sample bookings" (@((Call GET "/reservations/me" $null $sai.j.token).j).Count -eq 2)
+Check "admin sees Sai Vivek's sample bookings by name" (@((Call GET "/admin/reservations?size=50" $null $ta).j.items | Where-Object {$_.memberName -eq "Sai Vivek"}).Count -ge 2)
+Check "bad phone -> 400" ((Call PUT "/users/me" @{phone="12345";addressLine="10 New Street";city="Bengaluru";pinCode="560001"} $t1).s -eq 400)
+Check "short address -> 400" ((Call PUT "/users/me" @{phone="9876543210";addressLine="Home";city="Bengaluru";pinCode="560001"} $t1).s -eq 400)
 
 
 # ======================= registration, strength checker and the sign-up steps
@@ -105,11 +121,11 @@ $rg=Call POST "/auth/register" @{name="Test User";email=$newEmail;password=$stro
 Check "register: same email again -> 409 on email" ((Call POST "/auth/register" @{name="Other";email=$newEmail;password=$strong}).j.fieldErrors.email -like "*already exists*")
 $tn=$rg.j.token
 Check "step 3 before step 2 -> 409" ((Call PUT "/users/me/interests" @{interests=@("MEETINGS")} $tn).s -eq 409)
-$p2=Call PUT "/users/me" @{phone="98765 43210";address="22 Garden Road, Bengaluru"} $tn; Check "step 2: contact saved" ($p2.s -eq 200 -and $p2.j.phone -eq "+91 98765 43210" -and $p2.j.onboardingDone -eq $false)
+$p2=Call PUT "/users/me" @{phone="98765 43210";addressLine="22 Garden Road";city="Bengaluru";pinCode="560001"} $tn; Check "step 2: contact saved" ($p2.s -eq 200 -and $p2.j.phone -eq "+91 98765 43210" -and $p2.j.onboardingDone -eq $false)
 Check "step 3: unknown interest -> 400" ((Call PUT "/users/me/interests" @{interests=@("GAMBLING")} $tn).s -eq 400)
 $p3=Call PUT "/users/me/interests" @{interests=@("SPORTS_FITNESS","MEETINGS")} $tn; Check "step 3: interests saved, onboarding done" ($p3.s -eq 200 -and @($p3.j.interests).Count -eq 2 -and $p3.j.onboardingDone -eq $true)
 Check "new member can log in" ((Login $newEmail $strong).j.onboardingDone -eq $true)
-$sk=Call POST "/auth/register" @{name="Skipper";email="skip$rnd@venuehub.com";password=$strong}; Call PUT "/users/me" @{phone="9876500000";address="1 Skip Street, Bengaluru"} $sk.j.token | Out-Null
+$sk=Call POST "/auth/register" @{name="Skipper";email="skip$rnd@venuehub.com";password=$strong}; Call PUT "/users/me" @{phone="9876500000";addressLine="1 Skip Street";city="Bengaluru";pinCode="560001"} $sk.j.token | Out-Null
 $skd=Call PUT "/users/me/interests" @{interests=@()} $sk.j.token; Check "step 3 skipped: empty list finishes sign-up" ($skd.s -eq 200 -and $skd.j.onboardingDone -eq $true -and @($skd.j.interests).Count -eq 0)
 
 # ======================= change password
