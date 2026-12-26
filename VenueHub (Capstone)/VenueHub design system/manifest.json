@@ -1,0 +1,496 @@
+{
+  "manifestVersion": 3,
+  "name": "VenueHub design system",
+  "namespace": "VenueHub",
+  "files": [
+    "assets/Icons/README.md",
+    "assets/Illustrations/README.md",
+    "assets/Logos/README.md",
+    "components/Button/README.md",
+    "components/FacilityCard/README.md",
+    "components/SlotChip/README.md",
+    "components/StatusBadge/README.md",
+    "components/TabBar/README.md",
+    "components/TextField/README.md",
+    "components/bundle.css",
+    "fonts/BricolageGrotesque_600SemiBold.ttf",
+    "fonts/BricolageGrotesque_700Bold.ttf",
+    "fonts/IBMPlexSans_400Regular.ttf",
+    "fonts/IBMPlexSans_500Medium.ttf",
+    "fonts/IBMPlexSans_600SemiBold.ttf",
+    "fonts/IBMPlexSans_700Bold.ttf",
+    "theme.ts",
+    "tokens.css"
+  ],
+  "libraries": [],
+  "components": [
+    {
+      "name": "Button",
+      "group": "Actions",
+      "summary": "One primary button per screen, for the action that moves the booking forward."
+    },
+    {
+      "name": "FacilityCard",
+      "group": "Booking",
+      "summary": "One facility in the list."
+    },
+    {
+      "name": "SlotChip",
+      "group": "Booking",
+      "summary": "The signature component: one bookable slot and its state."
+    },
+    {
+      "name": "StatusBadge",
+      "group": "Booking",
+      "summary": "Reservation status as a word on a tint."
+    },
+    {
+      "name": "TabBar",
+      "group": "Navigation",
+      "summary": "Bottom tabs, always labelled."
+    },
+    {
+      "name": "TextField",
+      "group": "Forms",
+      "summary": "Label above, message below."
+    }
+  ],
+  "assetGroups": [
+    {
+      "name": "Logos",
+      "tile": "l",
+      "order": [
+        "logo-primary-dark.svg",
+        "logo-primary-light.svg",
+        "logo-primary-mono-ink.svg",
+        "logo-primary-mono-white.svg",
+        "logo-stacked-dark.svg",
+        "logo-stacked-light.svg",
+        "logo-stacked-mono-ink.svg",
+        "logo-stacked-mono-white.svg",
+        "symbol-dark.svg",
+        "symbol-light.svg",
+        "symbol-mono-ink.svg",
+        "symbol-mono-white.svg",
+        "android-adaptive-foreground-1024.png",
+        "app-icon-1024.png",
+        "favicon-48.png",
+        "favicon.svg",
+        "notification-icon-96.png",
+        "splash-mark-1024.png"
+      ],
+      "files": [
+        {
+          "path": "assets/Logos/logo-primary-dark.svg",
+          "id": "668c50352c8b047893e22ae9569a8ae0"
+        },
+        {
+          "path": "assets/Logos/logo-primary-light.svg",
+          "id": "8b27ddada1b0c6b8f2dda5ca57dda5b1"
+        },
+        {
+          "path": "assets/Logos/logo-primary-mono-ink.svg",
+          "id": "6f2ec41cddd9a1b4734bdc03291ccccc"
+        },
+        {
+          "path": "assets/Logos/logo-primary-mono-white.svg",
+          "id": "dfcef883ac116c910c97c30dcd02a47a"
+        },
+        {
+          "path": "assets/Logos/logo-stacked-dark.svg",
+          "id": "4af865660bf31e52122ba02e81896f2d"
+        },
+        {
+          "path": "assets/Logos/logo-stacked-light.svg",
+          "id": "4d8e20c8c8108f848f5c8b98b4a43897"
+        },
+        {
+          "path": "assets/Logos/logo-stacked-mono-ink.svg",
+          "id": "ebeecdcef06b7fedab2544cb849bca3e"
+        },
+        {
+          "path": "assets/Logos/logo-stacked-mono-white.svg",
+          "id": "4642f00a52eb91bba7b4b4b5da68df8b"
+        },
+        {
+          "path": "assets/Logos/symbol-dark.svg",
+          "id": "d2e7ea11ac5ac1ff0f103917ba0f8dd2"
+        },
+        {
+          "path": "assets/Logos/symbol-light.svg",
+          "id": "a65e908dea099ce3afb11621feb274c7"
+        },
+        {
+          "path": "assets/Logos/symbol-mono-ink.svg",
+          "id": "494d8e01a35107ae068aac386c288f22"
+        },
+        {
+          "path": "assets/Logos/symbol-mono-white.svg",
+          "id": "12f91235c903efa8adfc80fbb330202b"
+        },
+        {
+          "path": "assets/Logos/android-adaptive-foreground-1024.png",
+          "id": "99eb2b16b004b1ac99d49ff8d909fbf8"
+        },
+        {
+          "path": "assets/Logos/app-icon-1024.png",
+          "id": "b1c4830973394aa2d4f9852f46cf5c3d"
+        },
+        {
+          "path": "assets/Logos/favicon-48.png",
+          "id": "ec5b8d3a418fc387ce03f74a31fb7a68"
+        },
+        {
+          "path": "assets/Logos/favicon.svg",
+          "id": "57bbaa9348a95f2a34344a29b90a6de7"
+        },
+        {
+          "path": "assets/Logos/notification-icon-96.png",
+          "id": "f40e0d350a03d845fdff5c5948bc6f27"
+        },
+        {
+          "path": "assets/Logos/splash-mark-1024.png",
+          "id": "1f4bcc4174019a20067c88648fa64984"
+        }
+      ]
+    },
+    {
+      "name": "Illustrations",
+      "tile": "l",
+      "order": [
+        "court.svg",
+        "hall.svg",
+        "meeting-room.svg"
+      ],
+      "files": [
+        {
+          "path": "assets/Illustrations/court.svg",
+          "id": "3abe73461220e30ae01209bc7b37183a"
+        },
+        {
+          "path": "assets/Illustrations/hall.svg",
+          "id": "4d69987446d6d9873399e47bba37fb44"
+        },
+        {
+          "path": "assets/Illustrations/meeting-room.svg",
+          "id": "ac0e18699e305efabbbe96763f12ef83"
+        }
+      ]
+    },
+    {
+      "name": "Icons",
+      "tile": "xs",
+      "order": [
+        "ban.svg",
+        "bell.svg",
+        "calendar-check.svg",
+        "calendar-days.svg",
+        "check.svg",
+        "chevron-right.svg",
+        "clock.svg",
+        "house.svg",
+        "log-out.svg",
+        "map-pin.svg",
+        "shield-check.svg",
+        "ticket.svg",
+        "triangle-alert.svg",
+        "users.svg",
+        "wifi-off.svg",
+        "x.svg"
+      ],
+      "files": [
+        {
+          "path": "assets/Icons/ban.svg",
+          "id": "a78bcb561bb666ae41d7c0f5be8c2396"
+        },
+        {
+          "path": "assets/Icons/bell.svg",
+          "id": "db387293a6e8a25886a229f223f58d11"
+        },
+        {
+          "path": "assets/Icons/calendar-check.svg",
+          "id": "95e05b7497b41234ddd0789d5f11f667"
+        },
+        {
+          "path": "assets/Icons/calendar-days.svg",
+          "id": "035238e964b04d536ebe0fba7d699c95"
+        },
+        {
+          "path": "assets/Icons/check.svg",
+          "id": "cfd4be8223e866855227c28ab43a0f75"
+        },
+        {
+          "path": "assets/Icons/chevron-right.svg",
+          "id": "5cf7066f46f3c02130a92b18f4e9b86a"
+        },
+        {
+          "path": "assets/Icons/clock.svg",
+          "id": "e5def9efecf85dfcc8cd386c48d358a0"
+        },
+        {
+          "path": "assets/Icons/house.svg",
+          "id": "6fbe8dde79f92395e734deb4270ec173"
+        },
+        {
+          "path": "assets/Icons/log-out.svg",
+          "id": "f68177e716fa66293422c495ea1d5b57"
+        },
+        {
+          "path": "assets/Icons/map-pin.svg",
+          "id": "7dc0a6f6b9d7df074dc051770e163111"
+        },
+        {
+          "path": "assets/Icons/shield-check.svg",
+          "id": "ca1db55f2ea2ffe6fda99f300434ef23"
+        },
+        {
+          "path": "assets/Icons/ticket.svg",
+          "id": "bf39634991e7faab64f1fee972fc897e"
+        },
+        {
+          "path": "assets/Icons/triangle-alert.svg",
+          "id": "33d3ab147729480534e64abac15b9df0"
+        },
+        {
+          "path": "assets/Icons/users.svg",
+          "id": "4af42e57c67ec725525a094fd26966b9"
+        },
+        {
+          "path": "assets/Icons/wifi-off.svg",
+          "id": "3aca04ac5e5ccce073b84d1d1f42c5f6"
+        },
+        {
+          "path": "assets/Icons/x.svg",
+          "id": "89ccadfcc0d33ef452e4c8617a29feb3"
+        }
+      ]
+    }
+  ],
+  "storage": {
+    "files": {
+      "assets/Icons/ban.svg": {
+        "store": "blob",
+        "id": "a78bcb561bb666ae41d7c0f5be8c2396",
+        "bytes": 354,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/bell.svg": {
+        "store": "blob",
+        "id": "db387293a6e8a25886a229f223f58d11",
+        "bytes": 463,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/calendar-check.svg": {
+        "store": "blob",
+        "id": "95e05b7497b41234ddd0789d5f11f667",
+        "bytes": 438,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/calendar-days.svg": {
+        "store": "blob",
+        "id": "035238e964b04d536ebe0fba7d699c95",
+        "bytes": 562,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/check.svg": {
+        "store": "blob",
+        "id": "cfd4be8223e866855227c28ab43a0f75",
+        "bytes": 310,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/chevron-right.svg": {
+        "store": "blob",
+        "id": "5cf7066f46f3c02130a92b18f4e9b86a",
+        "bytes": 316,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/clock.svg": {
+        "store": "blob",
+        "id": "e5def9efecf85dfcc8cd386c48d358a0",
+        "bytes": 342,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/house.svg": {
+        "store": "blob",
+        "id": "6fbe8dde79f92395e734deb4270ec173",
+        "bytes": 454,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/log-out.svg": {
+        "store": "blob",
+        "id": "f68177e716fa66293422c495ea1d5b57",
+        "bytes": 390,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/map-pin.svg": {
+        "store": "blob",
+        "id": "7dc0a6f6b9d7df074dc051770e163111",
+        "bytes": 432,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/shield-check.svg": {
+        "store": "blob",
+        "id": "ca1db55f2ea2ffe6fda99f300434ef23",
+        "bytes": 493,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/ticket.svg": {
+        "store": "blob",
+        "id": "bf39634991e7faab64f1fee972fc897e",
+        "bytes": 468,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/triangle-alert.svg": {
+        "store": "blob",
+        "id": "33d3ab147729480534e64abac15b9df0",
+        "bytes": 425,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/users.svg": {
+        "store": "blob",
+        "id": "4af42e57c67ec725525a094fd26966b9",
+        "bytes": 454,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/wifi-off.svg": {
+        "store": "blob",
+        "id": "3aca04ac5e5ccce073b84d1d1f42c5f6",
+        "bytes": 568,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/x.svg": {
+        "store": "blob",
+        "id": "89ccadfcc0d33ef452e4c8617a29feb3",
+        "bytes": 327,
+        "type": "image/svg+xml"
+      },
+      "assets/Illustrations/court.svg": {
+        "store": "blob",
+        "id": "3abe73461220e30ae01209bc7b37183a",
+        "bytes": 383,
+        "type": "image/svg+xml"
+      },
+      "assets/Illustrations/hall.svg": {
+        "store": "blob",
+        "id": "4d69987446d6d9873399e47bba37fb44",
+        "bytes": 1124,
+        "type": "image/svg+xml"
+      },
+      "assets/Illustrations/meeting-room.svg": {
+        "store": "blob",
+        "id": "ac0e18699e305efabbbe96763f12ef83",
+        "bytes": 751,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/android-adaptive-foreground-1024.png": {
+        "store": "blob",
+        "id": "99eb2b16b004b1ac99d49ff8d909fbf8",
+        "bytes": 10289,
+        "type": "image/png"
+      },
+      "assets/Logos/app-icon-1024.png": {
+        "store": "blob",
+        "id": "b1c4830973394aa2d4f9852f46cf5c3d",
+        "bytes": 12365,
+        "type": "image/png"
+      },
+      "assets/Logos/favicon-48.png": {
+        "store": "blob",
+        "id": "ec5b8d3a418fc387ce03f74a31fb7a68",
+        "bytes": 905,
+        "type": "image/png"
+      },
+      "assets/Logos/favicon.svg": {
+        "store": "blob",
+        "id": "57bbaa9348a95f2a34344a29b90a6de7",
+        "bytes": 560,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/logo-primary-dark.svg": {
+        "store": "blob",
+        "id": "668c50352c8b047893e22ae9569a8ae0",
+        "bytes": 9179,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/logo-primary-light.svg": {
+        "store": "blob",
+        "id": "8b27ddada1b0c6b8f2dda5ca57dda5b1",
+        "bytes": 9179,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/logo-primary-mono-ink.svg": {
+        "store": "blob",
+        "id": "6f2ec41cddd9a1b4734bdc03291ccccc",
+        "bytes": 9179,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/logo-primary-mono-white.svg": {
+        "store": "blob",
+        "id": "dfcef883ac116c910c97c30dcd02a47a",
+        "bytes": 9179,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/logo-stacked-dark.svg": {
+        "store": "blob",
+        "id": "4af865660bf31e52122ba02e81896f2d",
+        "bytes": 8865,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/logo-stacked-light.svg": {
+        "store": "blob",
+        "id": "4d8e20c8c8108f848f5c8b98b4a43897",
+        "bytes": 8865,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/logo-stacked-mono-ink.svg": {
+        "store": "blob",
+        "id": "ebeecdcef06b7fedab2544cb849bca3e",
+        "bytes": 8865,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/logo-stacked-mono-white.svg": {
+        "store": "blob",
+        "id": "4642f00a52eb91bba7b4b4b5da68df8b",
+        "bytes": 8865,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/notification-icon-96.png": {
+        "store": "blob",
+        "id": "f40e0d350a03d845fdff5c5948bc6f27",
+        "bytes": 868,
+        "type": "image/png"
+      },
+      "assets/Logos/splash-mark-1024.png": {
+        "store": "blob",
+        "id": "1f4bcc4174019a20067c88648fa64984",
+        "bytes": 10122,
+        "type": "image/png"
+      },
+      "assets/Logos/symbol-dark.svg": {
+        "store": "blob",
+        "id": "d2e7ea11ac5ac1ff0f103917ba0f8dd2",
+        "bytes": 506,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/symbol-light.svg": {
+        "store": "blob",
+        "id": "a65e908dea099ce3afb11621feb274c7",
+        "bytes": 506,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/symbol-mono-ink.svg": {
+        "store": "blob",
+        "id": "494d8e01a35107ae068aac386c288f22",
+        "bytes": 506,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/symbol-mono-white.svg": {
+        "store": "blob",
+        "id": "12f91235c903efa8adfc80fbb330202b",
+        "bytes": 506,
+        "type": "image/svg+xml"
+      }
+    },
+    "blobBytesUsed": 118363
+  }
+}
