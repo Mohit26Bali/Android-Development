@@ -21,7 +21,6 @@ The REST API behind VenueHub, an app for booking shared rooms, courts and halls 
   - [Data model](#data-model)
   - [Errors](#errors)
   - [Project layout](#project-layout)
-  - [Tests](#tests)
   - [Troubleshooting](#troubleshooting)
 
 ## What it does
@@ -118,7 +117,6 @@ With `SEED_DEMO_DATA=true` (the default):
 
 The accounts are the project team. Phone numbers and addresses are made up.
 
-
 | Facility | Type | Capacity | Hours |
 | --- | --- | --- | --- |
 | Badminton Court 1 | court | 4 | 06:00 to 22:00 |
@@ -155,7 +153,7 @@ Run the last line twice with a second member's token to see the "slot just taken
 
 ## API overview
 
-All paths start with `/api/v1`. Full request and response examples are in [../docs/API.md](../docs/API.md).
+All paths start with `/api/v1`. Every endpoint, with request and response examples, is documented live in Swagger UI (`/swagger-ui.html`).
 
 | Method and path | Who | Purpose |
 | --- | --- | --- |
@@ -220,11 +218,11 @@ Two layers, so that no mistake in the code can allow two bookings of one slot:
 1. **A row lock.** Booking, cancelling and blocking first lock the facility row (`SELECT ... FOR UPDATE`). Two requests for the same facility then run one after the other, and the second finds the slot taken and receives `409`.
 2. **A database rule.** `reservations.active_slot_id` is unique. It holds the slot id while the booking is CONFIRMED and is `NULL` after cancelling. MySQL allows many `NULL`s in a unique index, so cancelled bookings never block a slot, but two active ones are impossible.
 
-This is checked by sending 20 simultaneous requests for one slot: exactly one succeeds and nineteen get `409` (see [../docs/TESTING.md](../docs/TESTING.md)).
+This is checked by sending 20 simultaneous requests for one slot: exactly one succeeds and nineteen get `409`.
 
 ## Data model
 
-Nine tables, created automatically. The full diagram is in [../docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md).
+Nine tables, created automatically. The tables are described below.
 
 | Table | Holds |
 | --- | --- |
@@ -261,7 +259,7 @@ Every error has the same shape, with a plain sentence the app can show as it is:
 
 ## Project layout
 
-```
+```text
 backend/
   pom.xml                     dependencies and Java version
   mvnw, mvnw.cmd, .mvn/       Maven wrapper
@@ -293,7 +291,7 @@ cd backend\api-tests
 .\run-checks.ps1 -Test cutoff-check -Cutoff 100    # the cancellation cutoff
 ```
 
-Last result: 114 of 114 checks pass, plus the cutoff check. The checks and their limits are described in [../docs/TESTING.md](../docs/TESTING.md).
+Last result: 114 of 114 checks pass, plus the cutoff check. The checks cover sign-up, booking, concurrency, cancelling, rescheduling, photos, notifications and the admin tools.
 
 ## Troubleshooting
 
