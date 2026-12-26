@@ -1,9 +1,9 @@
 /**
- * Route: the group of screens for signed-in people.
+ * Route: the group of screens for signed-in people whose sign-up is finished.
  *
  * Layer:   route
- * Links:   AppStack (navigation) shows this group only while signed in. Currently holds index.tsx; the
- *          facility, booking and admin screens are added here as the app grows.
+ * Links:   AppStack (navigation) shows this group only then. It holds the tab bar (tabs) and screens that open on top
+ *          of it, such as facility/[id].
  */
 import { Stack } from "expo-router";
 

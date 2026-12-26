@@ -1,0 +1,80 @@
+/**
+ * FacilityDetailScreen.tsx: one facility in full: picture, what it is, where, when, how many, and the house rules.
+ *
+ * Layer:   screen
+ * Uses:    hooks/useFacility (loads by id), components (FacilityImage, Chip, InfoRow, BackButton, EmptyState,
+ *          ScreenFrame), utils/facilities (the words), expo-router (the id in the address, going back)
+ * Used by: app/(app)/facility/[id].tsx, the route "/facility/3"
+ * Why:     the design system says rules are shown BEFORE booking, so a member knows what they agree to. The id comes
+ *          from the address; if it is not a number or the facility is gone, the backend answers 404 and the
+ *          screen shows that instead of crashing. Choosing a time (the next step of booking) is added here next.
+ */
+import { useLocalSearchParams, useRouter } from "expo-router";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
+
+import { BackButton } from "@/components/common/BackButton";
+import { Chip } from "@/components/common/Chip";
+import { EmptyState } from "@/components/common/EmptyState";
+import { InfoRow } from "@/components/common/InfoRow";
+import { ScreenFrame } from "@/components/common/ScreenFrame";
+import { FacilityImage } from "@/components/facility/FacilityImage";
+import { FacilitySkeleton } from "@/components/facility/FacilitySkeleton";
+import { useFacility } from "@/hooks/useFacility";
+import { colors, radius, space, type } from "@/theme";
+import { describeCapacity, describeHours, facilityTypeLabel } from "@/utils/facilities";
+
+export function FacilityDetailScreen() {
+  const router = useRouter();
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const { data: facility, loading, error, reload } = useFacility(Number(id));
+
+  function renderBody() {
+    if (loading) return <FacilitySkeleton />;
+    if (error || !facility) {
+      return <EmptyState illustration="court" title="We could not open this facility" message={error ?? "It may no longer be available."} actionLabel="Try again" onAction={reload} />;
+    }
+    return (
+      <View style={styles.gap}>
+        <View style={styles.picture}>
+          <FacilityImage name={facility.name} type={facility.type} photoUri={facility.photoUri} />
+        </View>
+        <View style={styles.titleBlock}>
+          <Chip label={facilityTypeLabel(facility.type)} />
+          <Text style={styles.title}>{facility.name}</Text>
+          <Text style={styles.description}>{facility.description}</Text>
+        </View>
+        <View style={styles.facts}>
+          <InfoRow icon="map-pin" label="Where" value={facility.location} />
+          <InfoRow icon="clock" label="Open every day" value={describeHours(facility.openingTime, facility.closingTime)} />
+          <InfoRow icon="users" label="Space" value={describeCapacity(facility.capacity)} />
+        </View>
+        <View style={styles.rules}>
+          <Text style={styles.rulesHeading}>House rules</Text>
+          <Text style={styles.rulesText}>{facility.rules}</Text>
+        </View>
+      </View>
+    );
+  }
+
+  return (
+    <ScreenFrame edges={["top", "bottom"]}>
+      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+        <BackButton onPress={() => router.back()} />
+        {renderBody()}
+      </ScrollView>
+    </ScreenFrame>
+  );
+}
+
+const styles = StyleSheet.create({
+  content: { padding: space[4], paddingBottom: space[6], gap: space[2] },
+  gap: { gap: space[5] },
+  picture: { borderRadius: radius.lg, overflow: "hidden" },
+  titleBlock: { gap: space[2] },
+  title: { ...type.display, color: colors.text },
+  description: { ...type.body, color: colors.textMuted },
+  facts: { gap: space[4] },
+  rules: { gap: space[2], padding: space[4], borderRadius: radius.lg, backgroundColor: colors.surfaceSunken },
+  rulesHeading: { ...type.subtitle, color: colors.text },
+  rulesText: { ...type.body, color: colors.text },
+});

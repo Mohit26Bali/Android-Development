@@ -10,6 +10,7 @@ const { normalizePhone, phoneProblem, formatPhone, phoneForInput } = require("..
 const { addressLineProblem, cityProblem, pinCodeProblem } = require("../src/utils/address.ts");
 const { validateLogin, validateSignUp, validateContact, pickFields } = require("../src/utils/validators.ts");
 const { isTokenExpired } = require("../src/utils/token.ts");
+const { rankFacilities, facilityTypeLabel, illustrationFor, describeCapacity, describeHours } = require("../src/utils/facilities.ts");
 
 test("password: the common ones are refused, including look-alike swaps", () => {
   for (const common of ["Password@123", "P@ssw0rd", "Passw0rd!", "Qwerty@2024", "Welcome1!", "Admin@123"]) {
@@ -110,4 +111,34 @@ test("token: expiry is read from the payload, with a safety margin", () => {
   assert.equal(isTokenExpired(tokenExpiringAt(Math.floor(now / 1000) + 10), now), true); // inside the 30 second margin
   assert.equal(isTokenExpired(tokenExpiringAt(Math.floor(now / 1000) - 1), now), true);
   assert.equal(isTokenExpired("not-a-token", now), true);
+});
+
+// --- facilities
+const facility = (id, name, type) => ({ id, name, type, description: "", location: "", capacity: 4, rules: "", openingTime: "06:00", closingTime: "22:00", photoUri: null });
+const FACILITIES = [facility(1, "Badminton Court 1", "COURT"), facility(2, "Community Hall", "HALL"), facility(3, "Meeting Room A", "ROOM")];
+
+test("facility words", () => {
+  assert.equal(facilityTypeLabel("COURT"), "Court");
+  assert.equal(facilityTypeLabel("ROOM"), "Room");
+  assert.equal(illustrationFor("ROOM"), "meeting-room");
+  assert.equal(describeCapacity(4), "Up to 4 people");
+  assert.equal(describeCapacity(1), "1 person");
+  assert.equal(describeHours("06:00", "22:00"), "06:00 to 22:00");
+});
+
+test("rankFacilities: matching facilities first and marked, the rest by name", () => {
+  const ranked = rankFacilities(FACILITIES, ["MEETINGS"]);
+  assert.deepEqual(ranked.map((r) => r.facility.name), ["Meeting Room A", "Badminton Court 1", "Community Hall"]);
+  assert.deepEqual(ranked.map((r) => r.suggested), [true, false, false]);
+});
+
+test("rankFacilities: several interests, and no interests", () => {
+  const sports = rankFacilities(FACILITIES, ["SPORTS_FITNESS", "EVENTS_PARTIES"]);
+  assert.deepEqual(sports.map((r) => r.facility.name), ["Badminton Court 1", "Community Hall", "Meeting Room A"]);
+  assert.deepEqual(sports.map((r) => r.suggested), [true, true, false]);
+  const none = rankFacilities(FACILITIES, []);
+  assert.deepEqual(none.map((r) => r.facility.name), ["Badminton Court 1", "Community Hall", "Meeting Room A"]);
+  assert.equal(none.some((r) => r.suggested), false);
+  assert.equal(rankFacilities(FACILITIES, ["OTHER"]).some((r) => r.suggested), false);
+  assert.equal(rankFacilities([], ["MEETINGS"]).length, 0);
 });

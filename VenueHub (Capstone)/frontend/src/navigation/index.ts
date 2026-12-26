@@ -5,4 +5,5 @@
  * Used by: app/_layout.tsx
  * Why:     route files import from here only, so they never reach into the layer's internals.
  */
+export { MemberTabs } from "./MemberTabs";
 export { RootLayout } from "./RootLayout";

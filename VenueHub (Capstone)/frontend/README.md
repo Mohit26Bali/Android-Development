@@ -2,7 +2,7 @@
 
 The mobile app for VenueHub: browse facilities, see free slots and book one, with the promise that **a confirmed slot belongs to one member**. Built with Expo (React Native), TypeScript and Expo Router. It talks to the [backend](../backend/README.md) over JSON and a login token.
 
-**Status:** the skeleton, sign-in and the three-step sign-up are built. The facility list, booking screens and admin screens come next.
+**Status:** sign-in, the three-step sign-up, the facility list and facility details, and the Account tab are built. Choosing a time and booking, My bookings, and the admin screens come next.
 
 ## Run it
 
@@ -108,6 +108,21 @@ Navigation has three states (`navigation/AppStack.tsx`), and only one group of s
 
 Step 3 sets `onboardingDone` in the saved session, and the router opens the app by itself.
 
+## How the facility list flows through the layers
+
+| Layer | File | Job |
+|---|---|---|
+| Route | `app/(app)/(tabs)/index.tsx` | the Facilities tab, at "/" |
+| Screen | `FacilitiesScreen` | four states: loading (grey skeleton cards), failed ("Try again"), empty, and the cards. Pull down to refresh |
+| Hook | `useFacilities` over `useAsyncData` | loads the facilities and the member's interests together; facilities that match the interests come first, marked "For you". If the profile cannot be read, the list still shows |
+| Service | `facilityService` | `GET /facilities`, and turns the photo path into a full address (only this layer knows where the backend is) |
+| Util | `utils/facilities` | the ordering rule and the words ("Up to 4 people", "06:00 to 22:00"), unit tested |
+| Component | `FacilityCard`, `FacilityImage` | the card; a photo if there is one, otherwise the plan illustration for the type (court, meeting room, hall) |
+
+Tapping a card opens `app/(app)/facility/[id].tsx` -> `FacilityDetailScreen` -> `useFacility`: the picture, type, description, where, opening hours, space and the house rules (shown before booking).
+
+`useAsyncData` is the one generic loader behind every list and detail screen, so they all behave the same: loading, error with "Try again", pull-to-refresh, and a slow old answer never overwrites a fresh one.
+
 ## Folder map
 
 ```
@@ -118,19 +133,23 @@ frontend/
     (auth)/sign-up.tsx        -> screens/SignUpScreen     (step 1)
     (onboarding)/contact.tsx  -> screens/ContactScreen    (step 2)
     (onboarding)/interests.tsx-> screens/InterestsScreen  (step 3)
-    (app)/index.tsx           -> screens/HomeScreen       (signed in and finished)
+    (app)/(tabs)/index.tsx    -> screens/FacilitiesScreen (Facilities tab, "/")
+    (app)/(tabs)/account.tsx  -> screens/AccountScreen    (Account tab)
+    (app)/facility/[id].tsx   -> screens/FacilityDetailScreen
   src/
     theme/        colors, spacing, typography, fonts
-    models/       auth, profile, health (types)
-    utils/        validators, password, phone, token, usageOptions, demoAccounts
-    services/     config, ApiError, api, authService, profileService, healthService, sessionStorage
+    models/       auth, profile, facility, health (types)
+    utils/        validators, password, phone, address, facilities, token, usageOptions, demoAccounts
+    services/     config, ApiError, api, authService, profileService, facilityService, healthService, sessionStorage
     store/        AuthContext
-    hooks/        useLogin, useSignUp, useContactStep, useInterestsStep, useServerStatus
+    hooks/        useAsyncData, useFacilities, useFacility, useProfile, useLogin, useSignUp, useContactStep, useInterestsStep, useServerStatus
     components/
-      common/     Button, TextField, TextLink, StepIndicator, ScreenContainer, Logo, Icon, StatusBanner
+      common/     Button, TextField, TextLink, StepIndicator, ScreenContainer, ScreenFrame, Logo, Icon, Illustration,
+                  Shapes, Chip, InfoRow, BackButton, EmptyState, StatusBanner
       auth/       DemoLogins, PasswordStrength, OptionCard
-    screens/      LoginScreen, SignUpScreen, ContactScreen, InterestsScreen, HomeScreen
-    navigation/   RootLayout, AppStack
+      facility/   FacilityCard, FacilityImage, FacilitySkeleton
+    screens/      LoginScreen, SignUpScreen, ContactScreen, InterestsScreen, FacilitiesScreen, FacilityDetailScreen, AccountScreen
+    navigation/   RootLayout, AppStack, MemberTabs
   assets/         fonts and images from the design system
   tests/          unit tests for the pure functions
   scripts/        start-phone.ps1, start-emulator.ps1, check-structure.js, make-icons.js
