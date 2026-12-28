@@ -11,16 +11,21 @@
  */
 import { UsageType } from "../models/profile";
 import { listFacilities } from "../services/facilityService";
+import { getRatings } from "../services/reviewService";
 import { getProfile } from "../services/profileService";
 import { RankedFacility, rankFacilities } from "../utils/facilities";
 import { useAsyncData } from "./useAsyncData";
 
 async function loadRanked(): Promise<RankedFacility[]> {
-  const [facilities, interests] = await Promise.all([
+  const [facilities, interests, ratings] = await Promise.all([
     listFacilities(),
     getProfile().then((profile) => profile.interests, (): UsageType[] => []),
+    getRatings().catch(() => []), // the stars are a nicety: the list must appear even if they fail
   ]);
-  return rankFacilities(facilities, interests);
+  return rankFacilities(facilities, interests).map((item) => {
+    const found = ratings.find((r) => r.facilityId === item.facility.id);
+    return { ...item, rating: found ? { average: found.average, count: found.count } : null };
+  });
 }
 
 export function useFacilities() {

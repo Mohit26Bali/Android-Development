@@ -37,7 +37,7 @@ Useful commands:
 | `npm test` | Unit tests for the pure functions: password and phone rules, form checks, token reading (no phone or backend needed) |
 | `npm run check` | Checks the layer rules, file sizes and header comments (needs only Node) |
 | `npm run typecheck` | TypeScript, strict mode |
-| `npm run icons` | Rebuilds the icon file from the design system's SVGs |
+| `npm run icons` | Rebuilt the icon and drawing files from the design system's SVGs. The design system folder is no longer in the project (the generated `iconData.ts` and `illustrationData.ts` are the source now), so this command only works if you bring that folder back |
 
 ## Architecture: layers
 
@@ -195,7 +195,7 @@ frontend/
       auth/       DemoLogins, PasswordStrength, OptionCard
       facility/   FacilityCard, FacilityImage, FacilitySkeleton
       booking/    DateField, CalendarGrid, SlotChip, SlotGrid, BookingSheet, ReservationCard
-    screens/      LoginScreen, SignUpScreen, ContactScreen, InterestsScreen, FacilitiesScreen, FacilityDetailScreen, BookingSection, MyBookingsScreen, AccountScreen
+    screens/      LoginScreen, LockScreen, SignUpScreen, ContactScreen, InterestsScreen, FacilitiesScreen, FacilityDetailScreen, BookingSection, MyBookingsScreen, NotificationsScreen, AccountScreen
     navigation/   RootLayout, AppStack, MemberTabs
   assets/         fonts and images from the design system
   tests/          unit tests for the pure functions
@@ -214,6 +214,19 @@ Only names that start with `EXPO_PUBLIC_` are visible inside the app, so no secr
 ## Design
 
 Colours, fonts and the logo come from the VenueHub branding kit: teal `#0E7C70` for actions (the kit's brighter `#20B8A5` is used for decoration only because white text on it fails contrast), navy `#142B3B` for anchors (sign-in band, price pills), amber for "yours", ivory `#F6F4EE` backgrounds. Headings are Manrope, body text is Inter (TTFs in `assets/fonts`). The doorway logo is an SVG (`Logo.tsx`); the app icon and splash are regenerated from it by `scripts/make-brand-assets.py`. Spacing and the six components come from the earlier design system: 48-point touch targets, a label above every field, and an error that is both a red border and a sentence. Dark mode comes after the must-have screens, as the design system says.
+
+## The assistant (floating chat)
+
+Members see a doorway-shaped assistant floating over the tab screens (drag it anywhere, it snaps to an edge). Tapping it opens a bottom sheet: a greeting, quick questions, and answers with booking and facility cards drawn from real data. Files: `components/chat/*` (Mascot, FloatingAssistant, ChatSheet, ChatMessage, the two cards, TypingDots), `hooks/useChat.ts`, `services/chatService.ts`, `navigation/ChatLauncher.tsx` (mounted by `RoleTabs` for members only). The backend does the thinking (see `docs/DESIGN_DECISIONS.md` #68 to #70); the app only sends the question and the last 8 turns.
+
+## Motion, haptics and pictures
+
+- **Motion** (`src/components/motion/`): `PressScale` (squash on press, optional haptic), `FadeInUp` (staggered entrance), `Pop`, `Wiggle` (the unread bell), `Shimmer` (loading skeletons), `BrandGradient` (navy to deep teal with drifting tickets), `CelebrationModal` (after a booking or demo payment). All use React Native's Animated and stop when the phone's "Remove animations" setting is on (`useReduceMotion`).
+- **Haptics** (`haptics.ts`): light tick on buttons and cards, selection click on slots, days and chips, success and error patterns.
+- **Pictures** (`assets/art`, named in `components/common/art.ts`): 15 empty-state and moment pictures. `EmptyState` takes either one of these or an older plan drawing.
+- **Packages for these:** `npx expo install expo-haptics expo-linear-gradient expo-local-authentication`. All work in Expo Go. Push and Razorpay checkout need a development build.
+- **Fingerprint sign-in:** Account switch (asks the password once), button on the sign-in screen, optional lock on app start. Details in `docs/DESIGN_DECISIONS.md` #57.
+- **Home screen:** welcome banner with the notifications bell, search, type chips and a sort sheet.
 
 ## Shared look and feel (from the design review)
 

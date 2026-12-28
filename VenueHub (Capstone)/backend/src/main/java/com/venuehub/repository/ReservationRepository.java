@@ -22,6 +22,11 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
 
     boolean existsByMemberId(Long memberId);
 
+    // Has this member a CONFIRMED booking at this facility that has already ended? (the right to write a review)
+    @Query("select count(r) > 0 from Reservation r where r.member.id = :memberId and r.facility.id = :facilityId "
+            + "and r.status = 'CONFIRMED' and r.endAt < :now")
+    boolean existsConfirmedEnded(@Param("memberId") Long memberId, @Param("facilityId") Long facilityId, @Param("now") Instant now);
+
     @Query("select h.slot.id from Reservation r join r.hours h where r.facility.id = :facilityId and r.status in ('CONFIRMED', 'PENDING_PAYMENT') "
             + "and h.slot.startAt >= :from and h.slot.startAt < :to")
     Set<Long> bookedSlotIds(@Param("facilityId") Long facilityId, @Param("from") Instant from, @Param("to") Instant to);
@@ -61,4 +66,11 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
             + "order by r.startAt desc")
     Page<Reservation> search(@Param("status") ReservationStatus status, @Param("from") Instant from,
                              @Param("to") Instant to, Pageable pageable);
+
+    // Every reservation that STARTS inside [from, to), with its facility (for the dashboard; the window is a few weeks, so this stays small)
+    @Query("select r from Reservation r join fetch r.facility where r.startAt >= :from and r.startAt < :to")
+    List<Reservation> startingBetween(@Param("from") Instant from, @Param("to") Instant to);
+
+    long countByStatus(ReservationStatus status);
 }
+

@@ -18,10 +18,12 @@ import { Chip } from "@/components/common/Chip";
 import { EmptyState } from "@/components/common/EmptyState";
 import { InfoRow } from "@/components/common/InfoRow";
 import { ScreenFrame } from "@/components/common/ScreenFrame";
-import { FacilityImage } from "@/components/facility/FacilityImage";
+import { PhotoGallery } from "@/components/facility/PhotoGallery";
 import { FacilitySkeleton } from "@/components/facility/FacilitySkeleton";
 import { useFacility } from "@/hooks/useFacility";
+import { useGallery } from "@/hooks/useGallery";
 import { BookingSection } from "./BookingSection";
+import { ReviewsSection } from "./ReviewsSection";
 import { colors, radius, space, type } from "@/theme";
 import { describeCapacity, describeHours, describeLongest, facilityTypeLabel } from "@/utils/facilities";
 import { describePrice } from "@/utils/money";
@@ -30,6 +32,7 @@ export function FacilityDetailScreen() {
   const router = useRouter();
   const { id } = useLocalSearchParams<{ id: string }>();
   const { data: facility, loading, error, reload } = useFacility(Number(id));
+  const gallery = useGallery(Number(id));
 
   function renderBody() {
     if (loading) return <FacilitySkeleton />;
@@ -39,7 +42,7 @@ export function FacilityDetailScreen() {
     return (
       <View style={styles.gap}>
         <View style={styles.picture}>
-          <FacilityImage name={facility.name} type={facility.type} photoUri={facility.photoUri} />
+          <PhotoGallery name={facility.name} facilityType={facility.type} mainPhotoUri={facility.photoUri} photos={gallery.photos} />
         </View>
         <View style={styles.titleBlock}>
           <Chip label={facilityTypeLabel(facility.type)} />
@@ -58,6 +61,7 @@ export function FacilityDetailScreen() {
           <Text style={styles.rulesText}>{facility.rules}</Text>
         </View>
         <BookingSection facility={facility} />
+        <ReviewsSection facilityId={facility.id} facilityName={facility.name} />
       </View>
     );
   }

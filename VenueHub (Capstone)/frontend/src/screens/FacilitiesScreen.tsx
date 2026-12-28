@@ -17,6 +17,7 @@ import { FlatList, RefreshControl, StyleSheet, View } from "react-native";
 import { EmptyState } from "@/components/common/EmptyState";
 import { ScreenFrame } from "@/components/common/ScreenFrame";
 import { StatusBanner } from "@/components/common/StatusBanner";
+import { FadeInUp } from "@/components/motion/FadeInUp";
 import { WelcomeBanner } from "@/components/common/WelcomeBanner";
 import { FacilityFilters } from "@/components/facility/FacilityFilters";
 import { FacilityCard } from "@/components/facility/FacilityCard";
@@ -73,12 +74,15 @@ export function FacilitiesScreen() {
         }
         ListEmptyComponent={renderEmpty()}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} colors={[colors.primary]} tintColor={colors.primary} />}
-        renderItem={({ item }) => (
+        renderItem={({ item, index }) => (
+          <FadeInUp delay={Math.min(index, 5) * 70}>
           <FacilityCard
             facility={item.facility}
             suggested={item.suggested}
+            rating={item.rating}
             onPress={() => router.push({ pathname: "/facility/[id]", params: { id: String(item.facility.id) } })}
           />
+          </FadeInUp>
         )}
       />
     </ScreenFrame>

@@ -19,8 +19,9 @@ import { LockScreen } from "@/screens";
 import { useAuth } from "@/store";
 
 export function AppStack() {
-  const { session, locked } = useAuth();
-  const signedOut = session === null;
+  const { session, locked, introSeen } = useAuth();
+  const signedOut = session === null && introSeen;
+  const showIntro = session === null && !introSeen;
   const finishingSignUp = session !== null && !session.onboardingDone;
   const inApp = session !== null && session.onboardingDone;
 
@@ -33,6 +34,9 @@ export function AppStack() {
       </Stack.Protected>
       <Stack.Protected guard={finishingSignUp}>
         <Stack.Screen name="(onboarding)" />
+      </Stack.Protected>
+      <Stack.Protected guard={showIntro}>
+        <Stack.Screen name="(intro)" />
       </Stack.Protected>
       <Stack.Protected guard={signedOut}>
         <Stack.Screen name="(auth)" />

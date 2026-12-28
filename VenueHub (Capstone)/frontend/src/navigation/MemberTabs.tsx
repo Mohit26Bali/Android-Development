@@ -22,6 +22,7 @@ export function MemberTabs() {
       <Tabs.Screen name="bookings" options={{ title: "My bookings", tabBarIcon: ({ color, focused }) => <TabIcon name="calendar-check" color={color} focused={focused} /> }} />
       <Tabs.Screen name="account" options={{ title: "Account", tabBarIcon: ({ color, focused }) => <TabIcon name="user" color={color} focused={focused} /> }} />
       <Tabs.Screen name="reservations" options={{ href: null }} />
+      <Tabs.Screen name="dashboard" options={{ href: null }} />
       <Tabs.Screen name="blocks" options={{ href: null }} />
       <Tabs.Screen name="manage" options={{ href: null }} />
     </Tabs>

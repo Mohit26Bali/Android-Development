@@ -17,6 +17,7 @@ import { useRouter } from "expo-router";
 import { useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
 
+import { CelebrationModal } from "@/components/booking/CelebrationModal";
 import { BookingSheet } from "@/components/booking/BookingSheet";
 import { DateField } from "@/components/booking/DateField";
 import { TimeField } from "@/components/booking/TimeField";
@@ -40,6 +41,7 @@ export function BookingSection({ facility }: { facility: Facility }) {
   const settings = useSettings();
   const [selected, setSelected] = useState<Slot | null>(null);
   const [notice, setNotice] = useState<Notice | null>(null);
+  const [celebrate, setCelebrate] = useState<Notice | null>(null); // the pop-up "it worked" moment, with the same words as the notice
 
   // How many back-to-back hours fit from the chosen slot, and where a booking of the chosen length would end.
   const index = selected ? availability.slots.findIndex((s) => s.id === selected.id) : -1;
@@ -53,6 +55,7 @@ export function BookingSection({ facility }: { facility: Facility }) {
       setNotice(reservation.status === "PENDING_PAYMENT"
         ? { tone: "info", message: `Slot held: ${facility.name}, ${formatDateTime(reservation.startAt)} to ${formatTime(reservation.endAt)}. Pay ${formatRupees(reservation.amountPaise)} in My bookings to confirm it.`, action: "Pay now" }
         : { tone: "success", message: `Booked. ${facility.name}, ${formatDateTime(reservation.startAt)} to ${formatTime(reservation.endAt)}.`, action: "See my bookings" });
+      setCelebrate({ tone: reservation.status === "PENDING_PAYMENT" ? "info" : "success", message: reservation.status === "PENDING_PAYMENT" ? `${facility.name}, ${formatDateTime(reservation.startAt)}. Pay ${formatRupees(reservation.amountPaise)} in My bookings to confirm it.` : `${facility.name}, ${formatDateTime(reservation.startAt)} to ${formatTime(reservation.endAt)}.` });
       availability.reload(); // that slot is no longer free
     },
     onConflict: (message) => {
@@ -89,6 +92,18 @@ export function BookingSection({ facility }: { facility: Facility }) {
         }}
       />
       {renderSlots()}
+      <CelebrationModal
+        visible={celebrate !== null}
+        art="booked"
+        title={celebrate?.tone === "info" ? "Slot held!" : "You're booked!"}
+        message={celebrate?.message ?? ""}
+        actionLabel={celebrate?.tone === "info" ? "Pay now" : "See my bookings"}
+        onAction={() => {
+          setCelebrate(null);
+          router.navigate("/bookings");
+        }}
+        onClose={() => setCelebrate(null)}
+      />
       <BookingSheet
         slot={selected}
         facilityName={facility.name}

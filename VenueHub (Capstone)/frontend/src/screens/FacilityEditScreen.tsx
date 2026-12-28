@@ -14,6 +14,7 @@
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { StyleSheet, Text, View } from "react-native";
 
+import { GalleryEditor } from "@/components/admin/GalleryEditor";
 import { PhotoSection } from "@/components/admin/PhotoSection";
 import { BackButton } from "@/components/common/BackButton";
 import { Button } from "@/components/common/Button";
@@ -26,6 +27,7 @@ import { TextField } from "@/components/common/TextField";
 import { RowSkeleton } from "@/components/common/RowSkeleton";
 import { useFacilityEditor } from "@/hooks/useFacilityEditor";
 import { useFacilityPhoto } from "@/hooks/useFacilityPhoto";
+import { useGalleryEditor } from "@/hooks/useGalleryEditor";
 import { FacilityType } from "@/models/facility";
 import { colors, space, type } from "@/theme";
 import { facilityTypeLabel } from "@/utils/facilities";
@@ -38,6 +40,7 @@ export function FacilityEditScreen() {
   const facilityId = id === "new" ? null : Number(id);
   const form = useFacilityEditor(facilityId, () => router.back());
   const photo = useFacilityPhoto(facilityId, form.photoUri);
+  const galleryEditor = useGalleryEditor(facilityId);
 
   if (form.loading) return <ScreenContainer><RowSkeleton /></ScreenContainer>;
   if (form.loadError) {
@@ -75,6 +78,7 @@ export function FacilityEditScreen() {
         onChoose={() => void photo.choose()}
         onTake={() => void photo.take()}
       />
+      {facilityId !== null ? <GalleryEditor extras={galleryEditor.extras} busyId={galleryEditor.busyId} error={galleryEditor.error} onChoose={galleryEditor.choose} onTake={galleryEditor.take} onRemove={galleryEditor.remove} /> : null}
       <TextField label="House rules" value={form.values.rules} onChangeText={(t) => form.setField("rules", t)} error={form.errors.rules} multiline maxLength={500} autoCapitalize="sentences" />
       {facilityId !== null ? (
         <SwitchRow label="Offer to members" description={form.values.active ? "Members can see and book it" : "Hidden from members"} value={form.values.active} onChange={(v) => form.setField("active", v)} />

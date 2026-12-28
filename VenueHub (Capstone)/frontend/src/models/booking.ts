@@ -68,6 +68,8 @@ export interface PaymentInfo {
   amountPaise: number;
   /** The full web address of the checkout page (razorpay), or null (demo: no page, the app pays directly). */
   payUri: string | null;
+  /** Razorpay's PUBLIC key id (never a secret); needed by the native checkout. Empty for the demo provider. */
+  keyId: string;
 }
 
 /** What a booking can be for at one facility (backend: PurposeResponse). maxHours is the longest booking for it THERE. */

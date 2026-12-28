@@ -14,7 +14,9 @@ import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, 
 
 import { Session } from "../models/auth";
 import { setAuthToken, setUnauthorizedHandler } from "../services/api";
+import { hasSeenIntro, markIntroSeen } from "../services/introStorage";
 import { biometricEnabled } from "../services/biometricService";
+import { forgetThisDevice } from "../services/pushService";
 import { clearSession, loadSession, saveSession } from "../services/sessionStorage";
 
 interface AuthState {
@@ -26,6 +28,9 @@ interface AuthState {
   signIn: (session: Session) => Promise<void>;
   /** Changes part of the saved sign-in, for example onboardingDone once sign-up is finished. */
   updateSession: (patch: Partial<Session>) => Promise<void>;
+  /** True once the welcome tour has been shown (or skipped) on this phone. */
+  introSeen: boolean;
+  finishIntro: () => void;
   /** True while a saved login waits for the fingerprint (only when the person turned that on). */
   locked: boolean;
   /** Called once the phone confirmed it is the owner. */
@@ -40,6 +45,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
   const [locked, setLocked] = useState(false);
+  const [introSeen, setIntroSeen] = useState(true); // true until the stored answer is known, so the tour never flashes
+  const finishIntro = useCallback(() => {
+    setIntroSeen(true);
+    void markIntroSeen();
+  }, []);
   const unlock = useCallback(() => setLocked(false), []);
   const sessionRef = useRef<Session | null>(null); // the latest session, readable inside callbacks
   useEffect(() => {
@@ -47,6 +57,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [session]);
 
   const signOut = useCallback(async () => {
+    await forgetThisDevice(); // while the login still works, so the server stops sending to this phone
     setAuthToken(null);
     setSession(null);
     setLocked(false);
@@ -73,7 +84,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     (async () => {
       const saved = await loadSession();
       const protectedByPhone = saved ? await biometricEnabled() : false;
+      const seen = await hasSeenIntro();
       if (!active) return;
+      setIntroSeen(seen);
       if (saved) {
         setAuthToken(saved.token);
         setSession(saved);
@@ -94,7 +107,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => setUnauthorizedHandler(null);
   }, [signOut]);
 
-  const value = useMemo(() => ({ session, loading, locked, unlock, signIn, updateSession, signOut }), [session, loading, locked, unlock, signIn, updateSession, signOut]);
+  const value = useMemo(() => ({ session, loading, locked, unlock, introSeen, finishIntro, signIn, updateSession, signOut }), [session, loading, locked, unlock, introSeen, finishIntro, signIn, updateSession, signOut]);
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 

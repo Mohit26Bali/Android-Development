@@ -34,3 +34,6 @@ build/
 
 # Uploaded photos of donated food
 uploads/
+
+### Local secrets (never commit) ###
+config/application.properties

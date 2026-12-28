@@ -16,6 +16,7 @@ import { Alert, RefreshControl, SectionList, StyleSheet, Text, View } from "reac
 
 import { ReservationCard } from "@/components/booking/ReservationCard";
 import { UsageCard } from "@/components/booking/UsageCard";
+import { CelebrationModal } from "@/components/booking/CelebrationModal";
 import { EmptyState } from "@/components/common/EmptyState";
 import { ScreenFrame } from "@/components/common/ScreenFrame";
 import { StatusBanner } from "@/components/common/StatusBanner";
@@ -64,6 +65,15 @@ export function MyBookingsScreen() {
 
   return (
     <ScreenFrame>
+      <CelebrationModal
+        visible={payment.justPaid !== null}
+        art="paid"
+        title="Payment done!"
+        message={payment.justPaid ? `${payment.justPaid.facilityName}, ${formatDateTime(payment.justPaid.startAt)} is confirmed.` : ""}
+        actionLabel="Great"
+        onAction={payment.clearPaid}
+        onClose={payment.clearPaid}
+      />
       <SectionList
         sections={sections}
         keyExtractor={(item) => String(item.id)}

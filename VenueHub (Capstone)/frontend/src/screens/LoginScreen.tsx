@@ -10,9 +10,14 @@
  *          this file stays short and a redesign cannot break the sign-in rules.
  */
 import { useRouter } from "expo-router";
+import { useEffect } from "react";
 import { StyleSheet, Text, View } from "react-native";
 
 import { DemoLogins } from "@/components/auth/DemoLogins";
+import { BrandGradient } from "@/components/motion/BrandGradient";
+import { FadeInUp } from "@/components/motion/FadeInUp";
+import { haptic } from "@/components/motion/haptics";
+import { Pop } from "@/components/motion/Pop";
 import { Button } from "@/components/common/Button";
 import { Logo } from "@/components/common/Logo";
 import { ScreenContainer } from "@/components/common/ScreenContainer";
@@ -26,16 +31,23 @@ import { colors, radius, space, type } from "@/theme";
 
 export function LoginScreen() {
   const form = useLogin();
+  useEffect(() => {
+    if (form.formError || Object.keys(form.errors).length > 0) haptic("error"); // a wrong password should be felt as well as read
+  }, [form.formError, form.errors]);
   const fingerprint = useBiometricLogin();
   const server = useServerStatus();
   const router = useRouter();
 
   return (
     <ScreenContainer>
-      <View style={styles.header}>
-        <Logo tone="dark" />
+      <FadeInUp distance={26}>
+        <BrandGradient style={styles.header} drift>
+        <Pop>
+          <Logo tone="dark" />
+        </Pop>
         <Text style={styles.tagline}>Space. Scheduled. Simplified.</Text>
-      </View>
+        </BrandGradient>
+      </FadeInUp>
       <Text style={styles.title}>Sign in</Text>
 
       {server.status === "offline" ? (
@@ -82,7 +94,7 @@ export function LoginScreen() {
 }
 
 const styles = StyleSheet.create({
-  header: { alignItems: "flex-start", gap: space[2], marginTop: space[4], padding: space[5], borderRadius: radius.lg, backgroundColor: colors.secondary },
+  header: { alignItems: "flex-start", gap: space[2], marginTop: space[4], padding: space[5], borderRadius: radius.lg },
   title: { ...type.display, color: colors.text, marginTop: space[2] },
   tagline: { ...type.body, color: colors.onSecondary },
 });

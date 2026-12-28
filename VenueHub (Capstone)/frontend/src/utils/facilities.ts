@@ -52,32 +52,48 @@ export interface RankedFacility {
   facility: Facility;
   /** True when it matches one of the member's interests. Shown as "For you". */
   suggested: boolean;
+  /** Average stars and number of reviews, or null when it has none. */
+  rating: { average: number; count: number } | null;
 }
 
 /** The matching facilities first, then the rest, each group by name. With no interests, just by name. */
 export function rankFacilities(facilities: Facility[], interests: UsageType[]): RankedFacility[] {
   const wanted = new Set(interests.flatMap((interest) => TYPES_FOR_INTEREST[interest]));
   return facilities
-    .map((facility) => ({ facility, suggested: wanted.has(facility.type) }))
+    .map((facility) => ({ facility, suggested: wanted.has(facility.type), rating: null }))
     .sort((a, b) => Number(b.suggested) - Number(a.suggested) || a.facility.name.localeCompare(b.facility.name));
 }
 
 export type SortKey = "recommended" | "priceLow" | "priceHigh" | "name";
 export type TypeFilter = FacilityType | "ALL";
 
-/** Search by name, place or description, narrow by type, then order. "recommended" keeps the "For you" order as given. */
-export function filterFacilities(items: RankedFacility[], search: string, type: TypeFilter, sort: SortKey): RankedFacility[] {
+/** What search, filter and sort look at. Both the member's and the administrator's facility lists have these. */
+export interface Searchable {
+  name: string;
+  type: FacilityType;
+  location: string;
+  description: string;
+  pricePerHourPaise: number;
+}
+
+/** Search by name, place or description, narrow by type, then order. "recommended" keeps the order given. */
+export function filterBy<T>(items: T[], view: (item: T) => Searchable, search: string, type: TypeFilter, sort: SortKey): T[] {
   const words = search.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  const kept = items.filter(({ facility: f }) => {
+  const kept = items.filter((item) => {
+    const f = view(item);
     if (type !== "ALL" && f.type !== type) return false;
     const text = `${f.name} ${f.location} ${f.description}`.toLowerCase();
     return words.every((w) => text.includes(w));
   });
   if (sort === "recommended") return kept;
   const by = {
-    priceLow: (a: RankedFacility, b: RankedFacility) => a.facility.pricePerHourPaise - b.facility.pricePerHourPaise,
-    priceHigh: (a: RankedFacility, b: RankedFacility) => b.facility.pricePerHourPaise - a.facility.pricePerHourPaise,
-    name: (a: RankedFacility, b: RankedFacility) => a.facility.name.localeCompare(b.facility.name),
+    priceLow: (a: T, b: T) => view(a).pricePerHourPaise - view(b).pricePerHourPaise,
+    priceHigh: (a: T, b: T) => view(b).pricePerHourPaise - view(a).pricePerHourPaise,
+    name: (a: T, b: T) => view(a).name.localeCompare(view(b).name),
   }[sort];
   return [...kept].sort(by);
+}
+
+export function filterFacilities(items: RankedFacility[], search: string, type: TypeFilter, sort: SortKey): RankedFacility[] {
+  return filterBy(items, (x) => x.facility, search, type, sort);
 }

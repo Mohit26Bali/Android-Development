@@ -20,7 +20,7 @@ import com.venuehub.service.SlotGenerator;
 public class DemoDataSeeder {
 
     @Bean
-    ApplicationRunner seedDemoData(UserSeed users, FacilitySeed facilitySeed, PurposeSeed purposeSeed, ReservationSeed bookings,
+    ApplicationRunner seedDemoData(UserSeed users, FacilitySeed facilitySeed, PurposeSeed purposeSeed, ReservationSeed bookings, ReviewSeed reviewSeed, HistorySeed history,
                                    FacilityRepository facilities, SlotGenerator slots, BookingProperties rules,
                                    @Value("${app.seed.demo-data:true}") boolean demoData) {
         return args -> {
@@ -36,6 +36,8 @@ public class DemoDataSeeder {
                 }
             });
             bookings.run();
+            reviewSeed.run();
+            history.run();
             // The "Started ..." line is printed BEFORE this runner finishes, so this is the line to wait for.
             LoggerFactory.getLogger(DemoDataSeeder.class).info("Demo data ready in {} ms", System.currentTimeMillis() - started);
         };

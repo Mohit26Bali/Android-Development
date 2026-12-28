@@ -88,6 +88,9 @@ Everything is set through environment variables or `src/main/resources/applicati
 | `VENUEHUB_JWT_SECRET` | Base64 signing key, at least 32 bytes. Without it a random key is made at startup, so tokens stop working after a restart | random |
 | `SEED_DEMO_DATA` | Create demo accounts, facilities and slots | `true` |
 | `SEED_FACILITY_SET` | `showcase` makes 18 facilities with photos (6 courts, 6 halls, 6 rooms); `basic` makes the original 3 without photos (used by the automated checks) | `showcase` |
+| `SEED_HISTORY` | `true` adds ten more demo members and about two months of bookings and reviews, for the dashboard. The first start then takes about two minutes. The automated checks turn it off | `true` |
+| `GROQ_API_KEY` | The key for the chat assistant. Better: put `app.chat.groq-api-key=...` in the git-ignored `backend/config/application.properties`. Without a key the assistant answers 503 "not set up yet" and nothing else is affected | none |
+| `GROQ_MODEL` | The Groq model | `openai/gpt-oss-20b` |
 | `PUSH_ENABLED` | Send push notifications through Expo. `false` stops all sending | `true` |
 | `VENUEHUB_PHOTO_DIR` | Folder for facility photos | `uploads/photos` |
 
@@ -178,6 +181,8 @@ All paths start with `/api/v1`. Every endpoint, with request and response exampl
 | `GET /settings` | Signed in | The booking rules the app shows (cancellation cutoff, slot length, booking limit, timezone) |
 | `GET /facilities`, `/facilities/{id}` | Signed in | Facilities and details |
 | `GET /facilities/{id}/photo` | Public | The facility photo |
+| `GET /facilities/{id}/gallery` | Any login | The photo gallery (main photo first, then up to 8 extras); the pictures are public |
+| `GET/PUT/DELETE /facilities/{id}/reviews`, `GET /facilities/ratings` | Login (write: Member) | Reviews and ratings, see docs/API.md |
 | `GET /facilities/{id}/availability?date=` | Signed in | Bookable slots for a date |
 | `POST /reservations` | Member | Book one or more back-to-back hours, starting at `slotId` (`hours` defaults to 1, at most the facility's `maxHours`; an optional `purposeId` can shorten that) |
 | `GET /admin/facilities/{id}/slots?date=` | Admin | Every hour of a facility on a day: FREE, BOOKED (who, which booking), BLOCKED (why), CLOSED or PAST |

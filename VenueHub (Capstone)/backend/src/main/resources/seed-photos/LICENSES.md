@@ -25,3 +25,22 @@ cropped to 3:2 and resized to 1200x800; nothing else was changed.
 | study-hub.jpg | [7071](https://www.pexels.com/photo/black-rolling-chair-under-desk-7071/) | Startup Stock Photos |
 | project-room.jpg | [7511754](https://www.pexels.com/photo/table-with-plants-in-boardroom-7511754/) | Max Vakhtbovych |
 | huddle-room.jpg | [20390772](https://www.pexels.com/photo/furniture-in-a-minimalist-conference-room-20390772/) | Paul Seling |
+
+## Gallery photos (extra pictures for six facilities)
+
+Same licence as above (Pexels). Each is the second or third picture in that facility's gallery.
+
+| File | Pexels photo | Photographer |
+|---|---|---|
+| badminton-court-1-2.jpg | [6307230](https://www.pexels.com/photo/close-up-photo-of-badminton-rackets-and-shuttlecock-6307230/) | Lisa A |
+| badminton-court-1-3.jpg | [8496276](https://www.pexels.com/photo/close-up-shot-of-a-shuttlecock-8496276/) | Amit Rai |
+| community-hall-2.jpg | [9787275](https://www.pexels.com/photo/an-empty-basketball-court-9787275/) | Victor Parra |
+| community-hall-3.jpg | [32731350](https://www.pexels.com/photo/modern-theater-seats-in-a-blue-auditorium-32731350/) | Miff Ibra |
+| banquet-hall-2.jpg | [30215011](https://www.pexels.com/photo/elegant-wedding-reception-with-floral-arrangements-30215011/) | Shalika Akalanka |
+| banquet-hall-3.jpg | [17023025](https://www.pexels.com/photo/spacious-dining-hall-beautifully-decorated-for-a-wedding-reception-17023025/) | Matheus Bertelli |
+| meeting-room-a-2.jpg | [260689](https://www.pexels.com/photo/rectangular-white-table-with-rolling-chairs-inside-room-260689/) | Pixabay |
+| meeting-room-a-3.jpg | [9301900](https://www.pexels.com/photo/a-blank-whiteboard-inside-the-conference-room-9301900/) | Mikhail Nilov |
+| dance-studio-2.jpg | [7318661](https://www.pexels.com/photo/an-empty-room-7318661/) | MART  PRODUCTION |
+| dance-studio-3.jpg | [6339731](https://www.pexels.com/photo/rolled-yoga-mats-beside-a-pair-of-red-dumbbells-6339731/) | Pavel Danilyuk |
+| futsal-turf-2.jpg | [4122451](https://www.pexels.com/photo/green-grass-football-field-during-night-time-4122451/) | Yanni Shams |
+| futsal-turf-3.jpg | [33210167](https://www.pexels.com/photo/aerial-view-of-soccer-game-on-green-field-33210167/) | 李 先生 |

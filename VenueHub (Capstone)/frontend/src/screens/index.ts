@@ -5,6 +5,7 @@
  * Used by: the route files in app/, which write `import { LoginScreen } from "@/screens"`
  * Why:     route files stay one line each, and a screen can be moved or renamed here without touching them.
  */
+export { AdminDashboardScreen } from "./AdminDashboardScreen";
 export { AccountScreen } from "./AccountScreen";
 export { ChangePasswordScreen } from "./ChangePasswordScreen";
 export { EditProfileScreen } from "./EditProfileScreen";
@@ -19,6 +20,7 @@ export { EditBookingScreen } from "./EditBookingScreen";
 export { FacilitiesScreen } from "./FacilitiesScreen";
 export { FacilityEditScreen } from "./FacilityEditScreen";
 export { FacilityDetailScreen } from "./FacilityDetailScreen";
+export { IntroScreen } from "./IntroScreen";
 export { InterestsScreen } from "./InterestsScreen";
 export { LockScreen } from "./LockScreen";
 export { LoginScreen } from "./LoginScreen";

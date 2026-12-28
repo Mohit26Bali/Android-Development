@@ -43,13 +43,20 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.POST, "/api/v1/payments/verify").permitAll()
 
                 // Facility photos are shown in image views, which cannot send the login token
-                .requestMatchers(HttpMethod.GET, "/api/v1/facilities/*/photo").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/v1/facilities/*/photo", "/api/v1/facilities/*/gallery/*").permitAll()
 
                 // Only administrators block time, make slots and see everyone's reservations
                 .requestMatchers("/api/v1/admin/**").hasRole("ADMIN")
 
                 // Only members book, see their own reservations and cancel them
                 .requestMatchers("/api/v1/reservations/**").hasRole("MEMBER")
+
+                // Only members write or delete their own review; reading reviews is open to any logged-in user
+                .requestMatchers(HttpMethod.PUT, "/api/v1/facilities/*/reviews").hasRole("MEMBER")
+                .requestMatchers(HttpMethod.DELETE, "/api/v1/facilities/*/reviews").hasRole("MEMBER")
+
+                // The chat assistant answers members only (it reads THEIR bookings)
+                .requestMatchers("/api/v1/chat").hasRole("MEMBER")
 
                 // Everything else (facilities and availability): any logged-in user
                 .anyRequest().authenticated())

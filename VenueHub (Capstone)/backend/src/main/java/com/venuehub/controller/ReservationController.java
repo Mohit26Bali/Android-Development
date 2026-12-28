@@ -21,6 +21,8 @@ import com.venuehub.dto.response.LimitUsageResponse;
 import com.venuehub.dto.response.PaymentResponse;
 import com.venuehub.dto.response.ReservationResponse;
 import com.venuehub.security.CurrentUser;
+import com.venuehub.dto.response.ActivityResponse;
+import com.venuehub.service.AnalyticsService;
 import com.venuehub.service.BookingLimitService;
 import com.venuehub.service.PaymentService;
 import com.venuehub.service.ReservationService;
@@ -35,8 +37,10 @@ public class ReservationController {
     private final ReservationService reservations;
     private final BookingLimitService limits;
     private final PaymentService payments;
+    private final AnalyticsService analytics;
 
-    public ReservationController(ReservationService reservations, BookingLimitService limits, PaymentService payments) {
+    public ReservationController(ReservationService reservations, BookingLimitService limits, PaymentService payments, AnalyticsService analytics) {
+        this.analytics = analytics;
         this.payments = payments;
         this.reservations = reservations;
         this.limits = limits;
@@ -52,6 +56,12 @@ public class ReservationController {
     @GetMapping("/usage")
     public List<LimitUsageResponse> usage(@AuthenticationPrincipal Jwt jwt) {
         return limits.usage(CurrentUser.from(jwt).id());
+    }
+
+    /** My numbers: bookings, upcoming, hours, money spent, the facility I book most. */
+    @GetMapping("/me/stats")
+    public ActivityResponse myStats(@AuthenticationPrincipal Jwt jwt) {
+        return analytics.activity(CurrentUser.from(jwt).id());
     }
 
     @GetMapping("/me")

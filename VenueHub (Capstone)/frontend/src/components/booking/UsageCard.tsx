@@ -8,11 +8,21 @@
  *          "3 of 8 used" before booking is kinder than finding out from a refusal. The bar is petrol, and turns red
  *          with the words "Limit reached" when it is full, so colour is never the only signal.
  */
-import { StyleSheet, Text, View } from "react-native";
+import { useEffect, useRef } from "react";
+import { Animated, Easing, StyleSheet, Text, View } from "react-native";
 
 import { LimitUsage } from "@/models/booking";
 import { colors, radius, space, type } from "@/theme";
 import { usageTitle, usageWords } from "@/utils/bookings";
+
+/** The bar fills from empty to its share when the card appears, and eases to a new share when it changes. */
+function Fill({ share, color }: { share: number; color: string }) {
+  const width = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    Animated.timing(width, { toValue: share, duration: 700, easing: Easing.out(Easing.cubic), useNativeDriver: false }).start();
+  }, [share, width]);
+  return <Animated.View style={[styles.fill, { width: width.interpolate({ inputRange: [0, 1], outputRange: ["0%", "100%"] }), backgroundColor: color }]} />;
+}
 
 export function UsageCard({ limits }: { limits: LimitUsage[] }) {
   if (limits.length === 0) return null; // no limit is switched on
@@ -29,7 +39,7 @@ export function UsageCard({ limits }: { limits: LimitUsage[] }) {
               <Text style={[styles.value, full && styles.full]}>{full ? `${text} · Limit reached` : text}</Text>
             </View>
             <View style={styles.track}>
-              <View style={[styles.fill, { width: `${share * 100}%`, backgroundColor: full ? colors.danger : colors.primary }]} />
+              <Fill share={share} color={full ? colors.danger : colors.primary} />
             </View>
           </View>
         );

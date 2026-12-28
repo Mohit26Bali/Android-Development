@@ -37,7 +37,11 @@ import com.venuehub.service.AdminSlotService;
 import com.venuehub.service.FacilityAdminService;
 import com.venuehub.service.FacilityPhotoService;
 import com.venuehub.service.FacilityService;
+import com.venuehub.service.AnalyticsService;
+import com.venuehub.dto.response.AnalyticsResponse;
+import com.venuehub.service.GalleryService;
 import com.venuehub.service.PurposeService;
+import com.venuehub.dto.response.GalleryPhotoResponse;
 import com.venuehub.service.ReservationService;
 
 import jakarta.validation.Valid;
@@ -54,10 +58,14 @@ public class AdminController {
     private final ReservationService reservations;
     private final PurposeService purposes;
     private final AdminSlotService adminSlots;
+    private final GalleryService gallery;
+    private final AnalyticsService analytics;
 
     public AdminController(AdminService admin, FacilityAdminService facilityAdmin, FacilityPhotoService photos,
                            FacilityService facilities, ReservationService reservations, PurposeService purposes,
-                           AdminSlotService adminSlots) {
+                           AdminSlotService adminSlots, GalleryService gallery, AnalyticsService analytics) {
+        this.gallery = gallery;
+        this.analytics = analytics;
         this.adminSlots = adminSlots;
         this.purposes = purposes;
         this.admin = admin;
@@ -89,6 +97,24 @@ public class AdminController {
     public FacilityResponse addPhoto(@PathVariable Long id, @RequestBody byte[] photo) {
         photos.store(id, photo);
         return facilityAdmin.listAll().stream().filter(f -> f.id().equals(id)).findFirst().orElseThrow();
+    }
+
+    /** Adds an EXTRA picture to the facility's gallery (raw bytes, like the main photo). At most 8. */
+    @PostMapping(value = "/facilities/{id}/gallery", consumes = { "image/jpeg", "image/png", "image/webp" })
+    public GalleryPhotoResponse addGalleryPhoto(@PathVariable Long id, @RequestBody byte[] photo) {
+        return gallery.add(id, photo);
+    }
+
+    @DeleteMapping("/facilities/{id}/gallery/{photoId}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteGalleryPhoto(@PathVariable Long id, @PathVariable Long photoId) {
+        gallery.delete(id, photoId);
+    }
+
+    /** The dashboard: today's numbers, a daily series, the top facilities and the busiest hours over the last `days` (7 to 90, default 14). */
+    @GetMapping("/analytics")
+    public AnalyticsResponse analytics(@RequestParam(defaultValue = "14") int days) {
+        return analytics.dashboard(days);
     }
 
     // ---- booking purposes (what a booking is for, and the longest booking for each)

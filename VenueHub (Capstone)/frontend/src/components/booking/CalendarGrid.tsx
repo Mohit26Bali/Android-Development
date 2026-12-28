@@ -12,6 +12,7 @@
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import { Icon } from "@/components/common/Icon";
+import { PressScale } from "@/components/motion/PressScale";
 import { colors, pressedBackground, radius, ripple, space, TOUCH_MIN, type } from "@/theme";
 import { addMonths, monthKeyOf, monthTitle, monthWeeks } from "@/utils/calendar";
 import { formatDay } from "@/utils/time";
@@ -62,22 +63,25 @@ export function CalendarGrid({ month, selected, min, max, today, onSelect, onMon
             const isSelected = key === selected;
             const isToday = key === today;
             return (
-              <Pressable
+              <PressScale
                 key={key}
+                scaleTo={0.88}
+                feel="select"
+                wrapperStyle={styles.cell}
                 accessibilityRole="button"
                 accessibilityState={{ disabled: !allowed, selected: isSelected }}
                 accessibilityLabel={`${formatDay(key)}${isToday ? ", today" : ""}${isSelected ? ", selected" : ""}${allowed ? "" : ", not available"}`}
                 disabled={!allowed}
                 onPress={() => onSelect(key)}
                 android_ripple={ripple}
-                style={styles.cell}
+                style={styles.fillCell}
               >
                 {({ pressed }) => (
                   <View style={[styles.day, isToday && styles.today, isSelected && styles.chosen, pressed && !isSelected && styles.pressed]}>
                     <Text style={[styles.number, !allowed && styles.muted, isSelected && styles.onChosen]}>{Number(key.slice(8))}</Text>
                   </View>
                 )}
-              </Pressable>
+              </PressScale>
             );
           })}
         </View>
@@ -95,6 +99,7 @@ const styles = StyleSheet.create({
   title: { ...type.heading, color: colors.text },
   row: { flexDirection: "row" },
   head: { flex: 1, textAlign: "center", ...type.caption, color: colors.textMuted, paddingVertical: space[1] },
+  fillCell: { height: TOUCH_MIN, alignItems: "center", justifyContent: "center" },
   cell: { flex: 1, height: TOUCH_MIN, alignItems: "center", justifyContent: "center" },
   day: { width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center", borderWidth: 2, borderColor: "transparent" },
   today: { borderColor: colors.primary },

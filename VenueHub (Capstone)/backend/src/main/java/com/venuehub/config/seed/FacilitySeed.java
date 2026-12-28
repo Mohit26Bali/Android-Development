@@ -15,6 +15,7 @@ import com.venuehub.entity.Facility;
 import com.venuehub.entity.FacilityType;
 import com.venuehub.repository.FacilityRepository;
 import com.venuehub.service.FacilityPhotoService;
+import com.venuehub.service.GalleryService;
 
 /**
  * The demo facilities, made only when there are none.
@@ -63,11 +64,13 @@ class FacilitySeed {
 
     private final FacilityRepository facilities;
     private final FacilityPhotoService photos;
+    private final GalleryService gallery;
     private final String set;
 
-    FacilitySeed(FacilityRepository facilities, FacilityPhotoService photos, @Value("${app.seed.facility-set:showcase}") String set) {
+    FacilitySeed(FacilityRepository facilities, FacilityPhotoService photos, GalleryService gallery, @Value("${app.seed.facility-set:showcase}") String set) {
         this.facilities = facilities;
         this.photos = photos;
+        this.gallery = gallery;
         this.set = set;
     }
 
@@ -84,6 +87,16 @@ class FacilitySeed {
                 photos.store(saved.getId(), in.readAllBytes());
             } catch (IOException | RuntimeException e) {
                 log.warn("No demo photo for {}: {}", s.name(), e.getMessage()); // the app then shows the drawing for its type
+            }
+            // Some facilities also have extra gallery pictures: <slug>-2.jpg, <slug>-3.jpg
+            for (int n = 2; n <= 3; n++) {
+                ClassPathResource extra = new ClassPathResource("seed-photos/" + s.slug() + "-" + n + ".jpg");
+                if (!extra.exists()) continue;
+                try (InputStream in = extra.getInputStream()) {
+                    gallery.add(saved.getId(), in.readAllBytes());
+                } catch (IOException | RuntimeException e) {
+                    log.warn("No gallery photo {} for {}: {}", n, s.name(), e.getMessage());
+                }
             }
         }
     }

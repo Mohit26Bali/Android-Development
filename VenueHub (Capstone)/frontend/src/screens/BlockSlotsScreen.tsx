@@ -2,7 +2,7 @@
  * BlockSlotsScreen.tsx: the administrator's Block slots tab: close a facility for a period (layout only).
  *
  * Layer:   screen
- * Uses:    hooks (useBlocks, useBlockForm), components (ChoiceChips, BlockFormCard, BlockCard, EmptyState,
+ * Uses:    hooks (useBlocks, useBlockForm), components (FacilityPicker, BlockFormCard, BlockCard, EmptyState,
  *          RowSkeleton, StatusBanner, ScreenFrame)
  * Used by: app/(app)/(tabs)/blocks.tsx, the route "/blocks"
  * Why:     maintenance or a private event means a facility cannot be booked for a while. The administrator chooses the
@@ -13,7 +13,7 @@ import { RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native
 
 import { BlockCard } from "@/components/admin/BlockCard";
 import { BlockFormCard } from "@/components/admin/BlockFormCard";
-import { ChoiceChips } from "@/components/common/ChoiceChips";
+import { FacilityPicker } from "@/components/admin/FacilityPicker";
 import { EmptyState } from "@/components/common/EmptyState";
 import { ScreenFrame } from "@/components/common/ScreenFrame";
 import { StatusBanner } from "@/components/common/StatusBanner";
@@ -43,7 +43,7 @@ export function BlockSlotsScreen() {
         refreshControl={<RefreshControl refreshing={false} onRefresh={() => void data.reloadBlocks()} colors={[colors.primary]} tintColor={colors.primary} />}
       >
         <Text style={styles.title}>Block slots</Text>
-        <ChoiceChips options={data.facilities.map((f) => ({ key: f.id, label: f.name }))} selected={data.facilityId} onSelect={data.chooseFacility} />
+        <FacilityPicker facilities={data.facilities} selectedId={data.facilityId} onSelect={data.chooseFacility} />
         <BlockFormCard
           minDate={form.minDate}
           maxDate={form.maxDate}

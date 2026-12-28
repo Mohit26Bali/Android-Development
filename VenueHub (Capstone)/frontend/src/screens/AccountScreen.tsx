@@ -19,8 +19,10 @@ import { EmptyState } from "@/components/common/EmptyState";
 import { InfoRow } from "@/components/common/InfoRow";
 import { ScreenFrame } from "@/components/common/ScreenFrame";
 import { RowSkeleton } from "@/components/common/RowSkeleton";
+import { ActivityCard } from "@/components/account/ActivityCard";
 import { BiometricPasswordSheet } from "@/components/account/BiometricPasswordSheet";
 import { SwitchRow } from "@/components/common/SwitchRow";
+import { useMyActivity } from "@/hooks/useMyActivity";
 import { useBiometricSetting } from "@/hooks/useBiometricSetting";
 import { useProfile } from "@/hooks/useProfile";
 import { useAuth } from "@/store";
@@ -29,8 +31,9 @@ import { USAGE_OPTIONS } from "@/utils/usageOptions";
 
 export function AccountScreen() {
   const router = useRouter();
-  const { signOut } = useAuth();
+  const { session, signOut } = useAuth();
   const { data: profile, loading, error, reload } = useProfile();
+  const myActivity = useMyActivity(session?.role === "MEMBER");
   const biometric = useBiometricSetting(profile?.email ?? null);
 
   function renderDetails() {
@@ -67,6 +70,7 @@ export function AccountScreen() {
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <Text style={styles.title}>Account</Text>
         {renderDetails()}
+        <ActivityCard activity={myActivity.activity} />
         <Button label="Edit profile" onPress={() => router.push("/profile/edit")} />
         <Button label="Change password" variant="secondary" onPress={() => router.push("/profile/password")} />
         {biometric.available ? (

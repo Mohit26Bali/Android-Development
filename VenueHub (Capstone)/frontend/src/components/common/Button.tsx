@@ -8,7 +8,9 @@
  *          disabled while a request is in flight so a double tap cannot send twice, and a destructive
  *          variant outlined in red. One primary button per screen.
  */
-import { ActivityIndicator, Pressable, StyleSheet, Text } from "react-native";
+import { ActivityIndicator, StyleSheet, Text } from "react-native";
+
+import { PressScale } from "@/components/motion/PressScale";
 
 import { colors, radius, TOUCH_MIN, type } from "@/theme";
 
@@ -38,7 +40,9 @@ function look(variant: Variant, pressed: boolean) {
 export function Button({ label, onPress, variant = "primary", loading = false, disabled = false }: ButtonProps) {
   const inactive = disabled || loading;
   return (
-    <Pressable
+    <PressScale
+      scaleTo={0.96}
+      feel="light"
       accessibilityRole="button"
       accessibilityState={{ disabled: inactive, busy: loading }}
       disabled={inactive}
@@ -55,7 +59,7 @@ export function Button({ label, onPress, variant = "primary", loading = false, d
           <Text style={[styles.label, { color: look(variant, pressed).text }]}>{label}</Text>
         )
       }
-    </Pressable>
+    </PressScale>
   );
 }
 

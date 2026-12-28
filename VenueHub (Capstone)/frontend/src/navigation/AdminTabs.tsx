@@ -19,6 +19,7 @@ export function AdminTabs() {
   const insets = useSafeAreaInsets();
   return (
     <Tabs screenOptions={tabScreenOptions(insets.bottom)}>
+      <Tabs.Screen name="dashboard" options={{ title: "Dashboard", tabBarIcon: ({ color, focused }) => <TabIcon name="chart-column" color={color} focused={focused} /> }} />
       <Tabs.Screen name="reservations" options={{ title: "Reservations", tabBarIcon: ({ color, focused }) => <TabIcon name="calendar-days" color={color} focused={focused} /> }} />
       <Tabs.Screen name="blocks" options={{ title: "Block slots", tabBarIcon: ({ color, focused }) => <TabIcon name="ban" color={color} focused={focused} /> }} />
       <Tabs.Screen name="manage" options={{ title: "Facilities", tabBarIcon: ({ color, focused }) => <TabIcon name="house" color={color} focused={focused} /> }} />

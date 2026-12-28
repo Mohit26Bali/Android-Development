@@ -10,6 +10,9 @@
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import { Icon } from "@/components/common/Icon";
+import { BrandGradient } from "@/components/motion/BrandGradient";
+import { FadeInUp } from "@/components/motion/FadeInUp";
+import { Wiggle } from "@/components/motion/Wiggle";
 import { colors, radius, space, TOUCH_MIN, type } from "@/theme";
 
 interface Props {
@@ -26,22 +29,29 @@ export function greeting(hour: number): string {
 export function WelcomeBanner({ name, hour, unread, onBell }: Props) {
   const first = name.trim().split(/\s+/)[0] || "there";
   return (
-    <View style={styles.banner}>
+    <FadeInUp>
+      <BrandGradient style={styles.banner} drift>
+        <View style={styles.inner}>
       <View style={styles.text}>
         <Text style={styles.hello}>{greeting(hour)},</Text>
         <Text style={styles.name} numberOfLines={1}>{first}</Text>
         <Text style={styles.sub}>Pick a place, then a time.</Text>
       </View>
       <Pressable accessibilityRole="button" accessibilityLabel={unread ? "Notifications, unread" : "Notifications"} onPress={onBell} style={styles.bell} hitSlop={8}>
-        <Icon name="bell" size={24} color={colors.onSecondary} />
+        <Wiggle active={unread}>
+          <Icon name="bell" size={24} color={colors.onSecondary} />
+        </Wiggle>
         {unread ? <View style={styles.dot} /> : null}
       </Pressable>
-    </View>
+        </View>
+      </BrandGradient>
+    </FadeInUp>
   );
 }
 
 const styles = StyleSheet.create({
-  banner: { flexDirection: "row", alignItems: "center", gap: space[3], backgroundColor: colors.secondary, borderRadius: radius.lg, padding: space[4] },
+  banner: { borderRadius: radius.lg, padding: space[4] },
+  inner: { flexDirection: "row", alignItems: "center", gap: space[3] },
   text: { flex: 1, gap: 2 },
   hello: { ...type.body, color: colors.highlight },
   name: { ...type.display, color: colors.onSecondary },

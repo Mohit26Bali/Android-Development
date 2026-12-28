@@ -7,7 +7,9 @@
  * Why:     Chip is only a label. This one is tappable, and the chosen option is solid petrol and announced as
  *          "selected", so the choice is never shown by colour alone. It scrolls sideways when the options do not fit.
  */
-import { Pressable, ScrollView, StyleSheet, Text } from "react-native";
+import { ScrollView, StyleSheet, Text } from "react-native";
+
+import { PressScale } from "@/components/motion/PressScale";
 
 import { colors, pressedBackground, radius, ripple, space, TOUCH_MIN, type } from "@/theme";
 
@@ -23,8 +25,10 @@ export function ChoiceChips<K extends string | number>({ options, selected, onSe
       {options.map((option) => {
         const active = option.key === selected;
         return (
-          <Pressable
+          <PressScale
             key={option.key}
+            scaleTo={0.94}
+            feel="select"
             accessibilityRole="button"
             accessibilityState={{ selected: active }}
             onPress={() => onSelect(option.key)}
@@ -32,7 +36,7 @@ export function ChoiceChips<K extends string | number>({ options, selected, onSe
             style={({ pressed }) => [styles.chip, active && styles.active, pressed && !active && styles.pressed]}
           >
             <Text style={[styles.label, active && styles.onActive]}>{option.label}</Text>
-          </Pressable>
+          </PressScale>
         );
       })}
     </ScrollView>

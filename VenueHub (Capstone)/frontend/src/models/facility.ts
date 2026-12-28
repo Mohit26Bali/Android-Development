@@ -49,3 +49,11 @@ export interface Facility {
   /** The full address of the photo, or null (then the illustration for the type is shown). */
   photoUri: string | null;
 }
+
+/** One picture in a facility's gallery. The main photo comes first with cover true; extras have an id the administrator can delete. */
+export interface GalleryPhoto {
+  id: number | null;
+  /** The full address of the picture. */
+  uri: string;
+  cover: boolean;
+}

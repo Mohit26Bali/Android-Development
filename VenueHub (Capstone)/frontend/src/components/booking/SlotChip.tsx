@@ -9,8 +9,9 @@
  *          only these two states exist for now; "Yours", "Taken" and "Closed" would need the API to send a status
  *          for every slot.
  */
-import { Pressable, StyleSheet, Text } from "react-native";
+import { StyleSheet, Text } from "react-native";
 
+import { PressScale } from "@/components/motion/PressScale";
 import { colors, pressedBackground, radius, ripple, type } from "@/theme";
 
 interface SlotChipProps {
@@ -21,7 +22,10 @@ interface SlotChipProps {
 
 export function SlotChip({ time, selected, onPress }: SlotChipProps) {
   return (
-    <Pressable
+    <PressScale
+      scaleTo={0.94}
+      feel="select"
+      wrapperStyle={styles.wrap}
       accessibilityRole="button"
       accessibilityState={{ selected }}
       accessibilityLabel={`${time}, ${selected ? "selected" : "free"}`}
@@ -31,12 +35,13 @@ export function SlotChip({ time, selected, onPress }: SlotChipProps) {
     >
       <Text style={[styles.time, selected && styles.onSelected]}>{time}</Text>
       <Text style={[styles.state, selected && styles.onSelected]}>{selected ? "Selected" : "Free"}</Text>
-    </Pressable>
+    </PressScale>
   );
 }
 
 const styles = StyleSheet.create({
-  chip: { width: "31.5%", height: 56, borderRadius: radius.sm, borderWidth: 1, borderColor: colors.borderControl, backgroundColor: colors.surface, alignItems: "center", justifyContent: "center" },
+  wrap: { width: "31.5%" },
+  chip: { width: "100%", height: 56, borderRadius: radius.sm, borderWidth: 1, borderColor: colors.borderControl, backgroundColor: colors.surface, alignItems: "center", justifyContent: "center" },
   pressed: { backgroundColor: pressedBackground },
   selected: { backgroundColor: colors.primary, borderColor: colors.primary },
   time: { ...type.time, color: colors.text },

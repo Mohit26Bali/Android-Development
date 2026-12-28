@@ -38,9 +38,12 @@ interface Props {
   onSearch: (text: string) => void;
   onType: (type: TypeFilter) => void;
   onSort: (sort: SortKey) => void;
+  /** The administrator's list has no "for you" order: its default is the order the server sends. */
+  adminOrder?: boolean;
 }
 
-export function FacilityFilters({ search, type: typeFilter, sort, onSearch, onType, onSort }: Props) {
+export function FacilityFilters({ search, type: typeFilter, sort, onSearch, onType, onSort, adminOrder = false }: Props) {
+  const sorts = adminOrder ? SORTS.map((s) => (s.key === "recommended" ? { ...s, label: "Newest first" } : s)) : SORTS;
   const [open, setOpen] = useState(false);
   const changed = sort !== "recommended";
 
@@ -52,7 +55,7 @@ export function FacilityFilters({ search, type: typeFilter, sort, onSearch, onTy
         </View>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={`Sort, now ${SORTS.find((s) => s.key === sort)?.label}`}
+          accessibilityLabel={`Sort, now ${sorts.find((s) => s.key === sort)?.label}`}
           onPress={() => setOpen(true)}
           android_ripple={ripple}
           style={({ pressed }) => [styles.sortButton, changed && styles.sortActive, pressed && styles.pressed]}
@@ -65,7 +68,7 @@ export function FacilityFilters({ search, type: typeFilter, sort, onSearch, onTy
       <BottomSheet visible={open} onClose={() => setOpen(false)}>
         <View style={styles.sheet}>
           <Text style={styles.sheetTitle}>Sort by</Text>
-          {SORTS.map((option) => {
+          {sorts.map((option) => {
             const active = option.key === sort;
             return (
               <Pressable

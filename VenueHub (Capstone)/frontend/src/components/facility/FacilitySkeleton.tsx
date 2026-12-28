@@ -9,18 +9,19 @@
  */
 import { StyleSheet, View } from "react-native";
 
+import { Shimmer } from "@/components/motion/Shimmer";
 import { colors, radius, space } from "@/theme";
 
 export function FacilitySkeleton() {
   return (
-    <View style={styles.card} accessibilityLabel="Loading" accessibilityRole="progressbar">
+    <Shimmer style={styles.card} label="Loading">
       <View style={styles.image} />
       <View style={styles.body}>
         <View style={[styles.line, { width: "60%" }]} />
         <View style={[styles.line, { width: "85%", height: 12 }]} />
         <View style={[styles.line, { width: "25%", height: 18 }]} />
       </View>
-    </View>
+    </Shimmer>
   );
 }
 

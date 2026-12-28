@@ -8,24 +8,28 @@
  *          capacity. The whole card is the touch target, with a border and no shadow. "For you" marks facilities that match
  *          what the member said they will use VenueHub for.
  */
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 
 import { Chip } from "@/components/common/Chip";
+import { PressScale } from "@/components/motion/PressScale";
 import { Facility } from "@/models/facility";
 import { colors, radius, space, type } from "@/theme";
 import { describeCapacity, facilityTypeLabel } from "@/utils/facilities";
 import { describePrice } from "@/utils/money";
+import { StarRating } from "@/components/review/StarRating";
 import { FacilityImage } from "./FacilityImage";
 
 interface FacilityCardProps {
   facility: Facility;
   suggested: boolean;
+  rating: { average: number; count: number } | null;
   onPress: () => void;
 }
 
-export function FacilityCard({ facility, suggested, onPress }: FacilityCardProps) {
+export function FacilityCard({ facility, suggested, rating, onPress }: FacilityCardProps) {
   return (
-    <Pressable
+    <PressScale
+      feel="light"
       accessibilityRole="button"
       accessibilityLabel={`${facility.name}, ${facilityTypeLabel(facility.type)}, ${facility.location}, ${describeCapacity(facility.capacity)}, ${describePrice(facility.pricePerHourPaise)}`}
       onPress={onPress}
@@ -42,12 +46,13 @@ export function FacilityCard({ facility, suggested, onPress }: FacilityCardProps
         <Text style={styles.meta}>
           {facility.location} · {describeCapacity(facility.capacity)}
         </Text>
+        {rating ? <StarRating rating={rating.average} count={rating.count} size={14} showNumber /> : null}
         <View style={styles.chips}>
           <Chip label={facilityTypeLabel(facility.type)} />
           {suggested ? <Chip label="For you" tone="primary" /> : null}
         </View>
       </View>
-    </Pressable>
+    </PressScale>
   );
 }
 

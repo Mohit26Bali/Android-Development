@@ -11,17 +11,18 @@
  */
 import { StyleSheet, View } from "react-native";
 
+import { Shimmer } from "@/components/motion/Shimmer";
 import { colors, radius, space } from "@/theme";
 
 export function RowSkeleton({ count = 3 }: { count?: number }) {
   return (
     <View style={styles.list} accessibilityLabel="Loading" accessibilityRole="progressbar">
       {Array.from({ length: count }, (_, i) => (
-        <View key={i} style={styles.row}>
+        <Shimmer key={i} style={styles.row}>
           <View style={[styles.line, { width: "55%" }]} />
           <View style={[styles.line, { width: "80%", height: 12 }]} />
           <View style={[styles.line, { width: "35%", height: 12 }]} />
-        </View>
+        </Shimmer>
       ))}
     </View>
   );
