@@ -2,46 +2,71 @@
 
 The mobile app for VenueHub: browse facilities, see free slots and book one, with the promise that **a confirmed slot belongs to one member**. Built with Expo (React Native), TypeScript and Expo Router. It talks to the [backend](../backend/README.md) over JSON and a login token.
 
-**Status:** sign-in, the three-step sign-up, the facility list and details, booking (a pop-up calendar, free slots, confirm sheet), My bookings with cancelling, and the Account tab are built. Editing and moving a booking, and the admin screens, come next.
+**Status:** all screens are built. **Members:** sign-in (with fingerprint), three-step sign-up, a welcome tour, facilities (search, type filter, sort), a facility page with a photo gallery, reviews and booking (pop-up calendar and time sheet), My bookings (pay, change, move, cancel), notifications, a profile with "Your activity", and the floating AI assistant. **Administrators:** a dashboard, all reservations, blocking slots, facilities with photo and gallery upload, a day view of slots, and booking purposes.
 
 ## Run it
 
-1. **Start the backend** (MySQL running, `DB_PASSWORD` set):
+You need Node 20 or newer, and either an Android phone with **Expo Go** or an Android emulator.
+
+1. **Start the backend** (MySQL running, `DB_PASSWORD` set; see the [backend README](../backend/README.md)):
    ```powershell
    cd ..\backend
    .\mvnw.cmd spring-boot:run
    ```
-   If the build complains about the Java version, use JDK 17: `$env:JAVA_HOME = "C:\Program Files\Java\jdk-17"`.
+   Wait for `Demo data ready`. If the build complains about the Java version, use JDK 17: `$env:JAVA_HOME = "C:\Program Files\Java\jdk-17"`.
 2. **Install the app's packages once:**
    ```powershell
    cd frontend
    npm install
    ```
-3. **Start the app.** The script sets the backend address for you:
-   ```powershell
-   .\scripts\start-emulator.ps1      # Android emulator (reaches your PC at 10.0.2.2)
-   .\scripts\start-phone.ps1         # a real phone with Expo Go (same Wi-Fi as the PC)
+3. **Tell the app where the backend is, then start it.** Create `frontend/.env.local` with one line (find your PC's Wi-Fi address with `ipconfig`; the phone and the PC must be on the same Wi-Fi, and Windows Firewall must allow port 8090):
    ```
-4. **Sign in** with a demo account (password `Demo@1234`). To show the accounts as quick-fill buttons, create `.env.local` containing `EXPO_PUBLIC_SHOW_DEMO_LOGINS=true` and restart.
+   EXPO_PUBLIC_API_URL=http://<your PC's Wi-Fi address>:8090
+   ```
+   On the Android emulator leave the file out: the app then uses `http://10.0.2.2:8090`, which is how the emulator reaches your PC. Then:
+   ```powershell
+   npx expo start --go --port 8085      # Expo Go: scan the QR code with the phone (or press a for the emulator)
+   ```
+   Use **`--go`** for Expo Go: the project includes `expo-dev-client`, and without `--go` Expo starts in development-app mode, which Expo Go cannot open ("cannot open this project").
+4. **Sign in** with a demo account (password `Demo@1234`). To show the accounts as quick-fill buttons, add `EXPO_PUBLIC_SHOW_DEMO_LOGINS=true` to `.env.local` and restart.
+
+### What works where
+
+| Feature | Expo Go | Development app |
+|---|---|---|
+| Everything on screen, fingerprint sign-in, payments with the demo provider, the hosted Razorpay page, the AI assistant | yes | yes |
+| Push notifications, Razorpay's own checkout screen | no | yes |
+
+### Build the development app (once, about 20 minutes)
+
+Needed only for push and the native Razorpay screen. You need a free Expo account and a Firebase project (an Android app with the package name `com.venuehub.app`).
+
+1. Put Firebase's `google-services.json` in `frontend/` (it is git-ignored) and upload it as an EAS file variable: `eas env:create development --name GOOGLE_SERVICES_JSON --type file --value ./google-services.json --visibility secret`.
+2. Upload Firebase's service-account key for push once: `eas credentials` then Android, Google Service Account, FCM V1. Keep that key file outside the project.
+3. `npm install -g eas-cli`, `eas login`, `eas init`, then `eas build --profile development --platform android`. Install the `.apk` on the phone.
+4. Start Metro **without** `--go` (`npx expo start --port 8085`) and open the VenueHub app.
+
+The accounts:
 
 | Account | Role |
 |---|---|
 | `mohit.bali@venuehub.com` | Admin |
 | `sachin.suryawanshi@venuehub.com`, `vinod@venuehub.com`, `sai.vivek@venuehub.com` | Member |
+| `rahul.bhat@venuehub.com` and nine more (see the [root README](../README.md#demo-accounts)) | Members with two months of bookings and reviews |
 | `guest@venuehub.com` | Member with no bookings or notifications, for showing empty screens |
 
 Useful commands:
 
 | Command | What it does |
 |---|---|
-| `npm test` | Unit tests for the pure functions: password and phone rules, form checks, token reading (no phone or backend needed) |
-| `npm run check` | Checks the layer rules, file sizes and header comments (needs only Node) |
+| `npm test` | Unit tests for the pure functions (password and phone rules, form checks, search and sort...). **Local only:** the `tests/` folder is not published, so this works only on the author's machine |
+| `npm run check` | Checks the layer rules, file sizes and header comments. **Local only:** it needs the unpublished `scripts/` folder |
 | `npm run typecheck` | TypeScript, strict mode |
-| `npm run icons` | Rebuilt the icon and drawing files from the design system's SVGs. The design system folder is no longer in the project (the generated `iconData.ts` and `illustrationData.ts` are the source now), so this command only works if you bring that folder back |
+| `npm run icons` (local only) | Rebuilt the icon and drawing files from the design system's SVGs. The design system folder is no longer in the project (the generated `iconData.ts` and `illustrationData.ts` are the source now), so this command only works if you bring that folder back |
 
 ## Architecture: layers
 
-Every screen follows the same path. Each layer only talks to the layer below it, and `npm run check` enforces it.
+Every screen follows the same path. Each layer only talks to the layer below it (the author enforces this with a local check script).
 
 ```
  app/ (routes)  ->  screens  ->  hooks  ->  services  ->  backend / phone storage
@@ -171,49 +196,40 @@ Slots are normally made by themselves: when a facility is created, and by `SlotT
 
 ```
 frontend/
-  app/                      route files, one line each
+  app/                      route files, one line each (the file name is the address)
     _layout.tsx               -> navigation/RootLayout
-    (auth)/login.tsx          -> screens/LoginScreen      (signed out)
-    (auth)/sign-up.tsx        -> screens/SignUpScreen     (step 1)
-    (onboarding)/contact.tsx  -> screens/ContactScreen    (step 2)
-    (onboarding)/interests.tsx-> screens/InterestsScreen  (step 3)
-    (app)/(tabs)/index.tsx    -> screens/FacilitiesScreen (Facilities tab, "/")
-    (app)/(tabs)/bookings.tsx -> screens/MyBookingsScreen (My bookings tab)
-    (app)/(tabs)/account.tsx  -> screens/AccountScreen    (Account tab)
-    (app)/facility/[id].tsx   -> screens/FacilityDetailScreen
+    (intro)/index.tsx         -> screens/IntroScreen       (welcome tour, once)
+    (auth)/                   login, sign-up (step 1)
+    (onboarding)/             contact (step 2), interests (step 3)
+    (app)/(tabs)/             index (Facilities), bookings, account, and for administrators dashboard, reservations, blocks, manage
+    (app)/facility/[id]       the facility page; booking/[id], notifications, profile/*, admin/* open on top of the tabs
   src/
-    theme/        colors, spacing, typography, fonts
-    models/       auth, profile, facility, booking, settings, health (types)
-    utils/        validators, password, phone, address, facilities, time, bookings, token, usageOptions, demoAccounts
-    services/     config, ApiError, api, authService, profileService, facilityService, bookingService, settingsService, healthService, sessionStorage
-    store/        AuthContext
-    hooks/        useAsyncData, useFacilities, useFacility, useAvailability, useBookingForm, useMyReservations,
-                  useCancelReservation, useSettings, useProfile, useLogin, useSignUp, useContactStep, useInterestsStep, useServerStatus
-    components/
-      common/     Button, TextField, TextLink, StepIndicator, ScreenContainer, ScreenFrame, Logo, Icon, Illustration,
-                  Shapes, Chip, InfoRow, BackButton, EmptyState, StatusBanner, StatusBadge, Stepper
-      auth/       DemoLogins, PasswordStrength, OptionCard
-      facility/   FacilityCard, FacilityImage, FacilitySkeleton
-      booking/    DateField, CalendarGrid, SlotChip, SlotGrid, BookingSheet, ReservationCard
-    screens/      LoginScreen, LockScreen, SignUpScreen, ContactScreen, InterestsScreen, FacilitiesScreen, FacilityDetailScreen, BookingSection, MyBookingsScreen, NotificationsScreen, AccountScreen
-    navigation/   RootLayout, AppStack, MemberTabs
-  assets/         fonts and images from the design system
-  tests/          unit tests for the pure functions
-  scripts/        start-phone.ps1, start-emulator.ps1, check-structure.js, make-icons.js
+    theme/        colors, spacing, typography, fonts, feedback
+    models/       auth, profile, facility, booking, review, analytics, chat, admin, notification, settings (types)
+    utils/        validators, password, phone, address, facilities (search and sort), time, calendar, bookings, money, token
+    services/     api (the only network code), one service per area, sessionStorage, biometric, push, razorpayNative
+    store/        AuthContext (who is signed in, locked, tour seen)
+    hooks/        one per screen or feature (useFacilities, useChat, useDashboard, useReviews...)
+    components/   common, motion (animation helpers), facility, booking, review, chat, dashboard, admin, account, intro
+    screens/      one per screen
+    navigation/   RootLayout, AppStack, RoleTabs, MemberTabs, AdminTabs, ChatLauncher
+  assets/         fonts (Manrope, Inter), images (icon, splash), brand (the doorway logo data), art (empty-state pictures)
 ```
 
 ## Settings
 
 | Setting | Meaning |
 |---|---|
-| `EXPO_PUBLIC_API_URL` | Where the backend is. The start scripts set it. Without it the app uses `http://10.0.2.2:8090` (the emulator) |
+| `EXPO_PUBLIC_API_URL` | Where the backend is (set it in `.env.local`). Without it the app uses `http://10.0.2.2:8090` (the emulator) |
 | `EXPO_PUBLIC_SHOW_DEMO_LOGINS` | `true` shows the demo accounts on the sign-in screen. Off by default |
+
+Files you create yourself and that are never committed: `.env.local` and `google-services.json`.
 
 Only names that start with `EXPO_PUBLIC_` are visible inside the app, so no secret belongs in them. `.env.local` and `google-services.json` are git-ignored.
 
 ## Design
 
-Colours, fonts and the logo come from the VenueHub branding kit: teal `#0E7C70` for actions (the kit's brighter `#20B8A5` is used for decoration only because white text on it fails contrast), navy `#142B3B` for anchors (sign-in band, price pills), amber for "yours", ivory `#F6F4EE` backgrounds. Headings are Manrope, body text is Inter (TTFs in `assets/fonts`). The doorway logo is an SVG (`Logo.tsx`); the app icon and splash are regenerated from it by `scripts/make-brand-assets.py`. Spacing and the six components come from the earlier design system: 48-point touch targets, a label above every field, and an error that is both a red border and a sentence. Dark mode comes after the must-have screens, as the design system says.
+Colours, fonts and the logo come from the VenueHub branding kit: teal `#0E7C70` for actions (the kit's brighter `#20B8A5` is used for decoration only because white text on it fails contrast), navy `#142B3B` for anchors (sign-in band, price pills), amber for "yours", ivory `#F6F4EE` backgrounds. Headings are Manrope, body text is Inter (TTFs in `assets/fonts`). The doorway logo is an SVG (`Logo.tsx`); the app icon and splash are regenerated from it by the author's local brand-asset script. Spacing and the six components come from the earlier design system: 48-point touch targets, a label above every field, and an error that is both a red border and a sentence. Dark mode comes after the must-have screens, as the design system says.
 
 ## The assistant (floating chat)
 

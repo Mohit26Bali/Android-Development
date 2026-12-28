@@ -28,10 +28,11 @@ The REST API behind VenueHub, an app for booking shared rooms, courts and halls 
 | Area | Features |
 | --- | --- |
 | Sign-up and login | Three-step sign-up (account, contact, interests) with a password strength checker. Login with JWT. Change password |
-| Facilities | List and details, opening hours, rules, type (court, room, hall), optional photo |
+| Facilities | List and details, opening hours, rules, type, price, a photo gallery (up to 8 extra pictures), reviews and ratings from members who have used the place |
 | Availability | The slots a member can book on a date: inside opening hours, not started, not blocked, not booked |
-| Booking | Book a slot with attendees and an optional note, see my bookings, change a booking, move it to another time, cancel before a cutoff |
-| Administration | Create, edit and switch off facilities, add photos, block periods, make slots, list reservations, cancel any booking |
+| Booking | Book one or more back-to-back hours with attendees, a purpose and a note; booking limits per week, month and year; pay (demo provider or Razorpay) while the slot is held; change, move or cancel before a cutoff |
+| Administration | Create, edit and switch off facilities, add photos and a gallery, block periods, make slots, list reservations, cancel any booking, manage booking purposes, and a dashboard (`/admin/analytics`) |
+| Assistant | A chat assistant for members (Groq): looks up their bookings, summarises reviews, finds free times and explains the rules. Read-only: it cannot book, cancel or pay |
 | Notifications | A message list per member, push token registration, push through Expo after a booking is confirmed or cancelled |
 
 ## Tech stack
@@ -43,6 +44,7 @@ The REST API behind VenueHub, an app for booking shared rooms, courts and halls 
 | Database | MySQL 8, schema created and updated by Hibernate (`ddl-auto=update`) |
 | Authentication | JWT (HS256, 1 hour), passwords hashed with BCrypt |
 | API documentation | springdoc OpenAPI, Swagger UI |
+| Payments and AI | Razorpay (test mode) behind a provider interface with a demo provider; Groq (`openai/gpt-oss-20b`) for the assistant, called only from the backend |
 | Build | Maven (the wrapper `mvnw` is included, no Maven install needed) |
 
 ## Prerequisites
@@ -76,6 +78,19 @@ To stop, press `Ctrl+C`.
 ## Configuration
 
 Everything is set through environment variables or `src/main/resources/application.properties`. Environment variables win. **No secret is stored in the repository.**
+
+**Where to put secrets.** Create `backend/config/application.properties` (it is git-ignored, and Spring Boot reads it automatically when you start the server from the `backend` folder). For example:
+
+```properties
+# the AI assistant (Groq)
+app.chat.groq-api-key=<your Groq key>
+# real payments through Razorpay TEST mode (the default is the demo provider, which needs nothing)
+app.payments.provider=razorpay
+app.payments.razorpay.key-id=rzp_test_...
+app.payments.razorpay.key-secret=...
+```
+
+Without a Groq key the assistant answers "not set up yet" and nothing else is affected. Without Razorpay keys the demo provider is used. The automated checks never read this file.
 
 ### Environment variables
 
@@ -117,24 +132,20 @@ Everything is set through environment variables or `src/main/resources/applicati
 
 With `SEED_DEMO_DATA=true` (the default):
 
-- **Once:** five accounts and the facilities are created (18 with photos by default; see `SEED_FACILITY_SET`). The photos are in `src/main/resources/seed-photos/`, free Pexels pictures credited in `LICENSES.md` there. Delete `backend\uploads` and drop the database to re-seed. All accounts use the demo password `Demo@1234`.
+- **Once:** the accounts, 18 facilities with photos (six courts, six halls, six rooms; see `SEED_FACILITY_SET`), the booking purposes, sample reviews, and two months of history are created. The photos are in `src/main/resources/seed-photos/` (free Pexels pictures credited in `LICENSES.md` there; six facilities also have two gallery pictures). The first start takes about two minutes because of the history. To start again from scratch: stop the server, `DROP DATABASE venuehub;`, delete `backend\uploads`, start it.
 - **At every start:** slots are topped up for the whole booking window (`app.slot-days-ahead`, 60 days by default), so the demo never runs out of future slots.
+- **History (`SEED_HISTORY`, default true):** ten more members and about 200 bookings from 60 days ago to a week ahead (courts busy in the evening, halls at weekends, one in eight past bookings cancelled), made to OBEY the booking limits, plus reviews from members who have a finished booking. A fixed random seed makes it identical every time, so the dashboard shows the same numbers on every demo.
 
-| Name | Role | Email | Interests |
+| Name | Role | Email | Notes |
 | --- | --- | --- | --- |
-| Mohit Bali | Administrator | `mohit.bali@venuehub.com` | none |
-| Sachin Suryawanshi | Member | `sachin.suryawanshi@venuehub.com` | sports and fitness, meetings |
-| Vinod | Member | `vinod@venuehub.com` | events and parties |
-| Sai Vivek | Member | `sai.vivek@venuehub.com` | study or practice, classes and workshops (has two sample bookings) |
-| Demo Guest | Member | `guest@venuehub.com` | none. Never books, so the empty screens can always be shown |
+| Mohit Bali | Administrator | `mohit.bali@venuehub.com` | |
+| Sachin Suryawanshi | Member | `sachin.suryawanshi@venuehub.com` | no bookings |
+| Vinod | Member | `vinod@venuehub.com` | no bookings |
+| Sai Vivek | Member | `sai.vivek@venuehub.com` | two upcoming sample bookings |
+| Demo Guest | Member | `guest@venuehub.com` | always empty, so the empty screens can be shown |
+| Rahul Bhat, Harsh, Tarun Singh Yadav, Abhinandan Rai, Anurag Bharadwaj, Ambashish Kumar Sharma, Hardik Gupta, Mohit Yadav, Aryan Gupta, Hashit Gupta | Members | `rahul.bhat@`, `harsh@`, `tarun.yadav@`, `abhinandan.rai@`, `anurag.bharadwaj@`, `ambashish.sharma@`, `hardik.gupta@`, `mohit.yadav@`, `aryan.gupta@`, `hashit.gupta@` (all `@venuehub.com`) | two months of history |
 
-The accounts are the project team, plus a clean guest. Phone numbers and addresses are made up. Sai Vivek gets two sample bookings so the administrator's list is not empty; no other account has any.
-
-| Facility | Type | Capacity | Hours |
-| --- | --- | --- | --- |
-| Badminton Court 1 | court | 4 | 06:00 to 22:00 |
-| Meeting Room A | room | 8 | 09:00 to 18:00 |
-| Community Hall | hall | 60 | 08:00 to 21:00 |
+The addresses and phone numbers are made up. With `SEED_FACILITY_SET=basic` only the original three facilities are made (Badminton Court 1, Meeting Room A, Community Hall); the automated checks use that set.
 
 `Demo@1234` is a documented demo credential, not a secret. Set `SEED_DEMO_DATA=false` for any real use.
 
@@ -201,6 +212,10 @@ All paths start with `/api/v1`. Every endpoint, with request and response exampl
 | `GET /notifications`, `/notifications/unread-count`, `PATCH /notifications/{id}/read` | Signed in | My messages |
 | `GET, POST /admin/facilities`, `PUT /admin/facilities/{id}` | Admin | Manage facilities |
 | `POST /admin/facilities/{id}/photo` | Admin | Upload a facility photo |
+| `POST /admin/facilities/{id}/gallery`, `DELETE /admin/facilities/{id}/gallery/{photoId}` | Admin | Add (up to 8) or delete an extra gallery picture |
+| `GET /admin/analytics?days=14` | Admin | The dashboard numbers |
+| `GET /reservations/me/stats` | Member | My own activity (bookings, hours, spent, favourite) |
+| `POST /chat` | Member | Ask the assistant (needs a Groq key) |
 | `POST, GET /admin/facility-blocks`, `DELETE /admin/facility-blocks/{id}` | Admin | Block, list and remove blocks |
 | `POST /admin/slots` | Admin | Make slots for a day, or for `days` days in a row |
 | `GET /admin/reservations` | Admin | All reservations, paged |
@@ -247,19 +262,21 @@ This is checked by sending 20 simultaneous requests for one slot: exactly one su
 
 ## Data model
 
-Nine tables, created automatically. The tables are described below.
+Fourteen tables, created automatically (`ddl-auto=update`).
 
 | Table | Holds |
 | --- | --- |
-| `users` | Accounts: name, email, password hash, role, phone, address, whether sign-up is finished |
-| `user_interests` | What each member will use VenueHub for (one row per choice) |
-| `facilities` | Rooms, courts and halls: type, capacity, rules, opening hours, active flag |
-| `facility_photos` | Which picture file belongs to which facility (the picture itself is a file on disk) |
-| `facility_slots` | Bookable time windows, in UTC, unique per facility and start time |
+| `users`, `user_interests` | Accounts (name, email, password hash, role, phone, address, whether sign-up is finished) and what each member will use VenueHub for |
+| `facilities` | Rooms, courts and halls: type, capacity, price per hour in paise, longest booking, rules, opening hours, active flag |
+| `facility_photos`, `facility_gallery` | The main photo and the up to 8 extra pictures of a facility (the pictures are files on disk) |
+| `facility_slots` | Bookable one-hour windows in UTC, unique per facility and start time |
 | `facility_blocks` | Periods when a facility cannot be booked |
-| `reservations` | Bookings: slot, member, status, attendees, note |
-| `device_tokens` | Phones that receive push notifications |
-| `notifications` | Messages kept for each user |
+| `reservations` | Bookings: member, facility, start and end, status, attendees, note, purpose, amount |
+| `reservation_slots` | The hours of a booking, with a unique key that makes double booking impossible |
+| `booking_purposes` | What a booking can be for, each with its own longest booking |
+| `payments` | One row per attempt to pay: provider, order, amount, status |
+| `reviews` | One rating (1 to 5) and comment per member per facility |
+| `device_tokens`, `notifications` | Phones that receive push, and the notices kept for each user |
 
 Facility photos are saved in `uploads/photos` (change with `VENUEHUB_PHOTO_DIR`). That folder is not in git. If you reset the database, delete it too.
 
@@ -281,6 +298,9 @@ Every error has the same shape, with a plain sentence the app can show as it is:
 | 404 | Not found, or not yours |
 | 409 | A business rule stopped it (slot taken, past the cutoff, booking limit...) |
 | 413 | Photo larger than 5 MB |
+| 429 | Too many assistant questions, or the AI service is busy |
+| 502 | The AI service failed (a plain sentence is returned) |
+| 503 | The assistant has no key configured |
 
 ## Project layout
 
@@ -289,12 +309,14 @@ backend/
   pom.xml                     dependencies and Java version
   mvnw, mvnw.cmd, .mvn/       Maven wrapper
   api-tests/                  live API checks and how to run them
+  config/application.properties  YOUR secrets (Groq key, Razorpay test keys); git-ignored, you create it
   src/main/resources/
     application.properties    settings (no secrets)
   src/main/java/com/venuehub/
     VenueHubApplication.java  starts the app
     controller/               HTTP only: read the request, call one service
-    service/                  the rules: booking, availability, sign-up, admin, notifications, photos
+    service/                  the rules: booking, availability, limits, payments, reviews, gallery, analytics, the assistant (ChatService, ChatTools, GroqClient), admin, notifications, photos
+    payment/                  the payment providers (demo and Razorpay) behind one interface
     repository/               database queries
     entity/                   tables and enums
     dto/request, dto/response what goes in and out of the API
@@ -316,7 +338,17 @@ cd backend\api-tests
 .\run-checks.ps1 -Test cutoff-check -Cutoff 100    # the cancellation cutoff
 ```
 
-Last result: 136 of 136 checks pass, plus the cutoff check, the booking-limit check (run once each for a week, month and year limit) the multi-hour check (33 checks: lengths, overlaps, moving, cancelling, blocks, a race of two overlapping bookings, choosing a new time over the booking's own hours, editing details) the purpose check (26 checks), the payment check (42 checks, demo provider), the Razorpay-logic check (21 checks, made-up keys) and the admin-forms check (18 checks) the slots check (23 checks: the day view, making slots, the automatic top-up) and the profile check (18 checks: name, contact, interests, password). The checks cover sign-up, booking, concurrency, cancelling, rescheduling, photos, notifications and the admin tools.
+Last results: the main run is **135 of 135**. The separate checks: cutoff, booking limits (week, month and year), multi-hour (33), purposes (26), payments with the demo provider (42), Razorpay logic with made-up keys (21), admin forms (18), slots (23), profile (18), reviews (29), gallery (19), showcase data (13), analytics with the seeded history (34), and the assistant (34, with a scripted stand-in for the AI, so no key and no quota; plus 2 for the no-key case).
+
+```powershell
+.\run-checks.ps1 -Test reviews-check
+.\run-checks.ps1 -Test gallery-check
+.\run-checks.ps1 -Test analytics-check -Showcase     # the history is only seeded with -Showcase
+.\run-checks.ps1 -Test chat-check
+.\run-checks.ps1 -Test chat-smoke -Showcase          # a few REAL questions to Groq (reads your key file, never prints it); read the answers by eye
+```
+
+The runner makes the server read only the packaged settings, so your local `config/application.properties` (real keys) is never used by a test.
 
 ## Troubleshooting
 

@@ -22,4 +22,12 @@ $ist=[TimeZoneInfo]::ConvertTimeBySystemTimeZoneId([DateTime]::UtcNow,"India Sta
 $any=@($f | Where-Object { $_.name -eq "Mini Auditorium" })[0]
 Say (@((Call GET "/facilities/$($any.id)/availability?date=$d" $null $sai).j).Count -ge 10) "a new facility already has slots for the booking window (Mini Auditorium on $d)"
 Say (@((Call GET "/reservations/me" $null $sai).j).Count -eq 2) "Sai Vivek's two sample bookings were made"
+$g=@("Badminton Court 1","Community Hall","Banquet Hall","Meeting Room A","Dance Studio","Futsal Turf")
+$short=@(); foreach($n in $g){ $x=@($f | Where-Object { $_.name -eq $n })[0]; $l=@((Call GET "/facilities/$($x.id)/gallery" $null $sai).j); if($l.Count -ne 3 -or $l[0].cover -ne $true){ $short+=$n } }
+Say ($short.Count -eq 0) "six facilities have a 3-picture gallery (main photo + 2 extras)" ($short -join ", ")
+$x=@($f | Where-Object { $_.name -eq "Badminton Court 1" })[0]; $l=@((Call GET "/facilities/$($x.id)/gallery" $null $sai).j)
+$r=Invoke-WebRequest -Uri ("http://localhost:8098"+$l[2].url) -UseBasicParsing
+Say ($r.StatusCode -eq 200 -and $r.Headers["Content-Type"] -like "image/jpeg*" -and $r.RawContentLength -gt 30000) "an extra gallery picture downloads as a real JPEG without a login"
+$rv=(Call GET "/facilities/ratings" $null $sai).j
+Say (@($rv).Count -ge 8) "sample reviews exist for several facilities ($(@($rv).Count) have ratings)"
 "---- showcase: $script:pass passed, $script:fail failed"

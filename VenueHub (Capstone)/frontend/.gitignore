@@ -24,3 +24,7 @@ google-services.json
 
 expo-env.d.ts
 # @end expo-cli
+
+# Kept on the developer's machine only: helper scripts and unit tests are not published
+/scripts/
+/tests/
