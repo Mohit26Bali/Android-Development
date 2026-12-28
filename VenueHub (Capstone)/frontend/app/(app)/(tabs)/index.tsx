@@ -1,7 +1,7 @@
 /**
- * Route: "/" (the Facilities tab, the first screen after signing in).
+ * Route: "/" (the Facilities tab, and where the app opens).
  *
  * Layer:   route
- * Links:   shows screens/FacilitiesScreen
+ * Links:   shows navigation/HomeRoute: the facility list for a member, a redirect to Reservations for an administrator.
  */
-export { FacilitiesScreen as default } from "@/screens";
+export { HomeRoute as default } from "@/navigation";

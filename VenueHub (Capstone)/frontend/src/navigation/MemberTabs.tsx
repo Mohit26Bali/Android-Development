@@ -1,55 +1,29 @@
 /**
- * MemberTabs.tsx: the bottom tab bar for the signed-in app.
+ * MemberTabs.tsx: the bottom tab bar for a member: Facilities, My bookings, Account.
  *
  * Layer:   navigation
- * Uses:    expo-router's <Tabs>, components/common/Icon, theme
- * Used by: app/(app)/(tabs)/_layout.tsx
- * Why:     the design system's tab bar is always labelled, with an icon above each word, and the active tab is
- *          petrol with a 3px bar on top. Tabs so far: Facilities and Account. My bookings joins them with the
- *          booking screens, and an administrator gets their own set (Reservations, Block slots, Account).
+ * Uses:    expo-router's <Tabs>, TabIcon, tabStyle
+ * Used by: RoleTabs
+ * Why:     all tab screens live in one folder, so the administrator's two (reservations, blocks) are hidden here with
+ *          `href: null`. Hiding is for convenience only; the backend refuses a member who calls an admin address.
  */
 import { Tabs } from "expo-router";
-import { ColorValue, StyleSheet, View } from "react-native";
 
-import { Icon } from "@/components/common/Icon";
-import { IconName } from "@/components/common/iconData";
-import { colors, type } from "@/theme";
+import { TabIcon } from "./TabIcon";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-// The icon with the active marker above it.
-function TabIcon({ name, color, focused }: { name: IconName; color: ColorValue; focused: boolean }) {
-  return (
-    <View style={styles.iconBox}>
-      {focused ? <View style={styles.marker} /> : null}
-      <Icon name={name} size={24} color={color} />
-    </View>
-  );
-}
+import { tabScreenOptions } from "./tabStyle";
 
 export function MemberTabs() {
+  const insets = useSafeAreaInsets();
   return (
-    <Tabs
-      screenOptions={{
-        headerShown: false,
-        tabBarActiveTintColor: colors.primary,
-        tabBarInactiveTintColor: colors.textMuted,
-        tabBarLabelStyle: { ...type.nav },
-        tabBarStyle: { backgroundColor: colors.surface, borderTopColor: colors.border, height: 68, paddingTop: 8 },
-      }}
-    >
-      <Tabs.Screen
-        name="index"
-        options={{ title: "Facilities", tabBarIcon: ({ color, focused }) => <TabIcon name="house" color={color} focused={focused} /> }}
-      />
-      <Tabs.Screen
-        name="account"
-        options={{ title: "Account", tabBarIcon: ({ color, focused }) => <TabIcon name="users" color={color} focused={focused} /> }}
-      />
+    <Tabs screenOptions={tabScreenOptions(insets.bottom)}>
+      <Tabs.Screen name="index" options={{ title: "Facilities", tabBarIcon: ({ color, focused }) => <TabIcon name="house" color={color} focused={focused} /> }} />
+      <Tabs.Screen name="bookings" options={{ title: "My bookings", tabBarIcon: ({ color, focused }) => <TabIcon name="calendar-check" color={color} focused={focused} /> }} />
+      <Tabs.Screen name="account" options={{ title: "Account", tabBarIcon: ({ color, focused }) => <TabIcon name="user" color={color} focused={focused} /> }} />
+      <Tabs.Screen name="reservations" options={{ href: null }} />
+      <Tabs.Screen name="blocks" options={{ href: null }} />
+      <Tabs.Screen name="manage" options={{ href: null }} />
     </Tabs>
   );
 }
-
-const styles = StyleSheet.create({
-  iconBox: { alignItems: "center" },
-  // A 3px bar above the active icon, as the design system asks.
-  marker: { position: "absolute", top: -9, width: 32, height: 3, borderRadius: 2, backgroundColor: colors.primary },
-});

@@ -5,7 +5,7 @@
  * Uses:    config.ts (address, prefix, timeout), ApiError.ts (how failures are reported)
  * Used by: every other service (authService, healthService, and later facility and booking services)
  * Why:     one function means one set of rules everywhere: the base address, the login token header,
- *          JSON in and out, a timeout, and every failure turned into an ApiError with a readable message.
+ *          JSON in and out (or raw bytes for a photo upload), a timeout, and every failure turned into an ApiError with a readable message.
  *          Screens and hooks never call `fetch` themselves.
  */
 import { ApiError } from "./ApiError";
@@ -38,7 +38,10 @@ interface ErrorBody {
  * Calls the backend and returns the answer as type T.
  * `path` starts after the version prefix, e.g. "/auth/login". Throws an ApiError on any failure.
  */
-export async function request<T>(method: Method, path: string, body?: unknown, timeoutMs: number = REQUEST_TIMEOUT_MS): Promise<T> {
+// Raw bytes (a photo upload) are sent as they are, with the type the caller names. Everything else is JSON.
+const isBytes = (body: unknown): body is Uint8Array => body instanceof Uint8Array;
+
+export async function request<T>(method: Method, path: string, body?: unknown, timeoutMs: number = REQUEST_TIMEOUT_MS, bytesType?: string): Promise<T> {
   // AbortController lets us cancel the call if the server does not answer in time.
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -49,10 +52,10 @@ export async function request<T>(method: Method, path: string, body?: unknown, t
       headers: {
         Accept: "application/json",
         // The backend refuses a body without this header (415), so it is sent only with a body.
-        ...(body !== undefined ? { "Content-Type": "application/json" } : {}),
+        ...(body !== undefined ? { "Content-Type": isBytes(body) ? (bytesType ?? "application/octet-stream") : "application/json" } : {}),
         ...(authToken ? { Authorization: `Bearer ${authToken}` } : {}),
       },
-      body: body === undefined ? undefined : JSON.stringify(body),
+      body: (body === undefined ? undefined : isBytes(body) ? body : JSON.stringify(body)) as BodyInit | undefined, // Expo's fetch also accepts bytes; the type lists omit it
       signal: controller.signal,
     });
 
@@ -61,9 +64,11 @@ export async function request<T>(method: Method, path: string, body?: unknown, t
     const data = text ? parseJson(text) : null;
 
     if (!response.ok) {
-      // A 401 while we hold a token means the login expired. (A wrong password at sign-in is also 401, but then there is no token yet.)
-      if (response.status === 401 && authToken) onUnauthorized?.();
       const errorBody = (data ?? {}) as ErrorBody;
+      // A 401 while we hold a token means the login expired. Two kinds of 401 are NOT that: a wrong password at sign-in (there
+      // is no token yet), and a wrong CURRENT password while changing it. The second comes with a field error (the server names
+      // the field), whereas an expired login has none. Signing someone out for mistyping a password would be wrong.
+      if (response.status === 401 && authToken && Object.keys(errorBody.fieldErrors ?? {}).length === 0) onUnauthorized?.();
       throw new ApiError(response.status, errorBody.message ?? fallbackMessage(response.status), errorBody.fieldErrors ?? {});
     }
     return data as T;
@@ -73,7 +78,7 @@ export async function request<T>(method: Method, path: string, body?: unknown, t
     if (error instanceof Error && error.name === "AbortError") {
       throw new ApiError(0, "The server took too long to answer. Please try again.");
     }
-    throw new ApiError(0, "Cannot reach the server. Check that the backend is running and the phone is on the same Wi-Fi.");
+    throw new ApiError(0, "We could not reach VenueHub. Check your internet connection and try again.");
   } finally {
     clearTimeout(timer); // always stop the timer, even after an error
   }

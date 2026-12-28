@@ -81,7 +81,8 @@ Check "booking a blocked slot -> 409" ((Call POST "/reservations" @{slotId=$bs.i
 $bk=Call POST "/admin/facility-blocks" @{facilityId=$fid;startAt=$slots[0].startAt;endAt=$slots[0].endAt;reason="Private"} $ta; Check "block over a confirmed booking -> 409" ($bk.s -eq 409)
 Check "member cannot block -> 403" ((Call POST "/admin/facility-blocks" @{facilityId=$fid;startAt=$bs.startAt;endAt=$bs.endAt;reason="x"} $t1).s -eq 403)
 Check "block with end before start -> 400" ((Call POST "/admin/facility-blocks" @{facilityId=$fid;startAt=$bs.endAt;endAt=$bs.startAt;reason="x"} $ta).s -eq 400)
-$far=(Get-Date).AddDays(40).ToString("yyyy-MM-dd"); $cs=Call POST "/admin/slots" @{facilityId=$fid;date=$far} $ta; Check "admin creates slots for a date" ($cs.s -eq 201 -and $cs.j.created -gt 0)
+$windowDays=[int](Call GET "/settings" $null $t1).j.slotDaysAhead; $far=(Get-Date).AddDays($windowDays+10).ToString("yyyy-MM-dd"); # a day beyond the booking window, so it has no slots yet
+ $cs=Call POST "/admin/slots" @{facilityId=$fid;date=$far} $ta; Check "admin creates slots for a date" ($cs.s -eq 201 -and $cs.j.created -gt 0)
 Check "making slots twice creates none" ((Call POST "/admin/slots" @{facilityId=$fid;date=$far} $ta).j.created -eq 0)
 
 # profile
@@ -217,5 +218,18 @@ Check "facility without a photo -> 404" ((Call GET "/facilities/$fid/photo").s -
 Check "member list shows the photoUrl" ((@((Call GET "/facilities" $null $t1).j) | Where-Object {$_.id -eq $nfid}).photoUrl -like "*/photo")
 Check "admin switches off a facility with no bookings" ((Call PUT "/admin/facilities/$nfid" ($body.Clone()+@{active=$false}) $ta).j.active -eq $false)
 Check "switched-off facility is not listed for members" (-not (@((Call GET "/facilities" $null $t1).j) | Where-Object {$_.id -eq $nfid}))
+
+
+# ======================= settings (the booking rules the app shows)
+Check "settings: needs a login" ((Call GET "/settings").s -eq 401)
+$st=Call GET "/settings" $null $t1; Check "settings: the booking rules" ($st.s -eq 200 -and $st.j.timezone -eq "Asia/Kolkata" -and $st.j.cancellationCutoffHours -eq 2 -and $st.j.slotMinutes -eq 60 -and $st.j.maxActiveBookings -eq 5)
+
+# ======================= booking limits (default settings: month 8, year 60, week off)
+Check "usage: needs a login" ((Call GET "/reservations/usage").s -eq 401)
+Check "usage: an administrator is refused (members only)" ((Call GET "/reservations/usage" $null $ta).s -eq 403)
+$us=Call GET "/reservations/usage" $null $t1
+$um=@($us.j | Where-Object { $_.period -eq "MONTH" })[0]; $uy=@($us.j | Where-Object { $_.period -eq "YEAR" })[0]
+Check "usage: month 8 and year 60 are shown, the switched-off week is not" ($us.s -eq 200 -and $um.limit -eq 8 -and $uy.limit -eq 60 -and -not ($us.j | Where-Object { $_.period -eq "WEEK" }))
+Check "usage: the label names the month in words" ($um.label -match "^[A-Z][a-z]+ 20\d\d$")
 
 "---- $($script:pass) passed, $($script:fail) failed"

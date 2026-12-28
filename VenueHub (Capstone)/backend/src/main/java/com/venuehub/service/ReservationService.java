@@ -19,11 +19,13 @@ import com.venuehub.dto.request.ReserveRequest;
 import com.venuehub.dto.request.UpdateReservationRequest;
 import com.venuehub.dto.response.ReservationResponse;
 import com.venuehub.entity.AppUser;
+import com.venuehub.entity.BookingPurpose;
 import com.venuehub.entity.Facility;
 import com.venuehub.entity.FacilitySlot;
 import com.venuehub.entity.Reservation;
 import com.venuehub.entity.ReservationStatus;
 import com.venuehub.exception.FieldProblemException;
+import com.venuehub.payment.PaymentProperties;
 import com.venuehub.repository.AppUserRepository;
 import com.venuehub.repository.FacilityBlockRepository;
 import com.venuehub.repository.FacilityRepository;
@@ -31,9 +33,13 @@ import com.venuehub.repository.FacilitySlotRepository;
 import com.venuehub.repository.ReservationRepository;
 
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.LockModeType;
 
 @Service
 public class ReservationService {
+
+    // The statuses that HOLD slots (and count against the member's limits): confirmed, or waiting for payment
+    private static final List<ReservationStatus> HOLDING = List.of(ReservationStatus.CONFIRMED, ReservationStatus.PENDING_PAYMENT);
 
     private static final String TAKEN = "That slot was just taken. Pick another time.";
 
@@ -45,11 +51,22 @@ public class ReservationService {
     private final BookingProperties rules;
     private final EntityManager entityManager;
     private final ApplicationEventPublisher events;
+    private final BookingLimitService limits;
+    private final SlotRunService runs;
+    private final PurposeService purposes;
+    private final PaymentService payments;
+    private final PaymentProperties paymentSettings;
 
     public ReservationService(ReservationRepository reservations, FacilitySlotRepository slots,
                               FacilityRepository facilities, FacilityBlockRepository blocks,
                               AppUserRepository users, BookingProperties rules, EntityManager entityManager,
-                              ApplicationEventPublisher events) {
+                              ApplicationEventPublisher events, BookingLimitService limits, SlotRunService runs,
+                              PurposeService purposes, PaymentService payments, PaymentProperties paymentSettings) {
+        this.payments = payments;
+        this.paymentSettings = paymentSettings;
+        this.purposes = purposes;
+        this.limits = limits;
+        this.runs = runs;
         this.reservations = reservations;
         this.slots = slots;
         this.facilities = facilities;
@@ -61,32 +78,45 @@ public class ReservationService {
     }
 
     /**
-     * Books a slot for the member. The facility row is locked first, so two requests for the same
-     * facility run one after the other: the second one finds the slot taken and gets 409.
-     * The unique active_slot_id column is the backstop if anything ever slips past the check.
+     * Books one or more back-to-back hours for the member, starting at the given slot. The facility row is locked
+     * first, so two requests for the same facility run one after the other: the second one finds a slot taken and
+     * gets 409. Either every hour is booked or none is. The unique active_slot_id on each held hour is the backstop
+     * if anything ever slips past the check.
      */
     @Transactional
     public ReservationResponse reserve(ReserveRequest request, Long memberId) {
-        FacilitySlot slot = slots.findById(request.slotId())
+        FacilitySlot first = slots.findById(request.slotId())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Slot not found"));
-        Facility facility = facilities.findByIdForUpdate(slot.getFacility().getId())
+        Facility facility = facilities.findByIdForUpdate(first.getFacility().getId())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Facility not found"));
 
+        int hours = request.hours() == null ? 1 : request.hours();
+        BookingPurpose purpose = purposes.requireUsable(facility, request.purposeId());
+        runs.requireAllowed(facility, hours, purpose);
         int attendees = request.attendees() == null ? 1 : request.attendees();
         checkCapacity(facility, attendees);
-        requireBookable(facility, slot);
-        long upcoming = reservations.countByMemberIdAndStatusAndSlotStartAtAfter(memberId, ReservationStatus.CONFIRMED, Instant.now());
+        List<FacilitySlot> run = runs.consecutive(facility, first, hours);
+        for (FacilitySlot slot : run) requireBookable(facility, slot, null);
+
+        long upcoming = reservations.countByMemberIdAndStatusInAndStartAtAfter(memberId, HOLDING, Instant.now());
         if (upcoming >= rules.maxActiveBookings()) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "You already have " + rules.maxActiveBookings()
                     + " upcoming bookings. Cancel one to book another.");
         }
+        limits.check(memberId, first.getStartAt(), null); // weekly, monthly and yearly limits (one booking, however long)
 
         AppUser member = users.findById(memberId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Account not found"));
         try {
-            Reservation saved = reservations.saveAndFlush(new Reservation(slot, member, attendees, cleanNote(request.note())));
-            events.publishEvent(new UserNotice(memberId, "Booking confirmed",
-                    facility.getName() + ", " + when(slot) + ". Your slot is held."));
+            // A priced booking holds its slots while the member pays; a free one (or payments switched off) is confirmed now.
+            long amount = facility.getPricePerHourPaise() * hours;
+            Instant payBy = paymentSettings.enabled() && amount > 0 ? Instant.now().plusSeconds(paymentSettings.holdSeconds()) : null;
+            Reservation saved = reservations.saveAndFlush(
+                    new Reservation(facility, member, run, attendees, cleanNote(request.note()), purpose, amount, payBy));
+            if (payBy == null) {
+                events.publishEvent(new UserNotice(memberId, "Booking confirmed",
+                        facility.getName() + ", " + when(saved) + ". Your booking is held."));
+            }
             return toResponse(saved, false);
         } catch (DataIntegrityViolationException e) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, TAKEN);
@@ -95,7 +125,7 @@ public class ReservationService {
 
     @Transactional(readOnly = true)
     public List<ReservationResponse> mine(Long memberId) {
-        return reservations.findByMemberIdOrderBySlotStartAtDesc(memberId).stream()
+        return reservations.findByMemberIdOrderByStartAtDesc(memberId).stream()
                 .map(r -> toResponse(r, false)).toList();
     }
 
@@ -107,7 +137,7 @@ public class ReservationService {
     public ReservationResponse update(Long reservationId, Long memberId, UpdateReservationRequest request) {
         Reservation r = ownedAndLocked(reservationId, memberId);
         requireConfirmed(r);
-        if (!r.getSlot().getStartAt().isAfter(Instant.now())) {
+        if (!r.getStartAt().isAfter(Instant.now())) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "This booking has already started, so it can no longer be changed.");
         }
         int attendees = request.attendees() == null ? r.getAttendees() : request.attendees();
@@ -118,8 +148,9 @@ public class ReservationService {
     }
 
     /**
-     * Moves the member's booking to another slot at the same facility, in one locked step: the new slot is
-     * checked exactly like a new booking, and the old slot is freed only if the move succeeds.
+     * Moves the member's booking to another start time at the same facility, keeping its length, in one locked
+     * step: the new hours are checked exactly like a new booking (their own old hours do not count as taken),
+     * and the old hours are freed only if the move succeeds. The new start may overlap the old hours.
      * Allowed until the cancellation cutoff, like cancelling. To book somewhere else, cancel and book again.
      */
     @Transactional
@@ -132,24 +163,28 @@ public class ReservationService {
         }
         FacilitySlot target = slots.findById(request.newSlotId())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Slot not found"));
-        if (target.getId().equals(r.getSlot().getId())) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "That is your current slot. Pick a different time.");
+        if (target.getId().equals(r.getFirstSlotId())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "That is your current start time. Pick a different time.");
         }
         if (!target.getFacility().getId().equals(r.getFacility().getId())) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
                     "Choose a time at the same facility. To book somewhere else, cancel and book again.");
         }
-        requireBookable(r.getFacility(), target);
+        List<FacilitySlot> run = runs.consecutive(r.getFacility(), target, r.getHours().size());
+        for (FacilitySlot slot : run) requireBookable(r.getFacility(), slot, r.getId());
+        limits.check(memberId, target.getStartAt(), r.getId()); // the new date may fall in a fuller month
 
-        FacilitySlot old = r.getSlot();
-        r.moveTo(target);
+        String before = when(r);
+        r.releaseHours();
+        reservations.saveAndFlush(r); // frees the old hours first, so overlapping old and new hours cannot clash
+        r.moveTo(run);
         try {
             reservations.saveAndFlush(r);
         } catch (DataIntegrityViolationException e) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, TAKEN);
         }
         events.publishEvent(new UserNotice(memberId, "Booking moved",
-                r.getFacility().getName() + " moved from " + when(old) + " to " + when(target) + "."));
+                r.getFacility().getName() + " moved from " + before + " to " + when(r) + "."));
         return toResponse(r, false);
     }
 
@@ -160,16 +195,19 @@ public class ReservationService {
     @Transactional
     public ReservationResponse cancel(Long reservationId, Long memberId) {
         Reservation found = ownedAndLocked(reservationId, memberId);
-        if (found.getStatus() == ReservationStatus.CANCELLED) {
+        if (found.getStatus() == ReservationStatus.CANCELLED || found.getStatus() == ReservationStatus.EXPIRED) {
             return toResponse(found, false);
         }
-        if (!Instant.now().isBefore(cancelBy(found))) {
+        // An unpaid booking can be given up at any time (nothing was paid); a paid or free one until the cutoff.
+        if (found.getStatus() == ReservationStatus.CONFIRMED && !Instant.now().isBefore(cancelBy(found))) {
             throw new ResponseStatusException(HttpStatus.CONFLICT,
                     "Cancellation closed " + rules.cancellationCutoffHours() + " hours before the slot.");
         }
         found.cancel();
+        boolean refunded = payments.refundIfPaid(found); // if the provider refuses, this whole cancel is undone
         events.publishEvent(new UserNotice(memberId, "Booking cancelled",
-                found.getFacility().getName() + ", " + when(found.getSlot()) + " was cancelled. The slot is free again."));
+                found.getFacility().getName() + ", " + when(found) + " was cancelled."
+                        + (refunded ? " " + BookingText.rupees(found.getAmountPaise()) + " will be refunded." : " The slot is free again.")));
         return toResponse(found, false);
     }
 
@@ -179,19 +217,24 @@ public class ReservationService {
         Reservation found = reservations.findById(reservationId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Reservation not found"));
         lockAndRefresh(found);
-        if (found.getStatus() == ReservationStatus.CANCELLED) {
+        if (found.getStatus() == ReservationStatus.CANCELLED || found.getStatus() == ReservationStatus.EXPIRED) {
             return toResponse(found, true);
         }
         found.cancel();
+        boolean refunded = payments.refundIfPaid(found); // always a full refund when the venue cancels
         events.publishEvent(new UserNotice(found.getMember().getId(), "Booking cancelled by the administrator",
-                found.getFacility().getName() + ", " + when(found.getSlot()) + " was cancelled by the administrator."));
+                found.getFacility().getName() + ", " + when(found) + " was cancelled by the administrator."
+                        + (refunded ? " " + BookingText.rupees(found.getAmountPaise()) + " will be refunded." : "")));
         return toResponse(found, true);
     }
 
     // ---- shared checks
 
-    /** The slot must be usable right now: facility open, not started, not blocked, not already taken. */
-    private void requireBookable(Facility facility, FacilitySlot slot) {
+    /**
+     * The slot must be usable right now: facility open, not started, not blocked, not already taken.
+     * excludeReservationId is the booking being moved, whose own hours do not count as taken (null when booking).
+     */
+    private void requireBookable(Facility facility, FacilitySlot slot, Long excludeReservationId) {
         if (!facility.isActive() || !slot.isActive()
                 || !facility.isOpenFor(slot.getStartAt(), rules.slotMinutes(), rules.zone())) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "This facility is not open for booking at that time.");
@@ -202,7 +245,7 @@ public class ReservationService {
         if (!blocks.findOverlapping(facility.getId(), slot.getStartAt(), slot.getEndAt()).isEmpty()) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "That slot is not available. Pick another time.");
         }
-        if (reservations.existsBySlotIdAndStatus(slot.getId(), ReservationStatus.CONFIRMED)) {
+        if (reservations.countHolds(slot.getId(), excludeReservationId) > 0) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, TAKEN);
         }
     }
@@ -215,8 +258,11 @@ public class ReservationService {
     }
 
     private void requireConfirmed(Reservation r) {
-        if (r.getStatus() == ReservationStatus.CANCELLED) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "This booking was cancelled, so it can no longer be changed.");
+        if (r.getStatus() == ReservationStatus.PENDING_PAYMENT) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Pay for this booking first, then it can be changed.");
+        }
+        if (r.getStatus() != ReservationStatus.CONFIRMED) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "This booking is no longer active, so it can no longer be changed.");
         }
     }
 
@@ -232,7 +278,7 @@ public class ReservationService {
     // Same lock as booking and blocking, then read the reservation again now that we hold it
     private void lockAndRefresh(Reservation r) {
         facilities.findByIdForUpdate(r.getFacility().getId());
-        entityManager.refresh(r);
+        entityManager.refresh(r, LockModeType.PESSIMISTIC_WRITE); // a locking read: waits for a payment in progress, sees the latest state
     }
 
     private static String cleanNote(String note) {
@@ -241,15 +287,23 @@ public class ReservationService {
 
     /** The last moment a member can still cancel or move a booking. */
     private Instant cancelBy(Reservation r) {
-        return r.getSlot().getStartAt().minus(rules.cancellationCutoffHours(), ChronoUnit.HOURS);
+        return r.getStartAt().minus(rules.cancellationCutoffHours(), ChronoUnit.HOURS);
     }
 
-    private String when(FacilitySlot slot) {
-        return DateTimeFormatter.ofPattern("EEE d MMM, HH:mm", Locale.ENGLISH).format(slot.getStartAt().atZone(rules.zone()));
+    private String when(Reservation r) {
+        return BookingText.when(r, rules.zone());
+    }
+
+    /** One of the member's own bookings (used right after a payment, to show its new state). */
+    @Transactional(readOnly = true)
+    public ReservationResponse mineById(Long reservationId, Long memberId) {
+        return reservations.findById(reservationId).filter(r -> r.getMember().getId().equals(memberId))
+                .map(r -> toResponse(r, false))
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Reservation not found"));
     }
 
     ReservationResponse toResponse(Reservation r, boolean withMember) {
-        Instant cancelBy = r.getStatus() == ReservationStatus.CONFIRMED ? cancelBy(r) : null;
+        Instant cancelBy = r.getStatus() == ReservationStatus.CONFIRMED || r.getStatus() == ReservationStatus.PENDING_PAYMENT ? cancelBy(r) : null;
         return ReservationResponse.from(r, cancelBy, withMember);
     }
 }

@@ -9,7 +9,7 @@
  */
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
-import { colors, radius, space, type } from "@/theme";
+import { colors, pressedOpacity, radius, space, type } from "@/theme";
 import { Icon } from "./Icon";
 import { IconName } from "./iconData";
 
@@ -36,7 +36,7 @@ export function StatusBanner({ tone, message, actionLabel, onAction }: StatusBan
       <View style={styles.body}>
         <Text style={[styles.message, { color: foreground }]}>{message}</Text>
         {actionLabel && onAction ? (
-          <Pressable accessibilityRole="button" onPress={onAction} hitSlop={8}>
+          <Pressable accessibilityRole="button" onPress={onAction} hitSlop={8} style={({ pressed }) => pressed && { opacity: pressedOpacity }}>
             <Text style={[styles.action, { color: foreground }]}>{actionLabel}</Text>
           </Pressable>
         ) : null}

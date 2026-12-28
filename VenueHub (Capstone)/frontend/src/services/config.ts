@@ -19,3 +19,6 @@ export const REQUEST_TIMEOUT_MS = 15000;
 
 /** Show the demo accounts on the sign-in screen? Off unless explicitly switched on. */
 export const SHOW_DEMO_LOGINS: boolean = process.env.EXPO_PUBLIC_SHOW_DEMO_LOGINS === "true";
+
+// A photo upload may take a while on a slow connection, so it gets longer than an ordinary call.
+export const UPLOAD_TIMEOUT_MS = 45000;

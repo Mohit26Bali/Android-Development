@@ -26,6 +26,16 @@ export function saveContact(input: ContactInput): Promise<Profile> {
 }
 
 /** PUT /users/me/interests: step 3. An empty list means "skip", and it also finishes sign-up. */
+/** PUT /users/me/name: changes the name. (The email cannot be changed.) */
+export function saveName(name: string): Promise<Profile> {
+  return request<Profile>("PUT", "/users/me/name", { name: name.trim() });
+}
+
+/** PUT /users/me/password. A wrong current password is a 401 with a field error on currentPassword. */
+export async function changePassword(currentPassword: string, newPassword: string): Promise<void> {
+  await request<null>("PUT", "/users/me/password", { currentPassword, newPassword });
+}
+
 export function saveInterests(interests: UsageType[]): Promise<Profile> {
   return request<Profile>("PUT", "/users/me/interests", { interests });
 }

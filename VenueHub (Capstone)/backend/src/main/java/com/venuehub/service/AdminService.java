@@ -90,7 +90,7 @@ public class AdminService {
         return PageResponse.from(result.map(r -> reservationService.toResponse(r, true)));
     }
 
-    /** Makes the day's slots for a facility. Returns how many new ones were made. */
+    /** Makes slots for one day, or for several days in a row. Returns how many new ones were made. */
     @Transactional
     public int createSlots(CreateSlotsRequest request) {
         if (request.date().isBefore(LocalDate.now(rules.zone()))) {
@@ -98,6 +98,9 @@ public class AdminService {
         }
         Facility facility = facilities.findById(request.facilityId())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Facility not found"));
-        return slotGenerator.generate(facility, request.date());
+        int made = 0;
+        int days = request.days() == null ? 1 : request.days();
+        for (int i = 0; i < days; i++) made += slotGenerator.generate(facility, request.date().plusDays(i));
+        return made;
     }
 }

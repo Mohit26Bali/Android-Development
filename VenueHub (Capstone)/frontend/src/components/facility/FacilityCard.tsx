@@ -4,8 +4,8 @@
  * Layer:   component
  * Uses:    FacilityImage, Chip, utils/facilities (the words), theme
  * Used by: FacilitiesScreen
- * Why:     the design system's card: the picture at 3:2, the name, then location and capacity on one line. The
- *          whole card is the touch target, with a border and no shadow. "For you" marks facilities that match
+ * Why:     photo-led: the picture at 3:2 with the price as a pill on it, then the name and one line of place and
+ *          capacity. The whole card is the touch target, with a border and no shadow. "For you" marks facilities that match
  *          what the member said they will use VenueHub for.
  */
 import { Pressable, StyleSheet, Text, View } from "react-native";
@@ -14,6 +14,7 @@ import { Chip } from "@/components/common/Chip";
 import { Facility } from "@/models/facility";
 import { colors, radius, space, type } from "@/theme";
 import { describeCapacity, facilityTypeLabel } from "@/utils/facilities";
+import { describePrice } from "@/utils/money";
 import { FacilityImage } from "./FacilityImage";
 
 interface FacilityCardProps {
@@ -26,11 +27,16 @@ export function FacilityCard({ facility, suggested, onPress }: FacilityCardProps
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`${facility.name}, ${facilityTypeLabel(facility.type)}, ${facility.location}, ${describeCapacity(facility.capacity)}`}
+      accessibilityLabel={`${facility.name}, ${facilityTypeLabel(facility.type)}, ${facility.location}, ${describeCapacity(facility.capacity)}, ${describePrice(facility.pricePerHourPaise)}`}
       onPress={onPress}
       style={({ pressed }) => [styles.card, pressed && styles.pressed]}
     >
-      <FacilityImage name={facility.name} type={facility.type} photoUri={facility.photoUri} />
+      <View>
+        <FacilityImage name={facility.name} type={facility.type} photoUri={facility.photoUri} />
+        <View style={styles.price}>
+          <Text style={styles.priceText}>{describePrice(facility.pricePerHourPaise)}</Text>
+        </View>
+      </View>
       <View style={styles.body}>
         <Text style={styles.title}>{facility.name}</Text>
         <Text style={styles.meta}>
@@ -48,6 +54,8 @@ export function FacilityCard({ facility, suggested, onPress }: FacilityCardProps
 const styles = StyleSheet.create({
   card: { borderRadius: radius.lg, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface, overflow: "hidden" },
   pressed: { backgroundColor: colors.primaryTint },
+  price: { position: "absolute", right: space[3], bottom: space[3], backgroundColor: colors.secondary, borderRadius: radius.full, paddingHorizontal: space[3], paddingVertical: space[1] },
+  priceText: { ...type.label, color: colors.onSecondary },
   body: { padding: space[3], gap: space[1] },
   title: { ...type.subtitle, color: colors.text },
   meta: { ...type.bodySmall, color: colors.textMuted },

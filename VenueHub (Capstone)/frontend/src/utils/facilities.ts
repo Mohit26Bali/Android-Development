@@ -28,6 +28,11 @@ export function describeCapacity(capacity: number): string {
   return capacity === 1 ? "1 person" : `Up to ${capacity} people`;
 }
 
+/** "Up to 4 hours per booking", or "1 hour at a time". */
+export function describeLongest(maxHours: number): string {
+  return maxHours <= 1 ? "1 hour at a time" : `Up to ${maxHours} hours per booking`;
+}
+
 /** "06:00 to 22:00". */
 export function describeHours(opening: string, closing: string): string {
   return `${opening} to ${closing}`;
@@ -55,4 +60,24 @@ export function rankFacilities(facilities: Facility[], interests: UsageType[]): 
   return facilities
     .map((facility) => ({ facility, suggested: wanted.has(facility.type) }))
     .sort((a, b) => Number(b.suggested) - Number(a.suggested) || a.facility.name.localeCompare(b.facility.name));
+}
+
+export type SortKey = "recommended" | "priceLow" | "priceHigh" | "name";
+export type TypeFilter = FacilityType | "ALL";
+
+/** Search by name, place or description, narrow by type, then order. "recommended" keeps the "For you" order as given. */
+export function filterFacilities(items: RankedFacility[], search: string, type: TypeFilter, sort: SortKey): RankedFacility[] {
+  const words = search.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const kept = items.filter(({ facility: f }) => {
+    if (type !== "ALL" && f.type !== type) return false;
+    const text = `${f.name} ${f.location} ${f.description}`.toLowerCase();
+    return words.every((w) => text.includes(w));
+  });
+  if (sort === "recommended") return kept;
+  const by = {
+    priceLow: (a: RankedFacility, b: RankedFacility) => a.facility.pricePerHourPaise - b.facility.pricePerHourPaise,
+    priceHigh: (a: RankedFacility, b: RankedFacility) => b.facility.pricePerHourPaise - a.facility.pricePerHourPaise,
+    name: (a: RankedFacility, b: RankedFacility) => a.facility.name.localeCompare(b.facility.name),
+  }[sort];
+  return [...kept].sort(by);
 }

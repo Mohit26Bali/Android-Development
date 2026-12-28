@@ -2,7 +2,7 @@
  * AppStack.tsx: decides which screens exist, depending on who is signed in and how far sign-up got.
  *
  * Layer:   navigation
- * Uses:    store (the signed-in state), expo-router's <Stack.Protected>
+ * Uses:    store (the signed-in state), screens/LockScreen, expo-router's <Stack.Protected>
  * Used by: RootLayout.tsx
  * Why:     "protected routes": three groups of screens, and only ONE of them exists at a time:
  *            nobody signed in             -> (auth)        sign in, and sign-up step 1
@@ -15,13 +15,16 @@
  */
 import { Stack } from "expo-router";
 
+import { LockScreen } from "@/screens";
 import { useAuth } from "@/store";
 
 export function AppStack() {
-  const { session } = useAuth();
+  const { session, locked } = useAuth();
   const signedOut = session === null;
   const finishingSignUp = session !== null && !session.onboardingDone;
   const inApp = session !== null && session.onboardingDone;
+
+  if (locked) return <LockScreen />; // a saved login waits for the fingerprint; no other screen exists meanwhile
 
   return (
     <Stack screenOptions={{ headerShown: false }}>

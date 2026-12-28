@@ -48,6 +48,14 @@ public class Facility {
     @Column(nullable = false)
     private LocalTime closingTime;
 
+    // The longest single booking, in hours (a hall may allow more than a court). Slots are booked back to back.
+    @Column(nullable = false, columnDefinition = "int not null default 1")
+    private int maxHours = 1;
+
+    // Price of ONE hour, in whole paise (never decimals). 0 means free. A booking costs hours x this.
+    @Column(nullable = false, columnDefinition = "bigint not null default 0")
+    private long pricePerHourPaise;
+
     // True once an administrator has added a photo (the picture is a file, see FacilityPhotoService)
     @Column(nullable = false)
     private boolean hasPhoto;
@@ -59,12 +67,14 @@ public class Facility {
     }
 
     public Facility(String name, FacilityType type, String description, String location, int capacity, String rules,
-                    LocalTime openingTime, LocalTime closingTime) {
-        update(name, type, description, location, capacity, rules, openingTime, closingTime);
+                    LocalTime openingTime, LocalTime closingTime, int maxHours, long pricePerHourPaise) {
+        update(name, type, description, location, capacity, rules, openingTime, closingTime, maxHours, pricePerHourPaise);
     }
 
     public void update(String name, FacilityType type, String description, String location, int capacity,
-                       String rules, LocalTime openingTime, LocalTime closingTime) {
+                       String rules, LocalTime openingTime, LocalTime closingTime, int maxHours, long pricePerHourPaise) {
+        this.pricePerHourPaise = pricePerHourPaise;
+        this.maxHours = maxHours;
         this.name = name;
         this.type = type;
         this.description = description;
@@ -87,6 +97,8 @@ public class Facility {
     public String getDescription() { return description; }
     public String getLocation() { return location; }
     public int getCapacity() { return capacity; }
+    public int getMaxHours() { return maxHours; }
+    public long getPricePerHourPaise() { return pricePerHourPaise; }
     public String getRules() { return rules; }
     public LocalTime getOpeningTime() { return openingTime; }
     public LocalTime getClosingTime() { return closingTime; }

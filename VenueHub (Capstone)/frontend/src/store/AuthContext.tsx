@@ -14,6 +14,7 @@ import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, 
 
 import { Session } from "../models/auth";
 import { setAuthToken, setUnauthorizedHandler } from "../services/api";
+import { biometricEnabled } from "../services/biometricService";
 import { clearSession, loadSession, saveSession } from "../services/sessionStorage";
 
 interface AuthState {
@@ -25,6 +26,10 @@ interface AuthState {
   signIn: (session: Session) => Promise<void>;
   /** Changes part of the saved sign-in, for example onboardingDone once sign-up is finished. */
   updateSession: (patch: Partial<Session>) => Promise<void>;
+  /** True while a saved login waits for the fingerprint (only when the person turned that on). */
+  locked: boolean;
+  /** Called once the phone confirmed it is the owner. */
+  unlock: () => void;
   /** Forgets the sign-in everywhere. */
   signOut: () => Promise<void>;
 }
@@ -34,6 +39,8 @@ const AuthContext = createContext<AuthState | null>(null);
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
+  const [locked, setLocked] = useState(false);
+  const unlock = useCallback(() => setLocked(false), []);
   const sessionRef = useRef<Session | null>(null); // the latest session, readable inside callbacks
   useEffect(() => {
     sessionRef.current = session;
@@ -42,7 +49,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const signOut = useCallback(async () => {
     setAuthToken(null);
     setSession(null);
-    await clearSession();
+    setLocked(false);
+    await clearSession(); // the saved fingerprint login stays on purpose: it is what the sign-in screen offers next
   }, []);
 
   const signIn = useCallback(async (next: Session) => {
@@ -62,14 +70,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   // When the app starts: restore a saved login, if it is still valid.
   useEffect(() => {
     let active = true;
-    loadSession().then((saved) => {
+    (async () => {
+      const saved = await loadSession();
+      const protectedByPhone = saved ? await biometricEnabled() : false;
       if (!active) return;
       if (saved) {
         setAuthToken(saved.token);
         setSession(saved);
+        setLocked(protectedByPhone);
       }
       setLoading(false);
-    });
+    })();
     return () => {
       active = false;
     };
@@ -83,7 +94,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => setUnauthorizedHandler(null);
   }, [signOut]);
 
-  const value = useMemo(() => ({ session, loading, signIn, updateSession, signOut }), [session, loading, signIn, updateSession, signOut]);
+  const value = useMemo(() => ({ session, loading, locked, unlock, signIn, updateSession, signOut }), [session, loading, locked, unlock, signIn, updateSession, signOut]);
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 

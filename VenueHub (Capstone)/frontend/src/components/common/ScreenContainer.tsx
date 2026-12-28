@@ -12,12 +12,12 @@ import { ReactNode } from "react";
 import { KeyboardAvoidingView, ScrollView, StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-import { colors, space } from "@/theme";
+import { colors, KEYBOARD_BEHAVIOR, space } from "@/theme";
 
 export function ScreenContainer({ children }: { children: ReactNode }) {
   return (
     <SafeAreaView style={styles.safe}>
-      <KeyboardAvoidingView style={styles.flex} behavior="padding">
+      <KeyboardAvoidingView style={styles.flex} behavior={KEYBOARD_BEHAVIOR}>
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
           {children}
         </ScrollView>

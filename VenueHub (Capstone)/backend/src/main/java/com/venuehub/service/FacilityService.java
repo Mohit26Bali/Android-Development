@@ -52,10 +52,11 @@ public class FacilityService {
 
     /**
      * The slots a member can book on a date: inside opening hours, not started, not blocked and not
-     * already booked. Nothing here says who booked what.
+     * already booked. Nothing here says who booked what. forReservationId (optional) is the member's own booking that
+     * is about to be moved: its hours are then offered as free too.
      */
     @Transactional(readOnly = true)
-    public List<SlotResponse> availability(Long facilityId, LocalDate date) {
+    public List<SlotResponse> availability(Long facilityId, LocalDate date, Long forReservationId, Long memberId) {
         Facility facility = activeFacility(facilityId);
         if (date.isBefore(LocalDate.now(rules.zone()))) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Choose today or a later date");
@@ -64,7 +65,15 @@ public class FacilityService {
         Instant to = date.plusDays(1).atStartOfDay(rules.zone()).toInstant();
         Instant now = Instant.now();
 
-        Set<Long> booked = reservations.bookedSlotIds(facilityId, from, to);
+        Set<Long> booked = new java.util.HashSet<>(reservations.bookedSlotIds(facilityId, from, to));
+        // When a member is choosing a new time for THEIR OWN booking, that booking's own hours count as free (the server
+        // allows a move onto overlapping hours). Someone else's booking, or none, changes nothing and reveals nothing.
+        if (forReservationId != null && memberId != null) {
+            reservations.findById(forReservationId)
+                    .filter(r -> r.getMember().getId().equals(memberId) && r.getFacility().getId().equals(facilityId)
+                            && r.getStatus() == com.venuehub.entity.ReservationStatus.CONFIRMED)
+                    .ifPresent(r -> r.getHours().forEach(h -> booked.remove(h.getSlot().getId())));
+        }
         List<FacilityBlock> dayBlocks = blocks.findOverlapping(facilityId, from, to);
 
         return slots.findByFacilityIdAndActiveTrueAndStartAtGreaterThanEqualAndStartAtLessThanOrderByStartAt(

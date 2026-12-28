@@ -4,7 +4,7 @@ Book a shared room, court or hall in fixed time slots. **Your slot, held**: a co
 
 | Part | Folder | Status |
 |---|---|---|
-| Spring Boot REST API (MySQL, JWT) | [`backend/`](backend/README.md) | Done and tested (129 API checks pass) |
+| Spring Boot REST API (MySQL, JWT) | [`backend/`](backend/README.md) | Done and tested (136 API checks pass) |
 | Expo mobile app (React Native, TypeScript) | `frontend/` | Next |
 | Design system (colours, type, components, logo) | [`VenueHub design system/`](VenueHub%20design%20system/README.md) | Done |
 

@@ -14,7 +14,7 @@
 import { useState } from "react";
 import { Pressable, StyleSheet, Text, TextInput, TextInputProps, View } from "react-native";
 
-import { colors, radius, space, TOUCH_MIN, type } from "@/theme";
+import { colors, pressedOpacity, radius, space, TOUCH_MIN, type } from "@/theme";
 import { Icon } from "./Icon";
 
 interface TextFieldProps {
@@ -64,7 +64,7 @@ export function TextField({ label, value, onChangeText, error, secure = false, m
           placeholderTextColor={colors.textMuted}
         />
         {secure ? (
-          <Pressable accessibilityRole="button" accessibilityLabel={hidden ? "Show password" : "Hide password"} onPress={() => setHidden((h) => !h)} style={styles.toggle}>
+          <Pressable accessibilityRole="button" accessibilityLabel={hidden ? "Show password" : "Hide password"} onPress={() => setHidden((h) => !h)} style={({ pressed }) => [styles.toggle, pressed && { opacity: pressedOpacity }]}>
             <Text style={styles.toggleText}>{hidden ? "Show" : "Hide"}</Text>
           </Pressable>
         ) : null}

@@ -23,16 +23,21 @@ import org.springframework.web.bind.annotation.RestController;
 import com.venuehub.dto.request.BlockRequest;
 import com.venuehub.dto.request.CreateSlotsRequest;
 import com.venuehub.dto.request.FacilityRequest;
+import com.venuehub.dto.request.PurposeRequest;
+import com.venuehub.dto.response.AdminSlotResponse;
 import com.venuehub.dto.response.BlockResponse;
 import com.venuehub.dto.response.FacilityResponse;
 import com.venuehub.dto.response.PageResponse;
+import com.venuehub.dto.response.PurposeResponse;
 import com.venuehub.dto.response.ReservationResponse;
 import com.venuehub.entity.ReservationStatus;
 import com.venuehub.security.CurrentUser;
 import com.venuehub.service.AdminService;
+import com.venuehub.service.AdminSlotService;
 import com.venuehub.service.FacilityAdminService;
 import com.venuehub.service.FacilityPhotoService;
 import com.venuehub.service.FacilityService;
+import com.venuehub.service.PurposeService;
 import com.venuehub.service.ReservationService;
 
 import jakarta.validation.Valid;
@@ -47,9 +52,14 @@ public class AdminController {
     private final FacilityPhotoService photos;
     private final FacilityService facilities;
     private final ReservationService reservations;
+    private final PurposeService purposes;
+    private final AdminSlotService adminSlots;
 
     public AdminController(AdminService admin, FacilityAdminService facilityAdmin, FacilityPhotoService photos,
-                           FacilityService facilities, ReservationService reservations) {
+                           FacilityService facilities, ReservationService reservations, PurposeService purposes,
+                           AdminSlotService adminSlots) {
+        this.adminSlots = adminSlots;
+        this.purposes = purposes;
         this.admin = admin;
         this.facilityAdmin = facilityAdmin;
         this.photos = photos;
@@ -79,6 +89,30 @@ public class AdminController {
     public FacilityResponse addPhoto(@PathVariable Long id, @RequestBody byte[] photo) {
         photos.store(id, photo);
         return facilityAdmin.listAll().stream().filter(f -> f.id().equals(id)).findFirst().orElseThrow();
+    }
+
+    // ---- booking purposes (what a booking is for, and the longest booking for each)
+    @GetMapping("/purposes")
+    public List<PurposeResponse> allPurposes() {
+        return purposes.listAll();
+    }
+
+    @PostMapping("/purposes")
+    @ResponseStatus(HttpStatus.CREATED)
+    public PurposeResponse createPurpose(@Valid @RequestBody PurposeRequest request) {
+        return purposes.create(request);
+    }
+
+    @PutMapping("/purposes/{id}")
+    public PurposeResponse updatePurpose(@PathVariable Long id, @Valid @RequestBody PurposeRequest request) {
+        return purposes.update(id, request);
+    }
+
+    /** Every hour of a facility on one day, with who holds it or why it is blocked or closed. */
+    @GetMapping("/facilities/{id}/slots")
+    public List<AdminSlotResponse> slotsOfDay(@PathVariable Long id,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+        return adminSlots.day(id, date);
     }
 
     // ---- blocks and slots

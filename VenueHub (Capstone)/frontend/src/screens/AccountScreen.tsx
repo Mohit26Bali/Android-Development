@@ -5,29 +5,37 @@
  * Uses:    hooks/useProfile (loads the details), store (sign out), components, utils/usageOptions (the words for the
  *          interests)
  * Used by: app/(app)/(tabs)/account.tsx, the route "/account"
- * Why:     the details come fresh from the backend each time the tab opens. Editing (name, phone, address, password)
- *          is added to this screen later; Sign out lives here, where people expect it.
+ * Why:     the details come fresh from the backend each time the tab opens (and again when you come back from editing).
+ *          "Edit profile" changes name, phone, address and interests; "Change password" has its own screen. Sign out lives
+ *          here, where people expect it.
  */
+import { useRouter } from "expo-router";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 
 import { Button } from "@/components/common/Button";
+import { TextLink } from "@/components/common/TextLink";
 import { Chip } from "@/components/common/Chip";
 import { EmptyState } from "@/components/common/EmptyState";
 import { InfoRow } from "@/components/common/InfoRow";
 import { ScreenFrame } from "@/components/common/ScreenFrame";
-import { FacilitySkeleton } from "@/components/facility/FacilitySkeleton";
+import { RowSkeleton } from "@/components/common/RowSkeleton";
+import { BiometricPasswordSheet } from "@/components/account/BiometricPasswordSheet";
+import { SwitchRow } from "@/components/common/SwitchRow";
+import { useBiometricSetting } from "@/hooks/useBiometricSetting";
 import { useProfile } from "@/hooks/useProfile";
 import { useAuth } from "@/store";
 import { colors, radius, space, type } from "@/theme";
 import { USAGE_OPTIONS } from "@/utils/usageOptions";
 
 export function AccountScreen() {
+  const router = useRouter();
   const { signOut } = useAuth();
   const { data: profile, loading, error, reload } = useProfile();
+  const biometric = useBiometricSetting(profile?.email ?? null);
 
   function renderDetails() {
-    if (loading) return <FacilitySkeleton />;
-    if (error || !profile) return <EmptyState illustration="meeting-room" title="We could not load your details" message={error ?? "Please try again."} actionLabel="Try again" onAction={reload} />;
+    if (loading) return <RowSkeleton />;
+    if (error || !profile) return <EmptyState illustration="offline" title="We could not load your details" message={error ?? "Please try again."} actionLabel="Try again" onAction={reload} />;
     const interests = USAGE_OPTIONS.filter((option) => profile.interests.includes(option.type));
     return (
       <View style={styles.card}>
@@ -59,7 +67,13 @@ export function AccountScreen() {
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <Text style={styles.title}>Account</Text>
         {renderDetails()}
-        <Button label="Sign out" variant="secondary" onPress={signOut} />
+        <Button label="Edit profile" onPress={() => router.push("/profile/edit")} />
+        <Button label="Change password" variant="secondary" onPress={() => router.push("/profile/password")} />
+        {biometric.available ? (
+          <SwitchRow label="Sign in with fingerprint" description={biometric.enabled ? "Asked each time you open the app" : "Anyone who opens the app is signed in"} value={biometric.enabled} onChange={(on) => void biometric.change(on)} />
+        ) : null}
+        <BiometricPasswordSheet visible={biometric.asking} error={biometric.error} saving={biometric.saving} onConfirm={(p) => void biometric.confirm(p)} onClose={biometric.close} />
+        <TextLink label="Sign out" onPress={signOut} />
       </ScrollView>
     </ScreenFrame>
   );

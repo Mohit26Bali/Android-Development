@@ -8,12 +8,12 @@
  */
 import { Pressable, StyleSheet, View } from "react-native";
 
-import { colors, TOUCH_MIN } from "@/theme";
+import { colors, pressedOpacity, TOUCH_MIN } from "@/theme";
 import { Icon } from "./Icon";
 
 export function BackButton({ onPress }: { onPress: () => void }) {
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel="Back" onPress={onPress} style={styles.button} hitSlop={8}>
+    <Pressable accessibilityRole="button" accessibilityLabel="Back" onPress={onPress} style={({ pressed }) => [styles.button, pressed && { opacity: pressedOpacity }]} hitSlop={8}>
       <View style={styles.turned}>
         <Icon name="chevron-right" size={28} color={colors.text} />
       </View>

@@ -20,6 +20,10 @@ export interface FacilityResponse {
   description: string;
   location: string;
   capacity: number;
+  /** The longest single booking in hours (a hall may allow more than a court). */
+  maxHours: number;
+  /** The price of ONE hour in whole paise (0 = free). A booking costs hours times this. */
+  pricePerHourPaise: number;
   rules: string;
   /** "06:00" (24-hour, in the business timezone). */
   openingTime: string;
@@ -37,6 +41,8 @@ export interface Facility {
   description: string;
   location: string;
   capacity: number;
+  maxHours: number;
+  pricePerHourPaise: number;
   rules: string;
   openingTime: string;
   closingTime: string;

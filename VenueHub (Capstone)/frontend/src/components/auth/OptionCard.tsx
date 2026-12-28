@@ -11,7 +11,7 @@
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import { Icon } from "@/components/common/Icon";
-import { colors, radius, space, type } from "@/theme";
+import { colors, pressedBackground, radius, ripple, space, type } from "@/theme";
 
 interface OptionCardProps {
   title: string;
@@ -27,7 +27,8 @@ export function OptionCard({ title, hint, selected, onPress }: OptionCardProps) 
       accessibilityState={{ checked: selected }}
       accessibilityLabel={`${title}. ${hint}`}
       onPress={onPress}
-      style={[styles.card, selected && styles.selected]}
+      android_ripple={ripple}
+      style={({ pressed }) => [styles.card, selected && styles.selected, pressed && !selected && styles.pressed]}
     >
       <View style={styles.text}>
         <Text style={styles.title}>{title}</Text>
@@ -50,6 +51,7 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     backgroundColor: colors.surface,
   },
+  pressed: { backgroundColor: pressedBackground },
   selected: { borderWidth: 2, borderColor: colors.primary, backgroundColor: colors.primaryTint },
   text: { flex: 1, gap: 2 },
   title: { ...type.subtitle, color: colors.text },

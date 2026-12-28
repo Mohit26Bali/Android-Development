@@ -87,6 +87,7 @@ Everything is set through environment variables or `src/main/resources/applicati
 | `SERVER_PORT` | Port the API listens on | `8090` |
 | `VENUEHUB_JWT_SECRET` | Base64 signing key, at least 32 bytes. Without it a random key is made at startup, so tokens stop working after a restart | random |
 | `SEED_DEMO_DATA` | Create demo accounts, facilities and slots | `true` |
+| `SEED_FACILITY_SET` | `showcase` makes 18 facilities with photos (6 courts, 6 halls, 6 rooms); `basic` makes the original 3 without photos (used by the automated checks) | `showcase` |
 | `PUSH_ENABLED` | Send push notifications through Expo. `false` stops all sending | `true` |
 | `VENUEHUB_PHOTO_DIR` | Folder for facility photos | `uploads/photos` |
 
@@ -97,16 +98,24 @@ Everything is set through environment variables or `src/main/resources/applicati
 | `app.timezone` | The business timezone: what "a date" means | `Asia/Kolkata` |
 | `app.cancellation-cutoff-hours` | Members can cancel until this many hours before the slot starts | `2` |
 | `app.slot-minutes` | Length of a slot | `60` |
-| `app.slot-days-ahead` | How many days of slots are kept made in advance | `14` |
+| `app.slot-days-ahead` | How many days ahead members can book, and so how many days of slots are kept made. The app's calendar reads it from `GET /settings` (`slotDaysAhead`) | `60` |
 | `app.max-active-bookings` | Upcoming confirmed bookings one member may hold | `5` |
+| `app.slots.top-up-seconds` | How often `SlotTopUpJob` makes sure every active facility has slots for the next `slot-days-ahead` days | `3600` |
+| `app.payments.enabled` | `false` confirms every booking at once, whatever the price | `true` |
+| `app.payments.provider` | `demo` (no real money) or `razorpay` (needs `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` in the environment, never in a file) | `demo` |
+| `app.payments.hold-seconds` | How long an unpaid booking keeps its slots | `600` |
+| `app.payments.expiry-check-seconds` | How often unpaid holds that ran out are released | `30` |
+| `app.limits.per-week` | Confirmed bookings one member may hold per calendar week (Mon to Sun); `0` = no limit | `0` |
+| `app.limits.per-month` | The same, per calendar month | `8` |
+| `app.limits.per-year` | The same, per calendar year | `60` |
 | `app.jwt.expiration-ms` | Login token lifetime | `3600000` (1 hour) |
 
 ## Demo data and accounts
 
 With `SEED_DEMO_DATA=true` (the default):
 
-- **Once:** five accounts and three facilities are created. All accounts use the demo password `Demo@1234`.
-- **At every start:** slots are topped up for the next 14 days, so the demo never runs out of future slots.
+- **Once:** five accounts and the facilities are created (18 with photos by default; see `SEED_FACILITY_SET`). The photos are in `src/main/resources/seed-photos/`, free Pexels pictures credited in `LICENSES.md` there. Delete `backend\uploads` and drop the database to re-seed. All accounts use the demo password `Demo@1234`.
+- **At every start:** slots are topped up for the whole booking window (`app.slot-days-ahead`, 60 days by default), so the demo never runs out of future slots.
 
 | Name | Role | Email | Interests |
 | --- | --- | --- | --- |
@@ -147,7 +156,7 @@ $tomorrow   = (Get-Date).AddDays(1).ToString("yyyy-MM-dd")
 $slots      = Invoke-RestMethod -Uri "$base/facilities/$($facilities[0].id)/availability?date=$tomorrow" -Headers $h
 
 Invoke-RestMethod -Method Post -Uri "$base/reservations" -Headers $h -ContentType "application/json" `
-         -Body (@{ slotId = $slots[0].id; attendees = 2 } | ConvertTo-Json)
+         -Body (@{ slotId = $slots[0].id; hours = 2; attendees = 2 } | ConvertTo-Json)
 ```
 
 Run the last line twice with a second member's token to see the "slot just taken" answer (409).
@@ -166,11 +175,20 @@ All paths start with `/api/v1`. Every endpoint, with request and response exampl
 | `PUT /users/me/name` | Signed in | Change my name |
 | `PUT /users/me/interests` | Signed in | Sign-up step 3 (empty list skips) |
 | `PUT /users/me/password` | Signed in | Change password |
+| `GET /settings` | Signed in | The booking rules the app shows (cancellation cutoff, slot length, booking limit, timezone) |
 | `GET /facilities`, `/facilities/{id}` | Signed in | Facilities and details |
 | `GET /facilities/{id}/photo` | Public | The facility photo |
 | `GET /facilities/{id}/availability?date=` | Signed in | Bookable slots for a date |
-| `POST /reservations` | Member | Book a slot |
+| `POST /reservations` | Member | Book one or more back-to-back hours, starting at `slotId` (`hours` defaults to 1, at most the facility's `maxHours`; an optional `purposeId` can shorten that) |
+| `GET /admin/facilities/{id}/slots?date=` | Admin | Every hour of a facility on a day: FREE, BOOKED (who, which booking), BLOCKED (why), CLOSED or PAST |
+| `POST /reservations/{id}/pay` | Member | Opens (or reuses) the payment order of my unpaid booking |
+| `POST /reservations/{id}/demo-pay` | Member | Pays with the demo provider (404 when a real provider is on) |
+| `POST /payments/verify` | Public | The checkout page reports a payment; the provider's signature proves it |
+| `GET /pay/{orderId}` | Public | The Razorpay checkout page for one order (a web page, not JSON) |
+| `GET /facilities/{id}/purposes` | Signed in | What a booking here can be for, with the longest booking for each |
+| `GET/POST /admin/purposes`, `PUT /admin/purposes/{id}` | Admin | Manage booking purposes |
 | `GET /reservations/me` | Member | My reservations |
+| `GET /reservations/usage` | Member | How much of my weekly, monthly and yearly allowance is used |
 | `PATCH /reservations/{id}` | Member (owner) | Change attendees and note |
 | `PATCH /reservations/{id}/reschedule` | Member (owner) | Move to another slot at the same facility |
 | `PATCH /reservations/{id}/cancel` | Member (owner) | Cancel before the cutoff |
@@ -179,7 +197,7 @@ All paths start with `/api/v1`. Every endpoint, with request and response exampl
 | `GET, POST /admin/facilities`, `PUT /admin/facilities/{id}` | Admin | Manage facilities |
 | `POST /admin/facilities/{id}/photo` | Admin | Upload a facility photo |
 | `POST, GET /admin/facility-blocks`, `DELETE /admin/facility-blocks/{id}` | Admin | Block, list and remove blocks |
-| `POST /admin/slots` | Admin | Make a day's slots |
+| `POST /admin/slots` | Admin | Make slots for a day, or for `days` days in a row |
 | `GET /admin/reservations` | Admin | All reservations, paged |
 | `PATCH /admin/reservations/{id}/cancel` | Admin | Cancel any reservation |
 
@@ -206,7 +224,8 @@ Permissions are enforced on the server, in `SecurityConfig` (by role) and in the
 4. Members can cancel until the cutoff before the slot starts. Cancelling twice gives the same answer.
 5. A block never silently removes a confirmed booking: the administrator gets 409 instead.
 6. Attendees may not exceed the facility's capacity.
-7. A member can hold at most `app.max-active-bookings` upcoming bookings.
+6b. **Payments.** A facility has a price per hour (`pricePerHourPaise`, whole paise, 0 = free). A priced booking starts `PENDING_PAYMENT` and holds its slots for `app.payments.hold-seconds`; paying makes it `CONFIRMED`; if the time runs out `PaymentExpiryJob` releases the slots (`EXPIRED`). Unpaid holds count against the 5-upcoming cap and the limits. Cancelling a paid booking (member before the cutoff, or the administrator any time) refunds in full; if the provider refuses the refund the cancel is undone. Money is whole paise; the amount is copied into the booking, so a price change never alters it. Written in `PaymentService` with `DemoGateway` and `RazorpayGateway` behind `PaymentGateway`.
+7. A member can hold at most `app.max-active-bookings` upcoming bookings, and at most `app.limits.per-week` / `per-month` / `per-year` confirmed bookings in any calendar week, month or year (counted by the date of the slot in venue time; cancelling frees the allowance; a move is checked against the new date; `0` switches a limit off). Written in `BookingLimitService`.
 8. A facility with upcoming bookings cannot be switched off.
 9. Times are stored in UTC. "A date" means that day in the business timezone.
 10. The signed-in user comes from the token, never from an id sent by the app.
@@ -217,7 +236,7 @@ Permissions are enforced on the server, in `SecurityConfig` (by role) and in the
 Two layers, so that no mistake in the code can allow two bookings of one slot:
 
 1. **A row lock.** Booking, cancelling and blocking first lock the facility row (`SELECT ... FOR UPDATE`). Two requests for the same facility then run one after the other, and the second finds the slot taken and receives `409`.
-2. **A database rule.** `reservations.active_slot_id` is unique. It holds the slot id while the booking is CONFIRMED and is `NULL` after cancelling. MySQL allows many `NULL`s in a unique index, so cancelled bookings never block a slot, but two active ones are impossible.
+2. **A database rule.** `reservation_slots.active_slot_id` is unique. A booking is one `reservations` row plus one `reservation_slots` row for each hour it holds; that column holds the slot id while the booking is CONFIRMED and is `NULL` after cancelling or moving. MySQL allows many `NULL`s in a unique index, so released hours never block a slot, but two active holds on one slot are impossible.
 
 This is checked by sending 20 simultaneous requests for one slot: exactly one succeeds and nineteen get `409`.
 
@@ -292,7 +311,7 @@ cd backend\api-tests
 .\run-checks.ps1 -Test cutoff-check -Cutoff 100    # the cancellation cutoff
 ```
 
-Last result: 129 of 129 checks pass, plus the cutoff check. The checks cover sign-up, booking, concurrency, cancelling, rescheduling, photos, notifications and the admin tools.
+Last result: 136 of 136 checks pass, plus the cutoff check, the booking-limit check (run once each for a week, month and year limit) the multi-hour check (33 checks: lengths, overlaps, moving, cancelling, blocks, a race of two overlapping bookings, choosing a new time over the booking's own hours, editing details) the purpose check (26 checks), the payment check (42 checks, demo provider), the Razorpay-logic check (21 checks, made-up keys) and the admin-forms check (18 checks) the slots check (23 checks: the day view, making slots, the automatic top-up) and the profile check (18 checks: name, contact, interests, password). The checks cover sign-up, booking, concurrency, cancelling, rescheduling, photos, notifications and the admin tools.
 
 ## Troubleshooting
 
@@ -302,7 +321,7 @@ Last result: 129 of 129 checks pass, plus the cutoff check. The checks cover sig
 | `Access denied for user 'root'` or the server cannot connect | `DB_PASSWORD` is missing or wrong, or the terminal was opened before you set it. Set it again and open a **new** terminal. Make sure MySQL is running |
 | `Port 8090 was already in use` | Another program uses the port. Stop it, or start on another port: `$env:SERVER_PORT = "8091"` |
 | Every request returns 401 after a restart | No `VENUEHUB_JWT_SECRET` is set, so a new random key is made at each start and old tokens stop working. Log in again, or set the variable |
-| No slots are shown for a date | Slots exist for 14 days ahead by default. Make more with `POST /admin/slots`, or raise `app.slot-days-ahead` |
+| No slots are shown for a date | Slots exist for 60 days ahead by default and `SlotTopUpJob` keeps that window rolling every hour. Make slots by hand with `POST /admin/slots` (or the app's Slots screen), or raise `app.slot-days-ahead` |
 | A photo upload says it is not a photo | Only real JPEG, PNG or WebP files up to 5 MB are accepted. The file type is read from the file itself, not its name |
 | Push notifications do not arrive | Push needs a real phone with a development build and its own Firebase setup. The message is still saved and shows in `GET /notifications`. Set `PUSH_ENABLED=false` to turn sending off |
 | You want a clean slate | Stop the server, run `DROP DATABASE venuehub;` in MySQL, delete `backend\uploads`, and start again |

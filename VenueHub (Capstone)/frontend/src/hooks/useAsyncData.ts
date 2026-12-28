@@ -48,5 +48,11 @@ export function useAsyncData<T>(load: () => Promise<T>, deps: DependencyList) {
     };
   }, [run]);
 
-  return { data, loading, refreshing, error, reload: () => run("reload"), refresh: () => run("refresh") };
+  // These two MUST keep the same identity from one render to the next (they only change when `deps` change). Screens hand them to
+  // useFocusEffect / useEffect; if they were new functions every render, that effect would run again after every render, reload,
+  // render again, and loop forever ("Maximum update depth exceeded").
+  const reload = useCallback(() => run("reload"), [run]);
+  const refresh = useCallback(() => run("refresh"), [run]);
+
+  return { data, loading, refreshing, error, reload, refresh };
 }

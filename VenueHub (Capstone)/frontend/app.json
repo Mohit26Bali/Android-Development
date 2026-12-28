@@ -11,7 +11,7 @@
       "package": "com.venuehub.app",
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/android-icon-foreground.png",
-        "backgroundColor": "#0B5563"
+        "backgroundColor": "#142B3B"
       }
     },
     "web": {
@@ -24,8 +24,8 @@
         "expo-splash-screen",
         {
           "image": "./assets/images/splash-mark.png",
-          "imageWidth": 160,
-          "backgroundColor": "#F7F5F0"
+          "imageWidth": 180,
+          "backgroundColor": "#142B3B"
         }
       ]
     ],

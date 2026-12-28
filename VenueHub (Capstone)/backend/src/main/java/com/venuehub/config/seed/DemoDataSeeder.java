@@ -3,6 +3,7 @@ package com.venuehub.config.seed;
 import java.time.LocalDate;
 
 import org.springframework.beans.factory.annotation.Value;
+import org.slf4j.LoggerFactory;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -19,13 +20,15 @@ import com.venuehub.service.SlotGenerator;
 public class DemoDataSeeder {
 
     @Bean
-    ApplicationRunner seedDemoData(UserSeed users, FacilitySeed facilitySeed, ReservationSeed bookings,
+    ApplicationRunner seedDemoData(UserSeed users, FacilitySeed facilitySeed, PurposeSeed purposeSeed, ReservationSeed bookings,
                                    FacilityRepository facilities, SlotGenerator slots, BookingProperties rules,
                                    @Value("${app.seed.demo-data:true}") boolean demoData) {
         return args -> {
             if (!demoData) return;
+            long started = System.currentTimeMillis();
             users.run();
             facilitySeed.run();
+            purposeSeed.run();
             LocalDate today = LocalDate.now(rules.zone());
             facilities.findByActiveTrueOrderByName().forEach(f -> {
                 for (int day = 0; day < rules.slotDaysAhead(); day++) {
@@ -33,6 +36,8 @@ public class DemoDataSeeder {
                 }
             });
             bookings.run();
+            // The "Started ..." line is printed BEFORE this runner finishes, so this is the line to wait for.
+            LoggerFactory.getLogger(DemoDataSeeder.class).info("Demo data ready in {} ms", System.currentTimeMillis() - started);
         };
     }
 }

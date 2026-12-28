@@ -37,6 +37,11 @@ public class SecurityConfig {
                 .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
                 .requestMatchers("/error").permitAll()
 
+                // Payment: the checkout page (a plain browser tab) and its result call carry no login token; the provider's
+                // signature protects the result call (see PaymentService.verify)
+                .requestMatchers(HttpMethod.GET, "/pay/*").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/v1/payments/verify").permitAll()
+
                 // Facility photos are shown in image views, which cannot send the login token
                 .requestMatchers(HttpMethod.GET, "/api/v1/facilities/*/photo").permitAll()
 

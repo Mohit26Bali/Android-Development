@@ -4,6 +4,7 @@ import java.time.LocalTime;
 
 import com.venuehub.entity.FacilityType;
 
+import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -17,6 +18,8 @@ public record FacilityRequest(
         @NotBlank(message = "Location is required") @Size(max = 150, message = "Location is too long") String location,
         @Min(value = 1, message = "Capacity must be at least 1") int capacity,
         @NotBlank(message = "Rules are required") @Size(max = 500, message = "Rules are too long") String rules,
+        @Min(value = 1, message = "Longest booking must be at least 1 hour") @Max(value = 12, message = "Longest booking is at most 12 hours") Integer maxHours,
+        @Min(value = 0, message = "Price cannot be negative") @Max(value = 100_000_00, message = "Price per hour is too high") Long pricePerHourPaise,
         @NotNull(message = "Opening time is required") LocalTime openingTime,
         @NotNull(message = "Closing time is required") LocalTime closingTime,
         Boolean active) {

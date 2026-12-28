@@ -17,8 +17,12 @@ import org.springframework.web.bind.annotation.RestController;
 import com.venuehub.dto.request.RescheduleRequest;
 import com.venuehub.dto.request.ReserveRequest;
 import com.venuehub.dto.request.UpdateReservationRequest;
+import com.venuehub.dto.response.LimitUsageResponse;
+import com.venuehub.dto.response.PaymentResponse;
 import com.venuehub.dto.response.ReservationResponse;
 import com.venuehub.security.CurrentUser;
+import com.venuehub.service.BookingLimitService;
+import com.venuehub.service.PaymentService;
 import com.venuehub.service.ReservationService;
 
 import jakarta.validation.Valid;
@@ -29,15 +33,25 @@ import jakarta.validation.Valid;
 public class ReservationController {
 
     private final ReservationService reservations;
+    private final BookingLimitService limits;
+    private final PaymentService payments;
 
-    public ReservationController(ReservationService reservations) {
+    public ReservationController(ReservationService reservations, BookingLimitService limits, PaymentService payments) {
+        this.payments = payments;
         this.reservations = reservations;
+        this.limits = limits;
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public ReservationResponse reserve(@AuthenticationPrincipal Jwt jwt, @Valid @RequestBody ReserveRequest request) {
         return reservations.reserve(request, CurrentUser.from(jwt).id());
+    }
+
+    /** How much of my weekly, monthly and yearly allowance is used (only the limits that are switched on). */
+    @GetMapping("/usage")
+    public List<LimitUsageResponse> usage(@AuthenticationPrincipal Jwt jwt) {
+        return limits.usage(CurrentUser.from(jwt).id());
     }
 
     @GetMapping("/me")
@@ -57,6 +71,20 @@ public class ReservationController {
     public ReservationResponse reschedule(@AuthenticationPrincipal Jwt jwt, @PathVariable Long id,
                                           @Valid @RequestBody RescheduleRequest request) {
         return reservations.reschedule(id, CurrentUser.from(jwt).id(), request);
+    }
+
+    /** Opens (or reuses) the payment order of my unpaid booking. */
+    @PostMapping("/{id}/pay")
+    public PaymentResponse pay(@AuthenticationPrincipal Jwt jwt, @PathVariable Long id) {
+        return payments.start(id, CurrentUser.from(jwt).id());
+    }
+
+    /** Pays with the demo provider (no real money). Exists only while the demo provider is on. */
+    @PostMapping("/{id}/demo-pay")
+    public ReservationResponse demoPay(@AuthenticationPrincipal Jwt jwt, @PathVariable Long id) {
+        Long memberId = CurrentUser.from(jwt).id();
+        payments.demoPay(id, memberId);
+        return reservations.mineById(id, memberId);
     }
 
     @PatchMapping("/{id}/cancel")

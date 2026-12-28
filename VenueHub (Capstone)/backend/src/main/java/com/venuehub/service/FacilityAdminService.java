@@ -43,7 +43,9 @@ public class FacilityAdminService {
     public FacilityResponse create(FacilityRequest request) {
         checkHours(request);
         Facility facility = facilities.save(new Facility(request.name().trim(), request.type(), request.description().trim(),
-                request.location().trim(), request.capacity(), request.rules().trim(), request.openingTime(), request.closingTime()));
+                request.location().trim(), request.capacity(), request.rules().trim(), request.openingTime(), request.closingTime(),
+                request.maxHours() == null ? 1 : request.maxHours(),
+                request.pricePerHourPaise() == null ? 0 : request.pricePerHourPaise()));
         makeSlots(facility);
         return FacilityResponse.from(facility);
     }
@@ -63,7 +65,9 @@ public class FacilityAdminService {
                     "This facility has upcoming bookings. Cancel them before switching it off.");
         }
         facility.update(request.name().trim(), request.type(), request.description().trim(), request.location().trim(),
-                request.capacity(), request.rules().trim(), request.openingTime(), request.closingTime());
+                request.capacity(), request.rules().trim(), request.openingTime(), request.closingTime(),
+                request.maxHours() == null ? facility.getMaxHours() : request.maxHours(),
+                request.pricePerHourPaise() == null ? facility.getPricePerHourPaise() : request.pricePerHourPaise());
         if (request.active() != null) facility.setActive(request.active());
         if (facility.isActive()) makeSlots(facility);
         return FacilityResponse.from(facility);
