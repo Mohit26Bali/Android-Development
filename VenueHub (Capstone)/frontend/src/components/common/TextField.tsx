@@ -35,9 +35,11 @@ interface TextFieldProps {
   autoComplete?: TextInputProps["autoComplete"];
   returnKeyType?: TextInputProps["returnKeyType"];
   onSubmitEditing?: () => void;
+  /** Called when the box gains or loses focus (the sign-in doorway reacts to it). */
+  onFocusChange?: (focused: boolean) => void;
 }
 
-export function TextField({ label, value, onChangeText, error, secure = false, multiline = false, prefix, ...inputProps }: TextFieldProps) {
+export function TextField({ label, value, onChangeText, error, secure = false, multiline = false, prefix, onFocusChange, ...inputProps }: TextFieldProps) {
   const [focused, setFocused] = useState(false);
   const [hidden, setHidden] = useState(secure);
 
@@ -58,8 +60,14 @@ export function TextField({ label, value, onChangeText, error, secure = false, m
           onChangeText={onChangeText}
           secureTextEntry={hidden}
           autoCorrect={false}
-          onFocus={() => setFocused(true)}
-          onBlur={() => setFocused(false)}
+          onFocus={() => {
+            setFocused(true);
+            onFocusChange?.(true);
+          }}
+          onBlur={() => {
+            setFocused(false);
+            onFocusChange?.(false);
+          }}
           accessibilityLabel={label}
           placeholderTextColor={colors.textMuted}
         />

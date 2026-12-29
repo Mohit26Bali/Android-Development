@@ -308,6 +308,7 @@ Every error has the same shape, with a plain sentence the app can show as it is:
 backend/
   pom.xml                     dependencies and Java version
   mvnw, mvnw.cmd, .mvn/       Maven wrapper
+  src/test/                   JUnit 5 / Spring Boot tests (in-memory H2)
   api-tests/                  live API checks and how to run them
   config/application.properties  YOUR secrets (Groq key, Razorpay test keys); git-ignored, you create it
   src/main/resources/
@@ -329,6 +330,31 @@ backend/
 How a request travels: `controller` (reads it, checks the fields) calls a `service` (applies the rules inside a transaction), which uses a `repository` (queries) on `entity` objects, and answers with a `dto`.
 
 ## Tests
+
+### JUnit 5 / Spring Boot tests (`mvnw test`)
+
+```powershell
+cd backend
+.\mvnw.cmd test
+```
+
+49 tests, about a minute, no MySQL needed: they run the real application (every layer, real security and database rules) on an in-memory H2 database, through HTTP-style requests, as the app does. They never read your `config/application.properties` and never touch real data.
+
+| Test class | What it proves |
+| --- | --- |
+| `AuthApiTest` (10) | valid login returns token and role; wrong password and unknown email are 401 and name the field; missing or garbage tokens are rejected; a member gets 403 on admin endpoints; sign-up always makes a Member; weak password or bad email is 400 and not saved; the assistant needs a member and says plainly when no key is set |
+| `BookingRulesTest` (11) | only active facilities are listed; availability needs a date; a booked slot disappears; booking is 201 and linked to the member; the same slot twice is 409; members see only their own bookings; someone else's booking cannot be cancelled (404); cancelling frees the slot and repeating it is harmless; capacity and hours are enforced; multi-hour bookings hold every hour; notifications are created |
+| `ConcurrencyTest` (2) | eight members booking the same slot at the same moment: exactly one wins; one member double-tapping cannot hold it twice |
+| `AdminBlockTest` (4) | only admins block; a blocked slot is not offered or bookable; a block cannot break a confirmed booking (409); the admin list and cancel |
+| `CutoffRuleTest` (2) | inside the cancellation cutoff is 409, before it works (the cutoff is set to 100 hours so no waiting) |
+| `BookingLimitTest` (3) | the third booking in a month is 409 with the reason; another month and another member are free; cancelling gives the allowance back |
+| `PaymentFlowTest` (5) | a priced booking is held (`PENDING_PAYMENT`) with the amount worked out by the server and a cheating amount ignored; a held slot cannot be booked by others; only the owner pays; an unpaid hold expires and releases the slot; giving up is free |
+| `ReviewRulesTest` (5) | review only after a finished booking; one per member, writing again edits; averages; reviewers shown as first name and last initial, never an email; stars and comment limits; roles and deleting |
+| `ValidationRulesTest` (4), `ReviewResponseTest` (1), `ChatServiceTest` (2) | the pure rules: phone numbers, password policy (including look-alike swaps and the app's own name), address plausibility, short names, the assistant's plain-text cleaning and its safety rules |
+
+To prove the tests can fail, the booking-limit check was removed once on purpose: all three limit tests failed, and the code was restored.
+
+### Live API checks (PowerShell)
 
 The backend is checked by live API checks: PowerShell scripts that start the real server on a temporary database (deleted afterwards), call the endpoints over HTTP, and report each check. They never touch your real `venuehub` database and never send real push messages.
 

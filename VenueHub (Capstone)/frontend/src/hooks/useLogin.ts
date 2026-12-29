@@ -27,6 +27,7 @@ export function useLogin() {
   const [errors, setErrors] = useState<FieldErrors<keyof LoginValues>>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [succeeded, setSucceeded] = useState(false); // the doorway swings open before the app appears
   const busy = useRef(false); // stops a second tap from sending twice before `submitting` shows
 
   /** Changes one field and clears that field's old error. */
@@ -54,7 +55,10 @@ export function useLogin() {
     setSubmitting(true);
     setFormError(null);
     try {
-      await signIn(await login(values));
+      const answer = await login(values);
+      setSucceeded(true);
+      await new Promise((resolve) => setTimeout(resolve, 650)); // a beat for the doorway to open
+      await signIn(answer);
     } catch (e) {
       const fields = e instanceof ApiError ? loginFieldErrors(e.fieldErrors) : {};
       if (Object.keys(fields).length > 0) setErrors(fields);
@@ -65,5 +69,5 @@ export function useLogin() {
     }
   }
 
-  return { values, errors, formError, submitting, setField, fill, submit, demoLogins: SHOW_DEMO_LOGINS };
+  return { values, errors, formError, submitting, succeeded, setField, fill, submit, demoLogins: SHOW_DEMO_LOGINS };
 }
