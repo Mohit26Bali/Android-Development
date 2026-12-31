@@ -10,7 +10,7 @@
 import { GalleryPhoto } from "../models/facility";
 import { PhotoPart } from "../utils/photoUpload";
 import { request } from "./api";
-import { API_URL, UPLOAD_TIMEOUT_MS } from "./config";
+import { getApiUrl, UPLOAD_TIMEOUT_MS } from "./config";
 
 interface GalleryResponse {
   id: number | null;
@@ -19,7 +19,7 @@ interface GalleryResponse {
 }
 
 function toPhoto(r: GalleryResponse): GalleryPhoto {
-  return { id: r.id, uri: `${API_URL}${r.url}`, cover: r.cover };
+  return { id: r.id, uri: `${getApiUrl()}${r.url}`, cover: r.cover };
 }
 
 /** GET /facilities/{id}/gallery: the main photo first, then the extras. */

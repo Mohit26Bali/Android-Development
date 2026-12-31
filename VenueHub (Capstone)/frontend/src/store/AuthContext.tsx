@@ -15,6 +15,7 @@ import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, 
 import { Session } from "../models/auth";
 import { setAuthToken, setUnauthorizedHandler } from "../services/api";
 import { hasSeenIntro, markIntroSeen } from "../services/introStorage";
+import { loadServerAddress } from "../services/serverAddress";
 import { biometricEnabled } from "../services/biometricService";
 import { forgetThisDevice } from "../services/pushService";
 import { clearSession, loadSession, saveSession } from "../services/sessionStorage";
@@ -82,6 +83,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     let active = true;
     (async () => {
+      await loadServerAddress(); // the backend address the person saved, before anything calls the server
       const saved = await loadSession();
       const protectedByPhone = saved ? await biometricEnabled() : false;
       const seen = await hasSeenIntro();

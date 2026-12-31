@@ -19,6 +19,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { DemoLogins } from "@/components/auth/DemoLogins";
 import { DoorMood, DoorwayHero } from "@/components/auth/DoorwayHero";
+import { ServerAddressSheet } from "@/components/auth/ServerAddressSheet";
 import { SkyStage } from "@/components/auth/SkyStage";
 import { Button } from "@/components/common/Button";
 import { StatusBanner } from "@/components/common/StatusBanner";
@@ -29,6 +30,7 @@ import { haptic } from "@/components/motion/haptics";
 import { useReduceMotion } from "@/components/motion/useReduceMotion";
 import { useBiometricLogin } from "@/hooks/useBiometricLogin";
 import { useLogin } from "@/hooks/useLogin";
+import { useServerAddress } from "@/hooks/useServerAddress";
 import { useServerStatus } from "@/hooks/useServerStatus";
 import { colors, KEYBOARD_BEHAVIOR, radius, space, type } from "@/theme";
 import { skyFor } from "@/utils/sky";
@@ -37,6 +39,8 @@ export function LoginScreen() {
   const form = useLogin();
   const fingerprint = useBiometricLogin();
   const server = useServerStatus();
+  const [addressOpen, setAddressOpen] = useState(false);
+  const address = useServerAddress(server.check);
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const reduce = useReduceMotion();
@@ -74,8 +78,9 @@ export function LoginScreen() {
           <ScrollView contentContainerStyle={styles.form} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
             <Text style={styles.title}>Sign in</Text>
             {server.status === "offline" ? (
-              <StatusBanner tone="danger" message="We could not reach VenueHub. Check your internet connection and try again." actionLabel="Try again" onAction={server.check} />
+              <StatusBanner tone="danger" message={`We could not reach VenueHub. Check your internet connection and try again.${__DEV__ ? `\n\n[dev] ${server.address}\n[dev] ${server.reason}` : ""}`} actionLabel="Try again" onAction={server.check} />
             ) : null}
+            {server.status === "offline" ? <TextLink label="Change server address" onPress={() => setAddressOpen(true)} /> : null}
             <TextField
               label="Email"
               value={form.values.email}
@@ -108,6 +113,7 @@ export function LoginScreen() {
           </ScrollView>
         </FadeInUp>
       </KeyboardAvoidingView>
+      <ServerAddressSheet visible={addressOpen} onClose={() => setAddressOpen(false)} current={address.current} automatic={address.automatic} busy={address.busy} error={address.error} onSave={address.save} onAutomatic={address.useAutomatic} />
     </View>
   );
 }

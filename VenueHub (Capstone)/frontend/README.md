@@ -220,7 +220,7 @@ frontend/
 
 | Setting | Meaning |
 |---|---|
-| `EXPO_PUBLIC_API_URL` | Where the backend is (set it in `.env.local`). Without it the app uses `http://10.0.2.2:8090` (the emulator) |
+| `EXPO_PUBLIC_API_URL` | Optional. Where the backend is. The app finds it by itself: an address typed in the app (sign-in screen, "Change server address") wins, then the PC that serves the development app (port 8090), then this setting, then `http://10.0.2.2:8090` (the emulator) |
 | `EXPO_PUBLIC_SHOW_DEMO_LOGINS` | `true` shows the demo accounts on the sign-in screen. Off by default |
 
 Files you create yourself and that are never committed: `.env.local` and `google-services.json`.

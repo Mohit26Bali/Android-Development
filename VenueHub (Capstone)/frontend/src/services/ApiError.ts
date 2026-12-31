@@ -14,11 +14,15 @@ export class ApiError extends Error {
   /** Messages per form field, e.g. { password: "Add an uppercase letter" }. Empty when there are none. */
   readonly fieldErrors: Record<string, string>;
 
-  constructor(status: number, message: string, fieldErrors: Record<string, string> = {}) {
+  /** The technical reason when no answer arrived (for example "Network request failed"). For developers, shown on development builds only. */
+  readonly detail: string;
+
+  constructor(status: number, message: string, fieldErrors: Record<string, string> = {}, detail = "") {
     super(message);
     this.name = "ApiError";
     this.status = status;
     this.fieldErrors = fieldErrors;
+    this.detail = detail;
   }
 }
 

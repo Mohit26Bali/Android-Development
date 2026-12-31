@@ -9,7 +9,7 @@
  *          Screens and hooks never call `fetch` themselves.
  */
 import { ApiError } from "./ApiError";
-import { API_PREFIX, API_URL, REQUEST_TIMEOUT_MS } from "./config";
+import { API_PREFIX, getApiUrl, REQUEST_TIMEOUT_MS } from "./config";
 
 // --- Login token -------------------------------------------------------------------
 // Kept in memory. AuthContext sets it after sign-in (or when the saved login is restored) and clears it on sign-out.
@@ -47,7 +47,7 @@ export async function request<T>(method: Method, path: string, body?: unknown, t
   const timer = setTimeout(() => controller.abort(), timeoutMs);
 
   try {
-    const response = await fetch(`${API_URL}${API_PREFIX}${path}`, {
+    const response = await fetch(`${getApiUrl()}${API_PREFIX}${path}`, {
       method,
       headers: {
         Accept: "application/json",
@@ -76,9 +76,9 @@ export async function request<T>(method: Method, path: string, body?: unknown, t
     if (error instanceof ApiError) throw error;
     // fetch itself failed: no answer at all, or our timeout cancelled the call.
     if (error instanceof Error && error.name === "AbortError") {
-      throw new ApiError(0, "The server took too long to answer. Please try again.");
+      throw new ApiError(0, "The server took too long to answer. Please try again.", {}, "timeout after " + timeoutMs + " ms");
     }
-    throw new ApiError(0, "We could not reach VenueHub. Check your internet connection and try again.");
+    throw new ApiError(0, "We could not reach VenueHub. Check your internet connection and try again.", {}, error instanceof Error ? error.message : String(error));
   } finally {
     clearTimeout(timer); // always stop the timer, even after an error
   }

@@ -14,7 +14,7 @@ import * as WebBrowser from "expo-web-browser";
 
 import { PaymentInfo, Reservation } from "../models/booking";
 import { request } from "./api";
-import { API_URL } from "./config";
+import { getApiUrl } from "./config";
 
 interface PaymentResponse {
   id: number;
@@ -29,7 +29,7 @@ interface PaymentResponse {
 /** POST /reservations/{id}/pay: opens (or reuses) the order of an unpaid booking. */
 export async function startPayment(reservationId: number): Promise<PaymentInfo> {
   const r = await request<PaymentResponse>("POST", `/reservations/${reservationId}/pay`);
-  return { id: r.id, reservationId: r.reservationId, provider: r.provider, orderId: r.orderId, amountPaise: r.amountPaise, payUri: r.payUrl ? `${API_URL}${r.payUrl}` : null, keyId: r.keyId ?? "" };
+  return { id: r.id, reservationId: r.reservationId, provider: r.provider, orderId: r.orderId, amountPaise: r.amountPaise, payUri: r.payUrl ? `${getApiUrl()}${r.payUrl}` : null, keyId: r.keyId ?? "" };
 }
 
 /** POST /reservations/{id}/demo-pay: completes the payment with the demo provider (no real money). */

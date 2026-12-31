@@ -11,11 +11,11 @@
  */
 import { Facility, FacilityResponse } from "../models/facility";
 import { request } from "./api";
-import { API_URL } from "./config";
+import { getApiUrl } from "./config";
 
 /** The full web address of a facility photo from the path the backend sends, or null when there is no photo. */
 export function facilityPhotoUri(photoUrl: string | null): string | null {
-  return photoUrl ? `${API_URL}${photoUrl}` : null;
+  return photoUrl ? `${getApiUrl()}${photoUrl}` : null;
 }
 
 function toFacility(response: FacilityResponse): Facility {
